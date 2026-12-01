@@ -67,14 +67,22 @@ public sealed class Coordinator
 }
 public static class PixGateway
 {
-    public static HttpRequestMessage Forward(HttpRequestMessage incoming, Uri upstream)
+    public static async Task<HttpRequestMessage> ForwardAsync(HttpRequestMessage incoming, Uri upstream, CancellationToken token = default)
     {
         var route = incoming.RequestUri!.AbsolutePath switch {
             "/pix" => "/payments", "/comprovante" => "/receipts",
             _ => throw new KeyNotFoundException()
         };
-        var request = new HttpRequestMessage(incoming.Method, new Uri(upstream, route));
-        foreach (var name in new[] { "Idempotency-Key", "X-Correlation-Id" })
+        var target = new Uri(upstream, route + incoming.RequestUri.Query);
+        var request = new HttpRequestMessage(incoming.Method, target);
+        if (incoming.Content != null)
+        {
+            // This component exercise forwards bounded JSON payment commands.
+            request.Content = new ByteArrayContent(await incoming.Content.ReadAsByteArrayAsync(token));
+            foreach (var header in incoming.Content.Headers)
+                request.Content.Headers.TryAddWithoutValidation(header.Key, header.Value);
+        }
+        foreach (var name in new[] { "Idempotency-Key", "X-Client-Id", "X-Correlation-Id" })
             if (incoming.Headers.TryGetValues(name, out var values)) request.Headers.Add(name, values);
         return request;
     }

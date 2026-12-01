@@ -18,14 +18,14 @@ internal static class DeadLetterRedrive
 
         using var connection = broker.Connect("pix-redrive");
         using var channel = connection.CreateModel();
-        BrokerOptions.Declare(channel);
+        broker.Declare(channel);
         channel.ConfirmSelect();
         int returned = 0;
         channel.BasicReturn += (_, _) => Interlocked.Exchange(ref returned, 1);
-        var count = channel.MessageCount(BrokerOptions.DeadLetters);
+        var count = channel.MessageCount(broker.DeadLetters);
         for (uint i = 0; i < count; i++)
         {
-            var entry = channel.BasicGet(BrokerOptions.DeadLetters, autoAck: false);
+            var entry = channel.BasicGet(broker.DeadLetters, autoAck: false);
             if (entry is null) break;
             // Other dead letters stay unacknowledged and return when the channel closes.
             if (!Guid.TryParse(entry.BasicProperties.MessageId, out var candidate) || candidate != eventId) continue;
@@ -35,7 +35,7 @@ internal static class DeadLetterRedrive
             props.Persistent = true;
             props.ContentType = "application/json";
             props.MessageId = eventId.ToString();
-            channel.BasicPublish("", BrokerOptions.Queue, mandatory: true, props,
+            channel.BasicPublish("", broker.Queue, mandatory: true, props,
                 JsonSerializer.SerializeToUtf8Bytes(repaired, PaymentEvent.Json));
             channel.WaitForConfirmsOrDie(TimeSpan.FromSeconds(5));
             if (Volatile.Read(ref returned) != 0)

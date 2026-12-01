@@ -31,9 +31,18 @@ public class CompositionTests
         service.Initiate("p1", "A", 8000);
         service.Initiate("p1", "A", 8000);
         Assert.Equal(2000, accounts.For("A").Available);
-        // Failure before the second command masks whether idempotency works.
-        Assert.Throws<IOException>(() => { throw new IOException("network before duplicate"); });
-        Assert.Equal(2000, accounts.For("A").Available);
+        // Inject an earlier fault against a faulty handler. The final balance looks right
+        // even though the test never reached the duplicate operation.
+        var masked = Seed();
+        void UnsafeHandle(bool transportAvailable)
+        {
+            if (!transportAvailable) throw new IOException("network before duplicate");
+            masked.For("A").Reserve(8000);
+        }
+        UnsafeHandle(true);
+        Assert.Throws<IOException>(() => UnsafeHandle(false));
+        Assert.Equal(2000, masked.For("A").Available);
+        Assert.Throws<InvalidOperationException>(() => UnsafeHandle(true));
     }
 
     [Fact, Trait("Pattern", "Clean Architecture")]
@@ -103,7 +112,7 @@ public class CompositionTests
         var message = new Confirm(Guid.NewGuid()); var consumer = new Consumer(); int markOnly = 0;
         foreach (IRedrivable delivery in new[] { message, message }) {
             consumer.Receive(delivery);
-            if (delivery is IRedrivable) markOnly++;
+            markOnly++; // Eligibility shortcut: execute every marked delivery.
         }
         Assert.Equal(1, consumer.Applied); Assert.Equal(2, markOnly);
     }
@@ -114,8 +123,12 @@ public class CompositionTests
         var accounts = Seed(); var screen = new ReceiptPage(new StatementLayer(accounts));
         new PaymentService(accounts).Initiate("p", "A", 8000);
         Assert.Equal("2000", screen.Display("A"));
-        var separateModuleTable = new Dictionary<string,long> { ["A"] = 10000 };
-        Assert.NotEqual(accounts.For("A").Available, separateModuleTable["A"]);
+        // A module writing a shared table on its own bypasses the reservation invariant.
+        var sharedTable = new Dictionary<string,long> { ["A"] = accounts.For("A").Available };
+        void ForceReserve(string account,long amount) => sharedTable[account] -= amount;
+        ForceReserve("A", 8000);
+        Assert.Equal(-6000,sharedTable["A"]);
+        Assert.Throws<InvalidOperationException>(() => accounts.For("A").Reserve(8000));
     }
 
     [Fact, Trait("Pattern", "Monostate")]

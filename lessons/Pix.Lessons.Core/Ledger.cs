@@ -26,24 +26,24 @@ public sealed class LedgerConnection : IDisposable
 
     public int Execute(string sql, SqliteTransaction? tx = null, params (string Name, object Value)[] args)
     {
-        using var cmd = Command(sql,tx,args);
+        using var cmd = Command(sql, tx, args);
         return cmd.ExecuteNonQuery();
     }
-    public List<T> Read<T>(string sql, Func<SqliteDataReader,T> map, params (string Name,object Value)[] args)
+    public List<T> Read<T>(string sql, Func<SqliteDataReader, T> map, params (string Name, object Value)[] args)
     {
         Reads++;
-        using var cmd = Command(sql,null,args);
+        using var cmd = Command(sql, null, args);
         using var rows = cmd.ExecuteReader();
         var list = new List<T>();
         while (rows.Read()) list.Add(map(rows));
         return list;
     }
-    private SqliteCommand Command(string sql, SqliteTransaction? tx, (string Name,object Value)[] args)
+    private SqliteCommand Command(string sql, SqliteTransaction? tx, (string Name, object Value)[] args)
     {
         var cmd = connection.CreateCommand();
         cmd.CommandText = sql;
         cmd.Transaction = tx;
-        foreach (var (name,value) in args) cmd.Parameters.AddWithValue(name,value);
+        foreach (var (name, value) in args) cmd.Parameters.AddWithValue(name, value);
         return cmd;
     }
     public void Atomic(Action<SqliteTransaction> body)
@@ -52,7 +52,7 @@ public sealed class LedgerConnection : IDisposable
         body(tx);
         tx.Commit();
     }
-    public long Scalar(string sql) => Read(sql,r=>r.GetInt64(0)).Single();
+    public long Scalar(string sql) => Read(sql, r => r.GetInt64(0)).Single();
     public void Dispose() => connection.Dispose();
 }
 
@@ -61,26 +61,26 @@ public sealed record Entry(string Id, string Party, long Cents, long Version);
 public sealed class PaymentDao(LedgerConnection db)
 {
     public void Add(Entry p, SqliteTransaction? tx = null) => db.Execute(
-        "INSERT INTO payments(id,party,cents,version) VALUES($id,$party,$cents,$version)",tx,
-        ("$id",p.Id),("$party",p.Party),("$cents",p.Cents),("$version",p.Version));
+        "INSERT INTO payments(id,party,cents,version) VALUES($id,$party,$cents,$version)", tx,
+        ("$id", p.Id), ("$party", p.Party), ("$cents", p.Cents), ("$version", p.Version));
 
     public IReadOnlyList<Entry> ByParty(string party, int limit) => limit <= 0 || limit > 100
         ? throw new ArgumentOutOfRangeException(nameof(limit))
         : db.Read("SELECT id,party,cents,version FROM payments WHERE party=$party ORDER BY id LIMIT $n",
-            Map,("$party",party),("$n",limit));
+            Map, ("$party", party), ("$n", limit));
 
     public Entry Get(string id) => db.Read(
-        "SELECT id,party,cents,version FROM payments WHERE id=$id",Map,("$id",id)).Single();
+        "SELECT id,party,cents,version FROM payments WHERE id=$id", Map, ("$id", id)).Single();
 
-    public static Entry Map(SqliteDataReader r) => new(r.GetString(0),r.GetString(1),r.GetInt64(2),r.GetInt64(3));
+    public static Entry Map(SqliteDataReader r) => new(r.GetString(0), r.GetString(1), r.GetInt64(2), r.GetInt64(3));
 }
 
 public sealed class IdentityMap(PaymentDao payments)
 {
-    private readonly Dictionary<string,Entry> entries = [];
+    private readonly Dictionary<string, Entry> entries = [];
     public Entry Get(string id)
     {
-        if (!entries.TryGetValue(id,out var found)) entries[id] = found = payments.Get(id);
+        if (!entries.TryGetValue(id, out var found)) entries[id] = found = payments.Get(id);
         return found;
     }
 }
@@ -92,18 +92,18 @@ public sealed class LedgerSession(LedgerConnection db)
     {
         db.Atomic(tx =>
         {
-            Payments.Add(p,tx);
-            db.Execute("INSERT INTO holds VALUES($id,$n)",tx,("$id",p.Id),("$n",p.Cents));
+            Payments.Add(p, tx);
+            db.Execute("INSERT INTO holds VALUES($id,$n)", tx, ("$id", p.Id), ("$n", p.Cents));
             afterHold?.Invoke();
-            db.Execute("INSERT INTO outbox VALUES($id)",tx,("$id",p.Id));
+            db.Execute("INSERT INTO outbox VALUES($id)", tx, ("$id", p.Id));
         });
     }
     public void Consume(string eventId, Entry p)
     {
         db.Atomic(tx =>
         {
-            var first = db.Execute("INSERT OR IGNORE INTO inbox VALUES($id)",tx,("$id",eventId));
-            if (first == 1) db.Execute("INSERT INTO debits VALUES($id,$cents)",tx,("$id",p.Id),("$cents",p.Cents));
+            var first = db.Execute("INSERT OR IGNORE INTO inbox VALUES($id)", tx, ("$id", eventId));
+            if (first == 1) db.Execute("INSERT INTO debits VALUES($id,$cents)", tx, ("$id", p.Id), ("$cents", p.Cents));
         });
     }
 }
@@ -120,36 +120,36 @@ public sealed class DaoFactory(string path)
     public LedgerSession For(LedgerConnection db) => new(db);
 }
 
-public sealed record WalletSnapshot(string Id,long Available,long Version);
+public sealed record WalletSnapshot(string Id, long Available, long Version);
 public sealed class WalletRepository(LedgerConnection db)
 {
     public WalletSnapshot Load(string id) => db.Read(
         "SELECT id,available,version FROM wallets WHERE id=$id",
-        r=>new WalletSnapshot(r.GetString(0),r.GetInt64(1),r.GetInt64(2)),("$id",id)).Single();
-    public bool Reserve(WalletSnapshot snapshot,long cents)
+        r => new WalletSnapshot(r.GetString(0), r.GetInt64(1), r.GetInt64(2)), ("$id", id)).Single();
+    public bool Reserve(WalletSnapshot snapshot, long cents)
     {
         if (cents <= 0) throw new ArgumentOutOfRangeException(nameof(cents));
         return db.Execute("""
             UPDATE wallets SET available=available-$n, version=version+1
             WHERE id=$id AND version=$v AND available>=$n
-            """,null,("$n",cents),("$id",snapshot.Id),("$v",snapshot.Version)) == 1;
+            """, null, ("$n", cents), ("$id", snapshot.Id), ("$v", snapshot.Version)) == 1;
     }
 }
 
 public static class SnapshotCodec
 {
-    public static string Write(Entry p) => JsonSerializer.Serialize(new { schema=2, p.Id, p.Party, p.Cents, p.Version });
+    public static string Write(Entry p) => JsonSerializer.Serialize(new { schema = 2, p.Id, p.Party, p.Cents, p.Version });
     public static Entry Read(string json)
     {
         using var doc = JsonDocument.Parse(json);
         var root = doc.RootElement;
-        var version = root.TryGetProperty("schema",out var s) ? s.GetInt32() : 1;
+        var version = root.TryGetProperty("schema", out var s) ? s.GetInt32() : 1;
         return version switch
         {
-            1 => new(root.GetProperty("id").GetString()!,root.GetProperty("party").GetString()!,
-                root.GetProperty("centavos").GetInt64(),0),
-            2 => new(root.GetProperty("Id").GetString()!,root.GetProperty("Party").GetString()!,
-                root.GetProperty("Cents").GetInt64(),root.GetProperty("Version").GetInt64()),
+            1 => new(root.GetProperty("id").GetString()!, root.GetProperty("party").GetString()!,
+                root.GetProperty("centavos").GetInt64(), 0),
+            2 => new(root.GetProperty("Id").GetString()!, root.GetProperty("Party").GetString()!,
+                root.GetProperty("Cents").GetInt64(), root.GetProperty("Version").GetInt64()),
             _ => throw new InvalidDataException("Unknown snapshot schema")
         };
     }
@@ -157,15 +157,15 @@ public static class SnapshotCodec
 
 public sealed class FileJournal(string directory)
 {
-    private string Journal => Path.Combine(directory,"debits.log");
-    private string Projection => Path.Combine(directory,"balance.txt");
-    public void Append(string id,long cents,Action afterFlush)
+    private string Journal => Path.Combine(directory, "debits.log");
+    private string Projection => Path.Combine(directory, "balance.txt");
+    public void Append(string id, long cents, Action afterFlush)
     {
-        using (var stream = new FileStream(Journal,FileMode.Append,FileAccess.Write,FileShare.Read))
+        using (var stream = new FileStream(Journal, FileMode.Append, FileAccess.Write, FileShare.Read))
         {
             var row = System.Text.Encoding.UTF8.GetBytes($"{id},{cents.ToString(CultureInfo.InvariantCulture)}\n");
             stream.Write(row);
-            stream.Flush(flushToDisk:true);
+            stream.Flush(flushToDisk: true);
         }
         afterFlush();
         Recover();
@@ -173,14 +173,14 @@ public sealed class FileJournal(string directory)
     public long Recover()
     {
         if (!File.Exists(Journal)) return 0;
-        var effects = new Dictionary<string,long>();
+        var effects = new Dictionary<string, long>();
         foreach (var line in File.ReadLines(Journal))
         {
             var parts = line.Split(',');
-            effects.TryAdd(parts[0],long.Parse(parts[1],CultureInfo.InvariantCulture));
+            effects.TryAdd(parts[0], long.Parse(parts[1], CultureInfo.InvariantCulture));
         }
         var total = effects.Values.Sum();
-        File.WriteAllText(Projection,total.ToString(CultureInfo.InvariantCulture));
+        File.WriteAllText(Projection, total.ToString(CultureInfo.InvariantCulture));
         return total;
     }
 }

@@ -34,7 +34,7 @@ def test_post_commit_nack_redelivers_same_event_with_one_debit():
           WHERE o.EventId='{event}' AND p.Recebedor='lab-redelivery' FOR JSON PATH, WITHOUT_ARRAY_WRAPPER) AS varchar(2000))"""
         row = json.loads(subprocess.check_output(
             ["docker", "compose", "exec", "-T", "sql", "sh", "-c",
-             'SQLCMDPASSWORD="$MSSQL_SA_PASSWORD" exec /opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -b -h -1 -W -w 3000 -Q "$1"',
+             'SQLCMDPASSWORD="$MSSQL_SA_PASSWORD" exec /opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -d Pix -b -h -1 -W -w 3000 -Q "$1"',
              "sh", sql], text=True))
         assert row["entries"] == 1
         account = get("PIX_PSP_URL", "/contas/" + row["payer"])

@@ -8,6 +8,9 @@ from datetime import datetime
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
+from catalogue import key_for, load_catalogue, verify_coverage
+from sanitize_evidence import clean_tree
+
 
 def plain_tags(root):
     for element in root.iter():
@@ -26,7 +29,7 @@ def test_layer(suite):
         return "Integração"
     if "E2E" in suite or "Sample" in suite:
         return "Ponta a ponta"
-    if suite in {"sidecar", "redelivery"}:
+    if suite in {"sidecar", "redelivery", "process-recovery"}:
         return "Operação"
     if "Lessons" in suite:
         return "Padrões e contrapontos"
@@ -44,7 +47,7 @@ def parse_trx(root):
         name = item.attrib["testName"]
         start = milliseconds(item.attrib["startTime"])
         stop = milliseconds(item.attrib["endTime"])
-        yield dict(name=name, group=class_name, status=decisions.get(item.get("outcome"), "broken"),
+        yield dict(name=name, group=class_name, method=method.get("name", name) if method is not None else name, status=decisions.get(item.get("outcome"), "broken"),
                    start=start, stop=stop, message=item.findtext("./Output/ErrorInfo/Message", ""),
                    trace=item.findtext("./Output/ErrorInfo/StackTrace", ""),
                    output=item.findtext("./Output/StdOut", ""))
@@ -64,7 +67,7 @@ def parse_junit(root, start):
         start = stop
 
 
-def emit(output, suite, case):
+def emit(output, suite, case, lesson=None):
     full_name = f"{suite}/{case['group']}/{case['name']}"
     case_id = hashlib.sha256(full_name.encode()).hexdigest()
     run_id = str(uuid.uuid4())
@@ -74,7 +77,19 @@ def emit(output, suite, case):
                   labels=[{"name": "parentSuite", "value": test_layer(suite)},
                           {"name": "suite", "value": suite},
                           {"name": "subSuite", "value": case["group"] or suite},
-                          {"name": "feature", "value": case["group"] or suite}])
+                          {"name": "epic", "value": "Pix"},
+                          {"name": "feature", "value": lesson["capability"] if lesson else test_layer(suite)},
+                          {"name": "story", "value": lesson["pattern"] if lesson else case["name"]}])
+    if lesson:
+        if lesson.get("source", "").startswith("https://"):
+            result["links"] = [{"type": "tms", "name": lesson["pattern"], "url": lesson["source"]}]
+        result["labels"].extend([{"name": "tag", "value": f"Módulo {int(lesson['module']):02}"},
+                                  {"name": "tag", "value": "Padrão e contraexemplo"}])
+        result["description"] = (f"**Experimento**\n\n{lesson['scenario']}\n\n"
+                                 f"**Contraexemplo**\n\n{lesson['counterexample']}\n\n"
+                                 f"**Prova executada**\n\n`{lesson['testClass']}.{lesson['testMethod']}`")
+        if lesson.get("limits"):
+            result["description"] += f"\n\n**Limites da evidência**\n\n{lesson['limits']}"
     if case["output"].strip():
         attachment = f"{run_id}-attachment.txt"
         (output / attachment).write_text(case["output"], encoding="utf-8")
@@ -82,13 +97,15 @@ def emit(output, suite, case):
     (output / f"{run_id}-result.json").write_text(json.dumps(result, ensure_ascii=False), encoding="utf-8")
 
 
-def convert(raw, output):
+def convert(raw, output, *, catalogue=None, coverage=None):
     output.mkdir(parents=True, exist_ok=True)
     total = 0
+    seen = set()
+    unmapped = set()
     for file in sorted(raw.iterdir()):
         if file.suffix not in {".trx", ".xml"}:
             continue
-        doc = plain_tags(ET.parse(file).getroot())
+        doc = plain_tags(clean_tree(ET.parse(file).getroot()))
         if file.suffix == ".trx":
             cases = list(parse_trx(doc))
         else:
@@ -96,17 +113,34 @@ def convert(raw, output):
         if not cases:
             raise ValueError(f"No test cases in {file}")
         for case in cases:
-            emit(output, file.stem, case)
+            lesson = None
+            if catalogue is not None and file.stem.startswith("Pix.Lessons."):
+                key = key_for(file.stem, case)
+                lesson = catalogue.get(key)
+                if lesson:
+                    if case["status"] not in {"skipped", "unknown"}:
+                        seen.add(key)
+                else:
+                    unmapped.add(".".join(key))
+            emit(output, file.stem, case, lesson)
         total += len(cases)
     if total == 0:
         raise ValueError(f"No test results in {raw}")
     (output / "environment.properties").write_text(f"commit={os.getenv('GITHUB_SHA', 'local')}\n", encoding="utf-8")
     print(f"{total} test cases converted to {output}")
+    if coverage is not None:
+        return verify_coverage(catalogue, seen, unmapped, coverage)
+    return True
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("raw", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--catalogue", type=Path, help="Repository root holding both lesson manifests")
+    parser.add_argument("--coverage", type=Path, help="Persist exact observed and missing lesson mappings")
     args = parser.parse_args()
-    convert(args.raw, args.output)
+    if args.coverage and not args.catalogue:
+        parser.error("--coverage requires --catalogue")
+    mapping = load_catalogue(args.catalogue) if args.catalogue else None
+    convert(args.raw, args.output, catalogue=mapping, coverage=args.coverage)

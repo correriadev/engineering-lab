@@ -36,7 +36,7 @@ public class PolicyTests
     {
         Request[] rows = [Pix with { Cents = 0 }, new("P2", "", 0)];
         var issues = Policy.Validate(rows);
-        Assert.Equal(new Issue[] { new("P1","amount"), new("P2","amount"), new("P2","destination") }, issues);
+        Assert.Equal(new Issue[] { new("P1", "amount"), new("P2", "amount"), new("P2", "destination") }, issues);
         Assert.Single(issues.Where(i => i.Field == "amount").Select(i => i.Field).Distinct());
     }
 
@@ -45,9 +45,9 @@ public class PolicyTests
     {
         var allowed = Policy.Eligible(8000);
         foreach (var active in new[] { false, true })
-        foreach (var cents in new long[] { 0, 1, 8001 })
-        foreach (var dest in new[] { "", "B" })
-            Assert.Equal(active && cents == 1 && dest == "B", allowed(new("P", dest, cents, active)));
+            foreach (var cents in new long[] { 0, 1, 8001 })
+                foreach (var dest in new[] { "", "B" })
+                    Assert.Equal(active && cents == 1 && dest == "B", allowed(new("P", dest, cents, active)));
         static bool Leaky(Request r) => (r.Active && r.Cents > 0) || r.Destination.Length > 0;
         var inactive = Pix with { Active = false };
         Assert.True(Leaky(inactive));
@@ -101,24 +101,24 @@ public class PolicyTests
     [Fact]
     public void FiltererPreservesBaseSetForIndependentQueries()
     {
-        var day = new DateOnly(2026,1,1);
-        Divergence[] source = [new("A",day,"1"), new("B",day.AddDays(1),"2")];
+        var day = new DateOnly(2026, 1, 1);
+        Divergence[] source = [new("A", day, "1"), new("B", day.AddDays(1), "2")];
         var original = new Divergences(source);
         Assert.Single(original.Filter(d => d.Participant == "A").Rows);
         Assert.Single(original.Filter(d => d.Date > day).Rows);
         var shared = source.ToList();
         shared.RemoveAll(d => d.Participant != "A");
-        Assert.Empty(shared.Where(d => d.Date > day));
+        Assert.DoesNotContain(shared, d => d.Date > day);
     }
 
     [Fact]
     public void FunctionCompositionDoesNotChangeTheMonetaryUnit()
     {
         Func<string, string> normalize = raw => raw.Trim();
-        var parse = normalize.Then<string,string,long>(long.Parse).Then(n => new Request("P","B",n));
+        var parse = normalize.Then<string, string, long>(long.Parse).Then(n => new Request("P", "B", n));
         Assert.Equal(8000, parse(" 8000 ").Cents);
         Assert.Throws<FormatException>(() => parse(" "));
-        var wrong = normalize.Then(raw => long.Parse(raw)/100);
+        var wrong = normalize.Then(raw => long.Parse(raw) / 100);
         Assert.Equal(80, wrong(" 8000 "));
     }
 
@@ -147,7 +147,7 @@ public class PolicyTests
     [Fact]
     public void NotificationReportsAllProblemsBeforeApplyingEffects()
     {
-        var input = new Request("P1","",0);
+        var input = new Request("P1", "", 0);
         var errors = Policy.Validate([input]);
         var saved = new List<Request>();
         if (errors.Count == 0) saved.Add(input);
@@ -167,16 +167,17 @@ public class PolicyTests
         notices.Send("P1");
         Assert.Equal(8000, wallet.Held);
         SettlementAnswer bogusFallback = new SettlementAnswer.Confirmed();
-        bogusFallback.Apply(wallet,8000);
+        bogusFallback.Apply(wallet, 8000);
         Assert.Equal(8000, wallet.Debited);
     }
 
     [Fact]
     public void RuleEngineCanExplainPriorVersion()
     {
-        var book = new RuleBook(new Dictionary<int,IReadOnlyList<Func<Request,bool>>>
+        var book = new RuleBook(new Dictionary<int, IReadOnlyList<Func<Request, bool>>>
         {
-            [1] = [Policy.AtMost(10000)], [2] = [Policy.AtMost(5000)]
+            [1] = [Policy.AtMost(10000)],
+            [2] = [Policy.AtMost(5000)]
         });
         var decision = book.Evaluate(1, Pix);
         Assert.Equal(decision, book.Evaluate(decision.PolicyVersion, Pix));
@@ -189,17 +190,17 @@ public class PolicyTests
     {
         var wallet = new Wallet(10000);
         wallet.Reserve(8000);
-        new SettlementAnswer.Unknown().Apply(wallet,8000);
+        new SettlementAnswer.Unknown().Apply(wallet, 8000);
         Assert.Equal(2000, wallet.Available);
         SettlementAnswer? response = null;
-        (response ?? new SettlementAnswer.Rejected()).Apply(wallet,8000);
+        (response ?? new SettlementAnswer.Rejected()).Apply(wallet, 8000);
         Assert.Equal(10000, wallet.Available);
     }
 
     [Theory]
-    [InlineData(7999,true)]
-    [InlineData(8000,true)]
-    [InlineData(8001,false)]
+    [InlineData(7999, true)]
+    [InlineData(8000, true)]
+    [InlineData(8001, false)]
     public void SpecificationKeepsApiAndWorkerAligned(long cents, bool expected)
     {
         var request = Pix with { Cents = cents };
@@ -226,7 +227,7 @@ public class PolicyTests
         static Request UncheckedImport(string line)
         {
             var fields = line.Split('|');
-            return new(fields[0],fields[1],long.Parse(fields[2]));
+            return new(fields[0], fields[1], long.Parse(fields[2]));
         }
         Assert.Equal(0, UncheckedImport("P||0").Cents);
     }
@@ -234,13 +235,13 @@ public class PolicyTests
     [Fact]
     public void TransactionScriptCannotReserveTwiceAgainstTheSameFunds()
     {
-        var script = new ReserveScript("A",10000);
-        Assert.True(script.Run("A","P1",8000));
-        Assert.False(script.Run("A","P2",3000));
-        Assert.Equal(2000,script.Available("A"));
+        var script = new ReserveScript("A", 10000);
+        Assert.True(script.Run("A", "P1", 8000));
+        Assert.False(script.Run("A", "P2", 3000));
+        Assert.Equal(2000, script.Available("A"));
         var available = 2000L;
         void CopyWithMissingBalanceCheck(long cents) => available -= cents;
         CopyWithMissingBalanceCheck(3000);
-        Assert.Equal(-1000,available);
+        Assert.Equal(-1000, available);
     }
 }

@@ -6,10 +6,9 @@ using RabbitMQ.Client;
 
 namespace Pix.Worker;
 
-internal sealed record BrokerOptions(string Host, string Username, string Password)
+internal sealed record BrokerOptions(string Host, string Username, string Password, string Queue = "pix.liquidacoes")
 {
-    public const string Queue = "pix.liquidacoes";
-    public const string DeadLetters = "pix.liquidacoes.dlq";
+    public string DeadLetters => Queue + ".dlq";
 
     public IConnection Connect(string name) => new ConnectionFactory
     {
@@ -17,7 +16,7 @@ internal sealed record BrokerOptions(string Host, string Username, string Passwo
         AutomaticRecoveryEnabled = false, RequestedConnectionTimeout = TimeSpan.FromSeconds(5)
     }.CreateConnection(name);
 
-    public static void Declare(IModel channel)
+    public void Declare(IModel channel)
     {
         channel.QueueDeclare(DeadLetters, durable: true, exclusive: false, autoDelete: false, arguments: null);
         channel.QueueDeclare(Queue, durable: true, exclusive: false, autoDelete: false,
@@ -32,11 +31,16 @@ internal sealed record BrokerOptions(string Host, string Username, string Passwo
 internal sealed record PaymentEvent(int Version, Guid EventId, Guid PaymentId)
 {
     public static JsonSerializerOptions Json { get; } = new(JsonSerializerDefaults.Web);
+    [System.Text.Json.Serialization.JsonIgnore]
     public bool IsSupported => Version == 1 && EventId != Guid.Empty && PaymentId != Guid.Empty;
 }
 
 internal abstract class BrokerStage(PixStore store, BrokerOptions broker, ILogger logger) : BackgroundService
 {
+    protected PixStore Store { get; } = store;
+    protected BrokerOptions Broker { get; } = broker;
+    protected ILogger Log { get; } = logger;
+
     protected abstract Task RunChannelAsync(IModel channel, CancellationToken stop);
     protected override async Task ExecuteAsync(CancellationToken stop)
     {
@@ -44,17 +48,17 @@ internal abstract class BrokerStage(PixStore store, BrokerOptions broker, ILogge
         {
             try
             {
-                await store.InitializeAsync(stop);
-                using var connection = broker.Connect(GetType().Name);
+                await Store.InitializeAsync(stop);
+                using var connection = Broker.Connect(GetType().Name);
                 using var channel = connection.CreateModel();
-                BrokerOptions.Declare(channel);
+                Broker.Declare(channel);
                 await RunChannelAsync(channel, stop);
             }
             catch (OperationCanceledException) when (stop.IsCancellationRequested) { return; }
             catch (Exception e)
             {
                 // Disposing the channel requeues all unacknowledged deliveries.
-                logger.LogWarning(e, "{Stage} disconnected; retrying", GetType().Name);
+                Log.LogWarning(e, "{Stage} disconnected; retrying", GetType().Name);
                 await Task.Delay(TimeSpan.FromSeconds(2), stop);
             }
         }

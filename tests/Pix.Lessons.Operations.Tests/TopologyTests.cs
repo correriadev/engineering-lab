@@ -66,11 +66,20 @@ public class TopologyTests
     }
 
     [Fact, Trait("Pattern", "Microservices API Gateway")]
-    public void Gateway_preserves_identity_when_routing_an_initiation()
+    public async Task Gateway_preserves_identity_when_routing_an_initiation()
     {
-        using var request = new HttpRequestMessage(HttpMethod.Post, "https://local.test/pix");
+        const string body = """{"pagador":"A","recebedor":"B","valorCentavos":8000}""";
+        using var request = new HttpRequestMessage(HttpMethod.Post, "https://local.test/pix?lang=pt")
+        {
+            Content = new StringContent(body,System.Text.Encoding.UTF8,"application/json")
+        };
+        request.Headers.Add("X-Client-Id", "payer");
         request.Headers.Add("Idempotency-Key", "p1"); request.Headers.Add("X-Correlation-Id", "c1");
-        using var forwarded = PixGateway.Forward(request, new("https://upstream.test"));
+        using var forwarded = await PixGateway.ForwardAsync(request, new("https://upstream.test"));
+        Assert.Equal(body,await forwarded.Content!.ReadAsStringAsync());
+        Assert.Equal("application/json",forwarded.Content.Headers.ContentType!.MediaType);
+        Assert.Equal("payer",forwarded.Headers.GetValues("X-Client-Id").Single());
+        Assert.Equal("?lang=pt",forwarded.RequestUri!.Query);
         Assert.Equal("/payments", forwarded.RequestUri!.AbsolutePath);
         Assert.Equal("p1", forwarded.Headers.GetValues("Idempotency-Key").Single());
         Assert.Equal("c1", forwarded.Headers.GetValues("X-Correlation-Id").Single());
@@ -90,7 +99,7 @@ public class TopologyTests
             Assert.Equal(first.TraceId, retry.TraceId); Assert.Equal(first.ParentSpanId, retry.ParentSpanId);
             Assert.NotEqual(first.SpanId, retry.SpanId);
         }
-        using var orphan = new Activity("consume").SetIdFormat(ActivityIdFormat.W3C).Start();
+        using var orphan = new Activity("consume").SetParentId(ActivityTraceId.CreateRandom(), ActivitySpanId.CreateRandom()).Start();
         Assert.DoesNotContain(orphan.TraceId.ToString(), parent);
     }
 
@@ -108,7 +117,10 @@ public class TopologyTests
         var directory = new WorkerDirectory(); directory.Heartbeat("a", 4); directory.Heartbeat("b", 5);
         directory.Heartbeat("b", 10);
         Assert.Equal(new[] { "b" }, directory.Active(5));
-        var neverExpires = new HashSet<string> { "a", "b" }; Assert.Contains("a", neverExpires);
+        var neverExpires = new HashSet<string>();
+        void Register(string node) => neverExpires.Add(node);
+        Register("a"); Register("b"); Register("b");
+        Assert.Contains("a", neverExpires.Except(directory.Active(5)));
     }
 
     [Fact, Trait("Pattern", "Registry")]

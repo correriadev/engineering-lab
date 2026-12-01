@@ -12,7 +12,9 @@ public static class Boundary
 {
     public static Outcome Translate(string code) => code switch
     {
-        "SET" => Outcome.Settled, "REJ" => Outcome.Rejected, _ => Outcome.Unknown
+        "SET" => Outcome.Settled,
+        "REJ" => Outcome.Rejected,
+        _ => Outcome.Unknown
     };
 
     public static ExternalResult ProviderA(string id, long cents, string code)
@@ -76,7 +78,7 @@ public sealed class StatusStub(Func<string, Outcome> query) : IStatusPort
 public sealed record StoredPayment(string Id, long Cents, string InternalReservationKey);
 public sealed record PaymentView(string Id, long Cents)
 {
-    public static PaymentView From(StoredPayment row) => new(row.Id,row.Cents);
+    public static PaymentView From(StoredPayment row) => new(row.Id, row.Cents);
 }
 public sealed record PaymentSummary(Outcome Outcome, string? Receipt);
 public sealed class QueryFacade(IStatusPort status, Func<string, string?> receipt)
@@ -85,7 +87,7 @@ public sealed class QueryFacade(IStatusPort status, Func<string, string?> receip
         new(status.Lookup(id, context, CancellationToken.None), receipt(id));
 }
 
-public sealed class SettlementGateway(Action<string,long> submit, Func<string,ExternalResult> lookup)
+public sealed class SettlementGateway(Action<string, long> submit, Func<string, ExternalResult> lookup)
 {
     public ExternalResult Send(string id, long cents)
     {
@@ -95,13 +97,13 @@ public sealed class SettlementGateway(Action<string,long> submit, Func<string,Ex
     }
 }
 
-public sealed class ReceiptProxy(Func<string,string> read)
+public sealed class ReceiptProxy(Func<string, string> read)
 {
-    private readonly Dictionary<(string Owner,string Id),string> cache = [];
+    private readonly Dictionary<(string Owner, string Id), string> cache = [];
     public string Get(string owner, string id, string caller)
     {
         if (owner != caller) throw new UnauthorizedAccessException();
-        if (!cache.TryGetValue((owner,id),out var result)) cache[(owner,id)] = result = read(id);
+        if (!cache.TryGetValue((owner, id), out var result)) cache[(owner, id)] = result = read(id);
         return result;
     }
 }
@@ -125,9 +127,11 @@ public static class SettlementReader
         var wire = JsonSerializer.Deserialize<SettlementWire>(payload) ?? throw new JsonException("Missing result");
         if (string.IsNullOrWhiteSpace(wire.Id) || wire.Cents < 1 || string.IsNullOrWhiteSpace(wire.Status))
             throw new JsonException("Invalid settlement");
-        return new(wire.Id,wire.Cents,wire.Status switch
+        return new(wire.Id, wire.Cents, wire.Status switch
         {
-            "liquidado" => Outcome.Settled, "rejeitado" => Outcome.Rejected, _ => Outcome.Unknown
+            "liquidado" => Outcome.Settled,
+            "rejeitado" => Outcome.Rejected,
+            _ => Outcome.Unknown
         });
     }
 }

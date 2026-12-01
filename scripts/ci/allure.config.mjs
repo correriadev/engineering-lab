@@ -11,7 +11,7 @@ export default {
     ...base.plugins,
     awesome: {
       ...awesome,
-      options: { ...awesome.options, reportName: "Engineering Lab · Pix", groupBy: ["parentSuite", "suite", "subSuite"] },
+      options: { ...awesome.options, reportName: "Engineering Lab · Pix", groupBy: ["epic", "feature", "story"] },
     },
   },
 };

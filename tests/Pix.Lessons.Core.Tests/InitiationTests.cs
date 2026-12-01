@@ -193,7 +193,8 @@ public class InitiationTests
         Assert.Equal("A", intent.From.Account.Value);
         static string LegacyDebit(string payer, string recipient, string cents) => $"{payer}:{cents}";
         Assert.Equal("B:8000", LegacyDebit(Sample.To.Account.Value, Sample.From.Account.Value, "8000"));
-        Assert.False(typeof(Payer).IsAssignableFrom(typeof(Recipient)));
+        Assert.Contains("CS1503", ConsumerCompiler.Errors(
+            "new Transfer(new Recipient(new(\"A\")), new Recipient(new(\"B\")), new Money(8000))"));
     }
 
     [Fact]
@@ -247,7 +248,8 @@ public class InitiationTests
     {
         Assert.Equal(Sample, Steps.From(Sample.From).To(Sample.To).Pay(Sample.Amount));
         // Public return types determine what an incomplete consumer can call.
-        Assert.Null(typeof(IDestinationStep).GetMethod(nameof(IAmountStep.Pay)));
+        Assert.Empty(ConsumerCompiler.Errors("Steps.From(new(new(\"A\"))).To(new(new(\"B\"))).Pay(new(8000))"));
+        Assert.Contains("CS1061", ConsumerCompiler.Errors("Steps.From(new(new(\"A\"))).Pay(new(8000))"));
         var incomplete = new UnsafeDraft { Amount = Sample.Amount };
         Assert.Null(incomplete.Build().Destination);
     }

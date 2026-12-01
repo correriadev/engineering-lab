@@ -14,20 +14,23 @@ internal sealed class ParticipantClient(HttpClient http, ILogger<ParticipantClie
 
     public async Task<string> ResolveAsync(Payment payment, bool consultFirst, CancellationToken stop)
     {
+        using var budget = CancellationTokenSource.CreateLinkedTokenSource(stop);
+        budget.CancelAfter(TimeSpan.FromSeconds(5));
+        var attempt = budget.Token;
         string path = "/liquidacoes/" + Uri.EscapeDataString(payment.EndToEndId);
         try
         {
             if (consultFirst)
             {
-                using var lookup = await http.GetAsync(path, stop);
+                using var lookup = await http.GetAsync(path, attempt);
                 if (lookup.StatusCode != HttpStatusCode.NotFound)
-                    return await InterpretAsync(lookup, payment, stop);
+                    return await InterpretAsync(lookup, payment, attempt);
             }
             // A 404 can occur if the client crashed before the first submission.
             // The stable external ID makes concurrent resubmission safe at the participant.
             var command = new Instruction(payment.Pagador, payment.Recebedor, payment.ValorCentavos, payment.OriginalEndToEndId);
-            using var response = await http.PutAsJsonAsync(path, command, stop);
-            return await InterpretAsync(response, payment, stop);
+            using var response = await http.PutAsJsonAsync(path, command, attempt);
+            return await InterpretAsync(response, payment, attempt);
         }
         catch (HttpRequestException e)
         {

@@ -58,10 +58,13 @@ public class ClosingTests
     {
         var statement = new Statement();
         statement.Apply(Example()[0]);
-        var neverInvalidated = statement.Total;
-        statement.Apply(Example()[2]);
+        var raw = new List<Movement> { Example()[0] };
+        long? unsafeCache = null;
+        long UnsafeRead() => unsafeCache ??= ClosingLedger.ByAccount(raw).Values.Sum();
+        Assert.Equal(8000, statement.Total); Assert.Equal(8000,UnsafeRead());
+        statement.Apply(Example()[2]); raw.Add(Example()[2]);
         Assert.Equal(6000, statement.Total);
-        Assert.Equal(8000, neverInvalidated);
+        Assert.Equal(8000, UnsafeRead());
     }
 
     [Fact, Trait("Pattern", "Double Buffer")]
@@ -116,7 +119,8 @@ public class ClosingTests
         Assert.False(settled);
         clock.Step();
         Assert.True(settled);
-        Assert.False(wall >= due);
+        bool WallClockFixture(DateTimeOffset instant) => instant >= due;
+        Assert.False(WallClockFixture(wall)); Assert.True(WallClockFixture(wall.AddMinutes(1)));
     }
 
     [Fact, Trait("Pattern", "Iterator")]
@@ -162,7 +166,7 @@ public class ClosingTests
         Point[] points = [new("west", 1, 1), new("east", 10, 1)];
         var map = new SupportMap(points, 10);
         Assert.Equal("east", Assert.Single(map.Within(9, 1, 2)).Name);
-        Assert.Empty(points.Where(p => p.X / 10 == 9 / 10 && Math.Abs(p.X - 9) <= 2));
+        Assert.DoesNotContain(points, p => p.X / 10 == 9 / 10 && Math.Abs(p.X - 9) <= 2);
     }
 
     [Fact, Trait("Pattern", "Update Method")]
@@ -173,7 +177,10 @@ public class ClosingTests
             .Where(p => p.Settled).Select(p => p.Id).ToArray();
         Assert.Equal(new[] { 2 }, Due(entities));
         Assert.Equal(Due(entities), Due(entities.Reverse()));
-        Assert.NotEqual(Due(entities)[0], entities.Take(1).Single().Id);
+        static int[] PositionBased(IEnumerable<SimPayment> items, int elapsed) =>
+            items.Select((p,index) => (p,index)).Where(x => x.index < elapsed).Select(x => x.p.Id).ToArray();
+        Assert.Equal(new[] { 1 }, PositionBased(entities,1));
+        Assert.Equal(new[] { 2 }, PositionBased(entities.Reverse(),1));
     }
 
     [Fact, Trait("Pattern", "Visitor")]

@@ -5,3 +5,7 @@ Abra a coleção `bruno/` no Bruno, selecione o ambiente **Local** e execute em 
 A iniciação usa um centavo da conta sintética `conta-b` e a mesma chave de idempotência em cada execução. Os IDs retornados passam para as requisições de repetição e consulta. O pagamento utilizado nos testes diretos do participante tem identidade exclusiva da coleção. A coleção pode ser repetida na mesma instalação.
 
 Na CI, a partir de `contracts/bruno`, execute `bru run --env Local --reporter-junit /caminho/contratos.xml`. A suíte xUnit cobre concorrência, falhas após commit e efeitos nos saldos. Inicialização e configuração da infraestrutura estão no README do repositório.
+
+## Entrega assíncrona
+
+O contrato do envelope `pix.liquidacoes` está em [pix-liquidacao.v1.schema.json](events/pix-liquidacao.v1.schema.json). `eventId` identifica uma publicação lógica e deve sobreviver à reentrega. `paymentId` identifica a instrução no PSP. O worker busca no armazenamento o valor, o destino e a identidade da operação externa. O recebimento de uma versão maior desconhecida deve levar à fila de mensagens mortas. As fixtures em [events/fixtures](events/fixtures) representam uma versão histórica, um campo opcional e uma quebra de versão.

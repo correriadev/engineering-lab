@@ -55,13 +55,15 @@ internal sealed class PixScenario : IDisposable
     public Task<HttpResponseMessage> SubmitAsync(string key, long cents, string? recipient = null) =>
         SendAsync("/pix/pagamentos", key, new { pagador = Payer, recebedor = recipient ?? Recipient, valorCentavos = cents });
 
-    public Task<HttpResponseMessage> RefundAsync(Guid original, string key, long cents) =>
-        SendAsync($"/pix/pagamentos/{original}/devolucoes", key, new { valorCentavos = cents });
+    public Task<HttpResponseMessage> RefundAsync(Guid original, string key, long cents, string? initiatingReceiver = null) =>
+        SendAsync($"/pix/pagamentos/{original}/devolucoes", key, new { valorCentavos = cents },
+            receiverAccount: initiatingReceiver ?? Recipient);
 
-    private async Task<HttpResponseMessage> SendAsync(string route, string key, object payload)
+    private async Task<HttpResponseMessage> SendAsync(string route, string key, object payload, string? receiverAccount = null)
     {
         using var request = new HttpRequestMessage(HttpMethod.Post, route);
-        request.Headers.Add("X-Client-Id", ClientId);
+        request.Headers.Add("X-Client-Id", receiverAccount is null ? ClientId : $"receiver-{scenario}");
+        if (receiverAccount is not null) request.Headers.Add("X-Receiver-Account", receiverAccount);
         request.Headers.Add("Idempotency-Key", key);
         request.Content = JsonContent.Create(payload);
         return await psp.SendAsync(request);

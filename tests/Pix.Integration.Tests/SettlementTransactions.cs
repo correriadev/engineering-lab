@@ -136,4 +136,32 @@ public sealed class SettlementTransactions(IsolatedPixDatabase db) : IClassFixtu
         Assert.Equal(1L, await db.CountAsync("SELECT COUNT(*) FROM dbo.Outbox WHERE PaymentId=@id", payment.PaymentId));
         Assert.Equal(1L, await db.CountAsync("SELECT COUNT(*) FROM dbo.Ledger WHERE PaymentId=@id AND Kind='debito'", payment.PaymentId));
     }
+
+    [Fact]
+    public async Task Uma_identidade_de_evento_nao_pode_ser_atribuida_a_outro_pagamento_com_estado_diferente()
+    {
+        var payer = await db.SeedAsync(20000);
+        var first = await db.Store.CreatePaymentAsync(payer, "A", new PaymentRequest(payer, "dest-a", 8000), Ct);
+        var second = await db.Store.CreatePaymentAsync(payer, "B", new PaymentRequest(payer, "dest-b", 8000), Ct);
+        var eventId = Guid.NewGuid();
+        await db.Store.ApplyResultAsync(eventId, first.PaymentId, "em_conciliacao", Ct);
+        var conflict = await Assert.ThrowsAsync<PixRuleException>(
+            () => db.Store.ApplyResultAsync(eventId, second.PaymentId, "liquidado", Ct));
+        Assert.Equal("evento_conflitante", conflict.Code);
+        Assert.Equal("aceito", (await db.Store.GetPaymentAsync(second.PaymentId, Ct))!.Status);
+        Assert.Equal(0L, await db.CountAsync("SELECT COUNT(*) FROM dbo.Ledger WHERE PaymentId=@id", second.PaymentId));
+
+        // The same first command can later receive a terminal answer; a delayed unknown never reopens it.
+        Assert.True(await db.Store.ApplyResultAsync(eventId, first.PaymentId, "liquidado", Ct));
+        Assert.False(await db.Store.ApplyResultAsync(Guid.NewGuid(), first.PaymentId, "em_conciliacao", Ct));
+        Assert.Equal("liquidado", (await db.Store.GetPaymentAsync(first.PaymentId, Ct))!.Status);
+        var contradictory = await Assert.ThrowsAsync<PixRuleException>(
+            () => db.Store.ApplyResultAsync(Guid.NewGuid(), first.PaymentId, "rejeitado", Ct));
+        Assert.Equal("resultado_conflitante", contradictory.Code);
+        var account = await db.Store.GetAccountAsync(payer, Ct);
+        Assert.NotNull(account);
+        Assert.Equal(4000L, account.DisponivelCentavos);
+        Assert.Equal(8000L, account.ReservadoCentavos);
+        Assert.Equal(8000L, account.DebitadoCentavos);
+    }
 }

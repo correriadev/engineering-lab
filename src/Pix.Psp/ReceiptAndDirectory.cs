@@ -39,10 +39,10 @@ public static class ReceiptAndDirectory
     private static async Task<IResult> InitiateByKey(KeyTransfer input, HttpRequest http,
         PixStore store, IHttpClientFactory clients, CancellationToken cancellation)
     {
-        string client = http.Headers["X-Client-Id"].ToString();
-        string key = http.Headers["Idempotency-Key"].ToString();
+        string client = RequiredHeader(http, "X-Client-Id");
+        string key = RequiredHeader(http, "Idempotency-Key");
         PixRules.RequireIdentifier(client, 100);
-        PixRules.RequireIdentifier(key, 100);
+        PixRules.RequireIdentifier(key, 128);
         PixRules.RequireIdentifier(input.Pagador, 100);
         PixRules.RequireIdentifier(input.Chave, 100);
         PixRules.RequirePositive(input.ValorCentavos);
@@ -78,6 +78,13 @@ public static class ReceiptAndDirectory
         var payment = await store.CreatePaymentAsync(client, key,
             new PaymentRequest(input.Pagador, receiver, input.ValorCentavos) { PixKey = input.Chave }, cancellation);
         return Results.Accepted($"/pix/pagamentos/{payment.PaymentId}", payment);
+    }
+
+    private static string RequiredHeader(HttpRequest request, string name)
+    {
+        if (!request.Headers.TryGetValue(name, out var values) || values.Count != 1 || string.IsNullOrWhiteSpace(values[0]))
+            throw new PixRuleException("cabecalho_invalido");
+        return values[0]!;
     }
 
     private static IResult Unavailable() => Results.Json(new { code = "diretorio_indisponivel" }, statusCode: 502);

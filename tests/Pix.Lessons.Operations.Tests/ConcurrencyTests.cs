@@ -180,8 +180,12 @@ public class ConcurrencyTests
         await Assert.ThrowsAsync<TimeoutException>(() => AsyncStatus.FromCallback((_, fail, _) => fail(new TimeoutException())));
         await Assert.ThrowsAnyAsync<OperationCanceledException>(() => AsyncStatus.FromCallback((_, _, cancel) => cancel()));
         Assert.Equal("liquidado", await AsyncStatus.FromCallback((ok, _, _) => ok("liquidado")));
-        string Mask(Exception _) => "liquidado";
-        Assert.Equal("liquidado", Mask(new TimeoutException()));
+        async Task<string> TimeoutAsSuccess(Task<string> query)
+        {
+            try { return await query; }
+            catch (TimeoutException) { return "liquidado"; }
+        }
+        Assert.Equal("liquidado", await TimeoutAsSuccess(Task.FromException<string>(new TimeoutException())));
     }
 
     [Fact, Trait("Pattern", "Reactor")]

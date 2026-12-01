@@ -15,7 +15,7 @@ internal sealed class OutboxRelay(PixStore store, BrokerOptions broker, ILogger<
         channel.BasicReturn += (_, _) => Interlocked.Exchange(ref returned, 1);
         while (!stop.IsCancellationRequested)
         {
-            var rows = await store.GetPendingOutboxAsync(64, stop);
+            var rows = await Store.GetPendingOutboxAsync(64, stop);
             foreach (var row in rows)
             {
                 var message = new PaymentEvent(1, row.EventId, row.PaymentId);
@@ -23,13 +23,13 @@ internal sealed class OutboxRelay(PixStore store, BrokerOptions broker, ILogger<
                 properties.Persistent = true;
                 properties.ContentType = "application/json";
                 properties.MessageId = row.EventId.ToString();
-                channel.BasicPublish("", BrokerOptions.Queue, mandatory: true, properties,
+                channel.BasicPublish("", Broker.Queue, mandatory: true, properties,
                     JsonSerializer.SerializeToUtf8Bytes(message, PaymentEvent.Json));
                 channel.WaitForConfirmsOrDie(TimeSpan.FromSeconds(5));
                 if (Volatile.Read(ref returned) != 0)
                     throw new IOException("RabbitMQ returned an unroutable outbox event.");
                 // A crash before this update intentionally permits a duplicate delivery.
-                await store.MarkPublishedAsync(row.EventId, stop);
+                await Store.MarkPublishedAsync(row.EventId, stop);
             }
             if (rows.Count == 0) await Task.Delay(200, stop);
         }

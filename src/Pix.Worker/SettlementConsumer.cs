@@ -13,7 +13,7 @@ internal sealed class SettlementConsumer(PixStore store, BrokerOptions broker, P
     {
         while (!stop.IsCancellationRequested)
         {
-            var delivery = channel.BasicGet(BrokerOptions.Queue, autoAck: false);
+            var delivery = channel.BasicGet(Broker.Queue, autoAck: false);
             if (delivery is null)
             {
                 await Task.Delay(150, stop);
@@ -26,15 +26,21 @@ internal sealed class SettlementConsumer(PixStore store, BrokerOptions broker, P
 
             if (envelope is not { IsSupported: true })
             {
-                logger.LogWarning("Dead-lettered invalid or unsupported settlement envelope");
+                Log.LogWarning("Dead-lettered invalid or unsupported settlement envelope");
                 channel.BasicReject(delivery.DeliveryTag, requeue: false);
                 continue;
             }
 
-            var payment = await store.GetPaymentAsync(envelope.PaymentId, stop);
+            if (await Store.GetOutboxPaymentIdAsync(envelope.EventId, stop) != envelope.PaymentId)
+            {
+                Log.LogWarning("Dead-lettered inconsistent event identity {EventId}", envelope.EventId);
+                channel.BasicReject(delivery.DeliveryTag, requeue: false);
+                continue;
+            }
+            var payment = await Store.GetPaymentAsync(envelope.PaymentId, stop);
             if (payment is null)
             {
-                logger.LogWarning("Dead-lettered event {EventId} referencing a missing payment", envelope.EventId);
+                Log.LogWarning("Dead-lettered event {EventId} referencing a missing payment", envelope.EventId);
                 channel.BasicReject(delivery.DeliveryTag, requeue: false);
                 continue;
             }
@@ -44,16 +50,24 @@ internal sealed class SettlementConsumer(PixStore store, BrokerOptions broker, P
                 // An unacknowledged message may have reached the participant before a crash.
                 var consultFirst = delivery.Redelivered || payment.Status == "em_conciliacao";
                 var status = await participant.ResolveAsync(payment, consultFirst, stop);
-                await store.ApplyResultAsync(envelope.EventId, payment.PaymentId, status, stop);
+                if (!delivery.Redelivered && status == "liquidado" &&
+                    payment.Recebedor == config["Worker:PauseAfterParticipantFor"])
+                {
+                    // Used by the isolated crash experiment. The test kills this process while the
+                    // broker delivery is unacknowledged and the PSP has not committed the outcome.
+                    Log.LogInformation("PIX_LAB_PAUSE_AFTER_EXTERNAL {EventId} {PaymentId}", envelope.EventId, payment.PaymentId);
+                    await Task.Delay(Timeout.InfiniteTimeSpan, stop);
+                }
+                await Store.ApplyResultAsync(envelope.EventId, payment.PaymentId, status, stop);
             }
             if (!delivery.Redelivered && payment.Recebedor == config["Worker:RedeliverBeforeAckFor"])
             {
                 channel.BasicNack(delivery.DeliveryTag, multiple: false, requeue: true);
-                logger.LogInformation("PIX_LAB_NACK {EventId}", envelope.EventId);
+                Log.LogInformation("PIX_LAB_NACK {EventId}", envelope.EventId);
                 continue;
             }
             channel.BasicAck(delivery.DeliveryTag, multiple: false);
-            if (delivery.Redelivered) logger.LogInformation("PIX_LAB_REDELIVERY {EventId}", envelope.EventId);
+            if (delivery.Redelivered) Log.LogInformation("PIX_LAB_REDELIVERY {EventId}", envelope.EventId);
         }
     }
 }

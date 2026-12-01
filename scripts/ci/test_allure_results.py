@@ -35,3 +35,39 @@ class ReportConversion(unittest.TestCase):
             (raw / "bruno.xml").write_text("<testsuite/>")
             with self.assertRaisesRegex(ValueError, "No test cases"):
                 convert(raw, raw / "out")
+
+    def test_maps_parameterized_trx_and_removes_sensitive_details_from_raw_and_attachments(self):
+        import os
+        from unittest.mock import patch
+        from sanitize_evidence import clean_reports
+        from catalogue import verify_coverage
+
+        with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, {"PIX_BROKER_PASSWORD":"synthetic-secret"}):
+            raw, clean, out = [Path(directory) / name for name in ("raw", "clean", "out")]
+            raw.mkdir()
+            project, cls, method = "Pix.Lessons.Core.Tests", "Pix.Tests.Money", "PreservesCents"
+            trx = ('<TestRun><Results><UnitTestResult testName="PreservesCents(amount:80)" testId="a" '
+                   'startTime="2025-01-01T10:00:00Z" endTime="2025-01-01T10:00:01Z" outcome="Failed">'
+                   '<Output><StdOut>amqp://me:testpass@broker\nsynthetic-secret\nAuthorization: Bearer some-token'
+                   '</StdOut><ErrorInfo><Message>Server=sql;Database=Pix;User Id=sa;Password=sql-secret;'
+                   '</Message></ErrorInfo></Output></UnitTestResult></Results><TestDefinitions>'
+                   f'<UnitTest id="a"><TestMethod className="{cls}" name="{method}(amount:80)"/></UnitTest>'
+                   '</TestDefinitions></TestRun>')
+            (raw / (project + ".trx")).write_text(trx)
+            key = project, cls, method
+            record = dict(scenario="R$ 80", counterexample="Double debit", capability="Saldo",
+                          module=2, testClass=cls, testMethod=method, pattern="Money", source="https://example.org/")
+            clean_reports(raw, clean)
+            self.assertTrue(convert(clean, out, catalogue={key:record}, coverage=out / "coverage.json"))
+            result = json.loads(next(out.glob("*-result.json")).read_text())
+            self.assertIn("Double debit", result["description"])
+            self.assertIn({"name":"story","value":"Money"}, result["labels"])
+            self.assertIn({"name":"feature","value":"Saldo"}, result["labels"])
+            files = list(clean.iterdir()) + list(out.iterdir())
+            evidence = "\n".join(p.read_text() for p in files)
+            for term in ("testpass", "synthetic-secret", "some-token", "sql-secret", "Server=sql"):
+                self.assertNotIn(term, evidence)
+            self.assertFalse(verify_coverage({key:record}, set(), {"orphan"}, out / "coverage.json"))
+            incomplete = json.loads((out / "coverage.json").read_text())
+            self.assertEqual(["Money"], incomplete["missingPatterns"])
+            self.assertEqual(["orphan"], incomplete["unmappedLessonTests"])

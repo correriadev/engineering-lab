@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Instrução para processar uma operação Pix do laboratório",
+  "type": "object",
+  "required": ["version", "eventId", "paymentId"],
+  "properties": {
+    "version": { "const": 1 },
+    "eventId": { "$ref": "#/$defs/identity" },
+    "paymentId": { "$ref": "#/$defs/identity" }
+  },
+  "$defs": {
+    "identity": {
+      "type": "string",
+      "format": "uuid",
+      "not": { "const": "00000000-0000-0000-0000-000000000000" }
+    }
+  },
+  "additionalProperties": true
+}

@@ -116,6 +116,8 @@ public sealed class PixJourneys
         var original = await pix.AcceptedAsync("original", 8000);
         await pix.WaitForStatusAsync(original.PaymentId, "liquidado");
 
+        using var byPayer = await pix.RefundAsync(original.PaymentId, "pagador", 4000, pix.Payer);
+        Assert.Equal(HttpStatusCode.Forbidden, byPayer.StatusCode);
         var amounts = new long[] { 6000, 4000 };
         var replies = await Task.WhenAll(amounts.Select(cents => pix.RefundAsync(original.PaymentId, $"dev-{cents}", cents)));
         try
@@ -124,6 +126,11 @@ public sealed class PixJourneys
             var index = Array.FindIndex(replies, reply => reply.StatusCode == HttpStatusCode.Accepted);
             Assert.InRange(index, 0, replies.Length - 1);
             var accepted = await PixScenario.ReadAsync<Payment>(replies[index]);
+            using var repeated = await pix.RefundAsync(original.PaymentId, $"dev-{amounts[index]}", amounts[index]);
+            Assert.Equal(HttpStatusCode.Accepted, repeated.StatusCode);
+            Assert.Equal(accepted.PaymentId, (await PixScenario.ReadAsync<Payment>(repeated)).PaymentId);
+            using var wrongActor = await pix.RefundAsync(original.PaymentId, $"dev-{amounts[index]}", amounts[index], pix.Payer);
+            Assert.Equal(HttpStatusCode.Forbidden, wrongActor.StatusCode);
             await pix.WaitForStatusAsync(accepted.PaymentId, "liquidado");
             await pix.WaitForStatusAsync(original.PaymentId, "liquidado");
             var ledger = await pix.ExternalLedgerAsync();
