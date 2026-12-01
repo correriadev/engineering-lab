@@ -77,7 +77,12 @@ public sealed class DistributedTraceTests
         }
         finally
         {
-            Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
+            using var cleanup = new Microsoft.Data.Sqlite.SqliteConnection(
+                new Microsoft.Data.Sqlite.SqliteConnectionStringBuilder
+                {
+                    DataSource = Path.Combine(directory.FullName, "participant.db")
+                }.ToString());
+            Microsoft.Data.Sqlite.SqliteConnection.ClearPool(cleanup);
             directory.Delete(recursive: true);
         }
     }

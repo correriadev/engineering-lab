@@ -14,6 +14,10 @@ O PSP registra a intenção e a reserva no SQL Server. Um worker publica a Outbo
 
 O [plano de estudo](docs/plano.md) relaciona os marcos aos critérios de aceite.
 
+### Visual Studio no Windows
+
+Com .NET 10 e Docker Desktop em modo Linux, copie `.env.example` para `.env` e defina as duas senhas locais. Para SQL Server, use uma senha forte compatível com a política da imagem. Inicie a infraestrutura com `docker compose up -d --build`. Copie `pix.runsettings.example` para `pix.local.runsettings` e preencha os mesmos valores. Em **Test → Configure Run Settings → Select Solution Wide runsettings File**, selecione a cópia local. No **Test Explorer**, execute a suíte ou um método individual. Para a jornada de navegador, use o instalador do Chromium indicado no guia da infraestrutura após compilar em Release. [Configuração de exemplo](pix.runsettings.example)
+
 ## O que estudar
 
 | Pergunta | Entrada |

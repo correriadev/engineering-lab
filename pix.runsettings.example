@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RunSettings>
+  <RunConfiguration>
+    <EnvironmentVariables>
+      <PIX_PSP_URL>http://127.0.0.1:5100</PIX_PSP_URL>
+      <PIX_PARTICIPANT_URL>http://127.0.0.1:5101</PIX_PARTICIPANT_URL>
+      <PIX_REDIS>127.0.0.1:6379</PIX_REDIS>
+      <PIX_BROKER_HOST>127.0.0.1</PIX_BROKER_HOST>
+      <PIX_BROKER_PASSWORD>SUBSTITUA-PELO-VALOR-LOCAL</PIX_BROKER_PASSWORD>
+      <PIX_SQL_PASSWORD>SUBSTITUA-PELO-VALOR-LOCAL</PIX_SQL_PASSWORD>
+      <PIX_SQL_CONNECTION>Server=tcp:127.0.0.1,1433;Database=Pix;User Id=sa;Password=SUBSTITUA-PELO-VALOR-LOCAL;Encrypt=True;TrustServerCertificate=True</PIX_SQL_CONNECTION>
+    </EnvironmentVariables>
+  </RunConfiguration>
+</RunSettings>

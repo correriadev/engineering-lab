@@ -1,0 +1,28 @@
+meta {
+  name: Solicitação de devolução por outra conta
+  type: http
+  seq: 20
+}
+
+post {
+  url: {{pspUrl}}/pix/pagamentos/{{paymentId}}/devolucoes
+  body: json
+  auth: none
+}
+
+headers {
+  X-Client-Id: bruno-lab-pix
+  Idempotency-Key: devolucao-sem-permissao
+  X-Receiver-Account: conta-b
+}
+
+body:json {
+  {"valorCentavos": 1}
+}
+
+tests {
+  test("O pagador original não pode solicitar a devolução em nome do recebedor", function () {
+    expect(res.getStatus()).to.equal(403);
+    expect(res.getBody().code).to.equal("recebedor_nao_autorizado");
+  });
+}

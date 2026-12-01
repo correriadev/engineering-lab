@@ -91,9 +91,9 @@ public sealed partial class PixStore(string connectionString)
         await using var connection = await OpenAsync(token);
         using var command = new SqlCommand(CreateSql, connection);
         // Persist only the W3C context for this original command. A replay retains the first trace.
-        var requestSpan = Activity.Current;
-        command.Parameters.Add("@traceParent", SqlDbType.VarChar, 55).Value =
-            (object?)(requestSpan?.IdFormat == ActivityIdFormat.W3C ? requestSpan.Id : null) ?? DBNull.Value;
+        using var commandSpan = Activity.Current?.IdFormat == ActivityIdFormat.W3C
+            ? null : new Activity("pix.accept").SetIdFormat(ActivityIdFormat.W3C).Start();
+        command.Parameters.Add("@traceParent", SqlDbType.VarChar, 55).Value = Activity.Current!.Id!;
         AddString(command, "@clientId", clientId, 100);
         AddString(command, "@key", key, 128);
         AddString(command, "@payer", payer, 100);

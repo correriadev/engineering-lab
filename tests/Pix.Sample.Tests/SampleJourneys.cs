@@ -89,19 +89,45 @@ public sealed class SampleJourneys(ITestOutputHelper evidence)
         using var playwright = await Playwright.CreateAsync();
         await using var browser = await playwright.Chromium.LaunchAsync(new() { Headless = true });
         var page = await browser.NewPageAsync();
-        await page.GotoAsync(Psp);
-        await page.GetByLabel("Conta de origem").FillAsync(payer);
-        await page.GetByLabel("Valor em reais").FillAsync("80,00");
-        await page.GetByRole(AriaRole.Button, new() { Name = "Enviar Pix" }).ClickAsync();
-        await page.GetByText("Pagamento aceito.", new() { Exact = false }).WaitForAsync();
-        var id = Guid.Parse(await page.GetByLabel("Identificador do pagamento").InputValueAsync());
-        using var client = new HttpClient { BaseAddress = new Uri(Psp) };
-        await WaitSettled(client, id);
-        await page.GetByRole(AriaRole.Button, new() { Name = "Consultar" }).ClickAsync();
-        await page.GetByText("Valor liquidado").WaitForAsync();
-        Assert.Equal("R$ 80,00", (await page.Locator("#total").InnerTextAsync()).Replace('\u00a0',' '));
-        Assert.Equal("Liquidado", await page.Locator("#state").InnerTextAsync());
-        evidence.WriteLine($"paymentId={id:D}; portal=Liquidado; comprovante=8000 centavos");
+        try
+        {
+            await page.GotoAsync(Psp);
+            await page.GetByLabel("Conta de origem").FillAsync(payer);
+            await page.GetByLabel("Valor em reais").FillAsync("80,00");
+            await page.GetByRole(AriaRole.Button, new() { Name = "Enviar Pix" }).ClickAsync();
+            await page.GetByText("Pagamento aceito.", new() { Exact = false }).WaitForAsync();
+            var id = Guid.Parse(await page.GetByLabel("Identificador do pagamento").InputValueAsync());
+            using var client = new HttpClient { BaseAddress = new Uri(Psp) };
+            await WaitSettled(client, id);
+            await page.GetByRole(AriaRole.Button, new() { Name = "Consultar" }).ClickAsync();
+            await page.GetByText("Valor liquidado").WaitForAsync();
+            Assert.Equal("R$ 80,00", (await page.Locator("#total").InnerTextAsync()).Replace('\u00a0',' '));
+            Assert.Equal("Liquidado", await page.Locator("#state").InnerTextAsync());
+            evidence.WriteLine($"paymentId={id:D}; portal=Liquidado; comprovante=8000 centavos");
+        }
+        catch
+        {
+            try
+            {
+                await AttachPortalCaptureAsync(page);
+            }
+            catch (Exception captureError)
+            {
+                evidence.WriteLine($"Falha ao registrar captura: {captureError.GetType().Name}");
+            }
+            throw;
+        }
+        await AttachPortalCaptureAsync(page);
+    }
+
+    private async Task AttachPortalCaptureAsync(IPage page)
+    {
+        var directory = Environment.GetEnvironmentVariable("PIX_BROWSER_EVIDENCE");
+        if (string.IsNullOrWhiteSpace(directory)) return;
+        Directory.CreateDirectory(directory);
+        var file = $"receipt-{correlation:N}.png";
+        await page.ScreenshotAsync(new() { Path = Path.Combine(directory, file), FullPage = true, Timeout = 5000 });
+        evidence.WriteLine($"PIX_BROWSER_CAPTURE={file}");
     }
 
     private async Task SeedAsync()

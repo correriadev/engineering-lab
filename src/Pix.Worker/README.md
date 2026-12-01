@@ -25,3 +25,15 @@ O comando recupera o paymentId diretamente da outbox e recompõe o envelope supo
 ## Ensaio automatizado
 
 Em `Pix.Integration.Tests/BrokerRedriveTests`, uma fila exclusiva da fixture recebe um envelope que contradiz a outbox real. O teste confirma a ausência de liquidação, verifica a retenção após um redrive inválido, repara o envelope, observa o ACK de uma reentrega e confronta o débito com o extrato do participante. A conexão usa o RabbitMQ do Compose, a instância SQL de teste e o participante HTTP do laboratório. O teste cria e remove seu banco e suas filas.
+
+## Correlação da iniciação à conciliação
+
+O PSP grava o `traceparent` W3C de sua atividade HTTP na outbox dentro do commit do pagamento. A repetição idempotente encontra a linha original e conserva esse contexto. O relay cria o span produtor `pix.publish` e leva seu contexto no header AMQP `traceparent`. O envelope JSON v1 permanece compatível com as mensagens já gravadas.
+
+Cada entrega abre um span `pix.consume`. A reentrega tem o mesmo span produtor como pai e um novo identificador de span consumidor. O `HttpClient` do .NET propaga esse contexto na chamada real de liquidação. Uma consulta posterior do conciliador cria `pix.reconcile` com o contexto original da outbox. Desse modo, as sondagens continuam no mesmo trace mesmo após o reinício do worker. O redrive cria um novo span produtor a partir da outbox.
+
+A causalidade de cada publicação deste fluxo é representada por uma relação pai–filho. O laboratório processa um evento por entrega. As sondagens têm como pai o aceite durável, portanto o trace não afirma uma ligação direta com a última tentativa do consumidor. Linhas antigas e mensagens sem qualquer contexto válido continuam processáveis e podem iniciar traces independentes.
+
+Os logs `PIX_TRACE` mostram etapa, trace, span, pai e indicador de reentrega. O simulador expõe `GET /lab/traces/{traceId}` para conferir quais tentativas GET ou PUT recebeu. Esse diário contém apenas método e identificadores W3C, retém as 4.096 observações mais recentes em memória e reinicia com o processo. O extrato financeiro persistido continua disponível como evidência independente.
+
+O teste de distribuição exercita o cliente do worker contra Kestrel usando o participante real com perda de resposta. O teste de integração inspeciona o header de uma publicação real no RabbitMQ e de sua reentrega. O E2E de R$ 80 conecta a evidência de correlação ao registro único nos dois lados da transferência.

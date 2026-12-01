@@ -1,0 +1,31 @@
+meta {
+  name: Repetir a mesma devolução
+  type: http
+  seq: 18
+}
+
+put {
+  url: {{participantUrl}}/liquidacoes/EBRUNOR01
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "pagador": "destino-bruno",
+    "recebedor": "origem-bruno",
+    "valorCentavos": 419,
+    "originalEndToEndId": "EBRUNO00000000000000000000000001"
+  }
+}
+
+tests {
+  test("Repetir a mesma devolução", function () {
+    expect(res.getStatus()).to.equal(200);
+    const item = res.getBody();
+    expect(item.status).to.equal("liquidado");
+    expect(item.endToEndId).to.equal("EBRUNOR01");
+    expect(item.originalEndToEndId).to.equal("EBRUNO00000000000000000000000001");
+    expect(item.valorCentavos).to.equal(419);
+  });
+}

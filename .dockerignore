@@ -9,3 +9,6 @@ artifacts
 **/node_modules
 **/__pycache__
 **/.pytest_cache
+pix.local.runsettings
+erl_crash.dump
+participant.db*

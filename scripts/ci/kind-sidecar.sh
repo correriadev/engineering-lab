@@ -34,6 +34,6 @@ k=(kubectl --context "$context")
 pod=$("${k[@]}" get pod -l app=pix-psp -o jsonpath='{.items[0].metadata.name}')
 "${k[@]}" port-forward "pod/$pod" 15102:8080 >/dev/null 2>&1 &
 forward_pid=$!
-scripts/ci/wait-http.sh http://localhost:15102/health
+scripts/ci/wait-http.sh http://localhost:15102/health/ready
 mkdir -p artifacts/raw
 PIX_KIND_CONTEXT="$context" PIX_KIND_POD="$pod" python3 -m pytest -q infra/kind/test_sidecar.py --junitxml=artifacts/raw/sidecar.xml -o junit_logging=all

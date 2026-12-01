@@ -1,0 +1,31 @@
+meta {
+  name: Devolver parte do valor liquidado
+  type: http
+  seq: 17
+}
+
+put {
+  url: {{participantUrl}}/liquidacoes/EBRUNOR01
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "pagador": "destino-bruno",
+    "recebedor": "origem-bruno",
+    "valorCentavos": 419,
+    "originalEndToEndId": "EBRUNO00000000000000000000000001"
+  }
+}
+
+tests {
+  test("Devolver parte do valor liquidado", function () {
+    expect(res.getStatus()).to.equal(200);
+    const item = res.getBody();
+    expect(item.status).to.equal("liquidado");
+    expect(item.endToEndId).to.equal("EBRUNOR01");
+    expect(item.originalEndToEndId).to.equal("EBRUNO00000000000000000000000001");
+    expect(item.valorCentavos).to.equal(419);
+  });
+}

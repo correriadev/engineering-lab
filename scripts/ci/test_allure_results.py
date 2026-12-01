@@ -71,3 +71,28 @@ class ReportConversion(unittest.TestCase):
             incomplete = json.loads((out / "coverage.json").read_text())
             self.assertEqual(["Money"], incomplete["missingPatterns"])
             self.assertEqual(["orphan"], incomplete["unmappedLessonTests"])
+
+    def test_browser_and_operation_attachments_survive_report_conversion(self):
+        import base64
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            raw, out, shots = [root / item for item in ("raw", "out", "shots")]
+            raw.mkdir()
+            shots.mkdir()
+            shot = "receipt-" + "a" * 32 + ".png"
+            png = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jZGoAAAAASUVORK5CYII=")
+            (shots / shot).write_bytes(png)
+            (raw / "Pix.Sample.Tests.trx").write_text(
+                '<TestRun><Results><UnitTestResult testName="Portal" startTime="2025-01-01T00:00:00Z" '
+                'endTime="2025-01-01T00:00:01Z" outcome="Passed"><Output>'
+                f'<StdOut>PIX_BROWSER_CAPTURE={shot}</StdOut></Output></UnitTestResult></Results></TestRun>')
+            (raw / "sidecar.xml").write_text(
+                '<testsuite><testcase name="collector"><system-out>Captured stdout\n'
+                '{"sidecarRestarts":1,"pspRestarts":0}</system-out></testcase></testsuite>')
+            convert(raw, out, browser_artifacts=shots)
+            cases = {c["name"]: c for c in (json.loads(f.read_text()) for f in out.glob("*-result.json"))}
+            [image] = [a for a in cases["Portal"]["attachments"] if a["type"] == "image/png"]
+            self.assertEqual(png, (out / image["source"]).read_bytes())
+            [details] = [a for a in cases["collector"]["attachments"] if a["type"] == "application/json"]
+            self.assertEqual([{"sidecarRestarts":1, "pspRestarts":0}], json.loads((out / details["source"]).read_text()))

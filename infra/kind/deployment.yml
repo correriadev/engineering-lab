@@ -33,9 +33,15 @@ spec:
                 name: pix-env
           readinessProbe:
             httpGet:
-              path: /health
+              path: /health/ready
               port: 8080
             periodSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            periodSeconds: 10
+            initialDelaySeconds: 15
           resources:
             requests:
               memory: 96Mi

@@ -14,7 +14,7 @@ export PIX_PSP_URL=http://127.0.0.1:5100
 export PIX_PARTICIPANT_URL=http://127.0.0.1:5101
 export PIX_REDIS=127.0.0.1:6379
 docker compose up -d --build
-scripts/ci/wait-http.sh "$PIX_PSP_URL/health" "$PIX_PARTICIPANT_URL/health"
+scripts/ci/wait-http.sh "$PIX_PSP_URL/health/ready" "$PIX_PARTICIPANT_URL/health"
 ```
 
 Abra a solução no IDE. Os projetos em `tests/` são suítes descobertas pelo Test Explorer. Para preparar a suíte de navegador e reproduzir a execução automatizada em Linux:
@@ -42,12 +42,12 @@ O último caso usa a mesma stack que executou a jornada de reentrega. Ele exige 
 mkdir -p artifacts/history
 npm ci --prefix scripts/ci/reporting
 python scripts/ci/sanitize_evidence.py artifacts/raw artifacts/results
-python scripts/ci/allure_results.py artifacts/results artifacts/allure-results --catalogue . --coverage artifacts/catalogue-coverage.json
+python scripts/ci/allure_results.py artifacts/results artifacts/allure-results --browser-artifacts artifacts/browser-evidence --catalogue . --coverage artifacts/catalogue-coverage.json
 node scripts/ci/reporting/node_modules/allure/cli.js generate artifacts/allure-results --config scripts/ci/allure.config.mjs --output artifacts/allure-report --clean
 python -m http.server 8765 --bind 127.0.0.1 --directory artifacts/allure-report
 ```
 
-Abra http://localhost:8765. O conversor lê TRX e JUnit reais, conserva resultados e detalhes de falha e anexa a saída do teste após remover credenciais. Para cada lição, associa classe e método ao verbete e apresenta módulo, hipótese e contraexemplo. O CI confronta as 192 entradas dos manifestos com os métodos efetivamente observados e preserva o relatório de lacunas. No GitHub Actions o job **Pix · build, tests and contracts** verifica cada suíte e preserva o relatório associado ao SHA. O histórico de até 30 execuções de main é transferido por artefatos de workflows anteriores. Configure esse nome de check como obrigatório ao proteger main.
+Abra http://localhost:8765. O conversor lê TRX e JUnit reais, conserva resultados e detalhes de falha e anexa a saída do teste após remover credenciais. Para cada lição, associa classe e método ao verbete e apresenta módulo, hipótese e contraexemplo. Ao abrir o teste de navegador no Allure, o anexo “Tela do pagador” mostra o comprovante ou a tela no momento da falha. Os testes de recuperação, reentrega e sidecar anexam suas observações financeiras como JSON quando a operação produziu a medição. Na execução bem-sucedida, o CI compara os hashes desses anexos com os arquivos que chegaram a `allure-report/data/attachments/`. O CI confronta as 192 entradas dos manifestos com os métodos efetivamente observados e preserva o relatório de lacunas. No GitHub Actions o job **Pix · build, tests and contracts** verifica cada suíte e preserva o relatório associado ao SHA. O histórico de até 30 execuções de main é transferido por artefatos de workflows anteriores. Configure esse nome de check como obrigatório ao proteger main.
 
 ## Reiniciar o coletor durante um pagamento
 
@@ -60,3 +60,7 @@ Use `docker compose stop` para interromper o laboratório preservando os dados; 
 ## Fencing no armazenamento
 
 O caso `SqlFencingTests` da suíte `Pix.Integration.Tests` usa um banco descartável por fixture, duas sessões SQL independentes e um relógio lógico persistido. A adquire o primeiro token e pausa. No limite de expiração, B assume e grava o checkpoint 201. Ao retomar, A tenta gravar 102. O SQL verifica o token sob trava na mesma operação de escrita e preserva 201. Uma escrita de controle sem guarda aceita o valor obsoleto. Por fim A volta a ser o dono, mas sua primeira época continua inválida. O relatório registra as épocas e os valores de controle. As tabelas desta lição ficam exclusivamente na base descartável da fixture.
+
+### Regra de integração de main
+
+A definição versionada em [.github/rulesets/main.json](../.github/rulesets/main.json) exige o check **Pix · build, tests and contracts** em PRs contra `main`. A política foi desenhada para estudo individual, com zero aprovações humanas obrigatórias. O GitHub aplica regras administrativas cadastradas nas configurações do repositório. Um administrador pode importar o JSON em **Settings → Rules → Rulesets → New ruleset → Import a ruleset** e conferir o mesmo nome de check na regra ativa.

@@ -3,6 +3,8 @@ import argparse
 import hashlib
 import json
 import os
+import re
+import shutil
 import uuid
 from datetime import datetime
 from pathlib import Path
@@ -67,7 +69,37 @@ def parse_junit(root, start):
         start = stop
 
 
-def emit(output, suite, case, lesson=None):
+def additional_evidence(output, suite, text, run_id, browser_artifacts):
+    if suite == "Pix.Sample.Tests" and browser_artifacts is not None:
+        marker = re.search(r"PIX_BROWSER_CAPTURE=(receipt-[0-9a-f]{32}\.png)(?:\s|$)", text)
+        if marker:
+            path = (browser_artifacts / marker.group(1)).resolve()
+            if path.parent != browser_artifacts.resolve() or not path.is_file() or path.stat().st_size > 5 * 1024 * 1024:
+                raise ValueError("Invalid Chromium screenshot referenced by the test")
+            with path.open("rb") as stream:
+                if stream.read(8) != b"\x89PNG\r\n\x1a\n":
+                    raise ValueError("Chromium attachment is not a PNG")
+            target = f"{run_id}-attachment.png"
+            shutil.copyfile(path, output / target)
+            return [{"name":"Tela do pagador", "type":"image/png", "source":target}]
+    if suite in {"sidecar", "redelivery", "process-recovery"}:
+        events = []
+        for line in text.splitlines():
+            if line.lstrip().startswith("{"):
+                try:
+                    item = json.loads(line)
+                except ValueError:
+                    continue
+                if isinstance(item, dict):
+                    events.append(item)
+        if events:
+            target = f"{run_id}-attachment.json"
+            (output / target).write_text(json.dumps(events, indent=2, ensure_ascii=False), encoding="utf-8")
+            return [{"name":"Evidência operacional", "type":"application/json", "source":target}]
+    return []
+
+
+def emit(output, suite, case, lesson=None, browser_artifacts=None):
     full_name = f"{suite}/{case['group']}/{case['name']}"
     case_id = hashlib.sha256(full_name.encode()).hexdigest()
     run_id = str(uuid.uuid4())
@@ -94,10 +126,12 @@ def emit(output, suite, case, lesson=None):
         attachment = f"{run_id}-attachment.txt"
         (output / attachment).write_text(case["output"], encoding="utf-8")
         result["attachments"] = [{"name": "Saída do teste", "type": "text/plain", "source": attachment}]
+    for attachment in additional_evidence(output, suite, case["output"], run_id, browser_artifacts):
+        result.setdefault("attachments", []).append(attachment)
     (output / f"{run_id}-result.json").write_text(json.dumps(result, ensure_ascii=False), encoding="utf-8")
 
 
-def convert(raw, output, *, catalogue=None, coverage=None):
+def convert(raw, output, *, catalogue=None, coverage=None, browser_artifacts=None):
     output.mkdir(parents=True, exist_ok=True)
     total = 0
     seen = set()
@@ -122,7 +156,7 @@ def convert(raw, output, *, catalogue=None, coverage=None):
                         seen.add(key)
                 else:
                     unmapped.add(".".join(key))
-            emit(output, file.stem, case, lesson)
+            emit(output, file.stem, case, lesson, browser_artifacts)
         total += len(cases)
     if total == 0:
         raise ValueError(f"No test results in {raw}")
@@ -139,8 +173,9 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     parser.add_argument("--catalogue", type=Path, help="Repository root holding both lesson manifests")
     parser.add_argument("--coverage", type=Path, help="Persist exact observed and missing lesson mappings")
+    parser.add_argument("--browser-artifacts", type=Path, help="Directory holding synthetic portal screenshots")
     args = parser.parse_args()
     if args.coverage and not args.catalogue:
         parser.error("--coverage requires --catalogue")
     mapping = load_catalogue(args.catalogue) if args.catalogue else None
-    convert(args.raw, args.output, catalogue=mapping, coverage=args.coverage)
+    convert(args.raw, args.output, catalogue=mapping, coverage=args.coverage, browser_artifacts=args.browser_artifacts)

@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 report_dir="$PWD/artifacts/raw"
-mkdir -p "$report_dir"
+export PIX_BROWSER_EVIDENCE="${PIX_BROWSER_EVIDENCE:-$PWD/artifacts/browser-evidence}"
+mkdir -p "$report_dir" "$PIX_BROWSER_EVIDENCE"
 mapfile -t projects < <(find tests -name '*.csproj' | sort)
 (( ${#projects[@]} > 0 )) || { echo 'No test projects discovered' >&2; exit 1; }
 failed=0
