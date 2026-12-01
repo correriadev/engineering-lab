@@ -140,22 +140,30 @@ public class PolicyTests
         var failed = Result<string>.Fail("unresolved destination");
         Assert.Equal("unresolved destination", failed.Bind(Debit).Error);
         Assert.Equal(0, calls);
-        Result<string>.Ok("default-account").Bind(Debit);
-        Assert.Equal(1, calls);
+        var directory = new Dictionary<string, string>();
+        var credited = new List<string>();
+        string LegacyResolve(string key) => directory.GetValueOrDefault(key, "default-account");
+        credited.Add(LegacyResolve("absent-key"));
+        Assert.Equal("default-account", Assert.Single(credited));
     }
 
     [Fact]
     public void NotificationReportsAllProblemsBeforeApplyingEffects()
     {
-        var input = new Request("P1", "", 0);
+        var input = new Request("P1", "", 8000, Active: false);
+        var wallet = new Wallet(10000);
         var errors = Policy.Validate([input]);
-        var saved = new List<Request>();
-        if (errors.Count == 0) saved.Add(input);
-        Assert.Empty(saved);
-        Assert.Equal(new[] { "amount", "destination" }, errors.Select(e => e.Field));
-        saved.Add(input); // Write-first handler checks just the top validation error after the write.
-        Assert.Single(saved);
-        Assert.Equal("amount", errors.First().Field);
+        if (errors.Count == 0) wallet.Reserve(input.Cents);
+        Assert.Equal(10000, wallet.Available);
+        Assert.Equal(new[] { "destination", "inactive" }, errors.Select(e => e.Field));
+
+        Issue? ReserveBeforeValidation(Request r)
+        {
+            wallet.Reserve(r.Cents);
+            return Policy.Validate([r]).FirstOrDefault();
+        }
+        Assert.Equal("destination", ReserveBeforeValidation(input)?.Field);
+        Assert.Equal(2000, wallet.Available);
     }
 
     [Fact]
@@ -215,8 +223,11 @@ public class PolicyTests
         var holiday = new LimitService(Policy.AtMost(2000));
         Assert.True(businessDay.MayReserve(Pix));
         Assert.False(holiday.MayReserve(Pix));
-        // Two channels separately choosing policies drift on a newly introduced holiday.
-        Assert.NotEqual(businessDay.MayReserve(Pix), holiday.MayReserve(Pix));
+        // The older mobile handler recognizes only "night". The portal gained the new holiday policy.
+        static bool Mobile(string profile, Request r) => r.Cents <= (profile == "night" ? 2000 : 10000);
+        static bool Portal(string profile, Request r) => r.Cents <= (profile is "night" or "holiday" ? 2000 : 10000);
+        Assert.True(Mobile("holiday", Pix));
+        Assert.False(Portal("holiday", Pix));
     }
 
     [Fact]
@@ -239,9 +250,23 @@ public class PolicyTests
         Assert.True(script.Run("A", "P1", 8000));
         Assert.False(script.Run("A", "P2", 3000));
         Assert.Equal(2000, script.Available("A"));
-        var available = 2000L;
-        void CopyWithMissingBalanceCheck(long cents) => available -= cents;
-        CopyWithMissingBalanceCheck(3000);
-        Assert.Equal(-1000, available);
+        Assert.False(script.Return("P1", "D1", 6000));
+        script.Settle("P1");
+        Assert.True(script.Return("P1", "D1", 6000));
+        Assert.False(script.Return("P1", "D2", 4000));
+        Assert.False(script.Return("P1", "D1", 1000));
+        Assert.Equal(8000, script.Available("A"));
+
+        var returned = new List<long>();
+        bool LegacyReturn(long cents)
+        {
+            // A separate script copied only the original-value check and forgot earlier returns.
+            if (cents <= 0 || cents > 8000) return false;
+            returned.Add(cents);
+            return true;
+        }
+        Assert.True(LegacyReturn(6000));
+        Assert.True(LegacyReturn(4000));
+        Assert.Equal(10000, returned.Sum());
     }
 }

@@ -58,12 +58,12 @@ public class FundamentalsTests
     }
 
     [Theory]
-    [InlineData("public sealed class Canal : ReceiptExporter { protected override string Format(long x) => Scale.ToString(); }", true)]
-    [InlineData("public sealed class Canal : ReceiptExporter { protected override string Format(long x) => Currency; }", false)]
-    [InlineData("public sealed class Canal : ReceiptExporter { protected override string Format(long x) => CentsPerReal.ToString(); }", false)]
-    [InlineData("public class Alterado : TextReceipt { }", false)]
-    [InlineData("class Cliente { void Set(AvailableFunds f) { f.Cents = 123; } }", false)]
-    public void Compilar_um_consumidor_externo_demonstra_os_modificadores(string source, bool allowed)
+    [InlineData("public sealed class Canal : ReceiptExporter { protected override string Format(long x) => Scale.ToString(); }", "")]
+    [InlineData("public sealed class Canal : ReceiptExporter { protected override string Format(long x) => Currency; }", "CS0122,CS0103")]
+    [InlineData("public sealed class Canal : ReceiptExporter { protected override string Format(long x) => CentsPerReal.ToString(); }", "CS0122,CS0103")]
+    [InlineData("public class Alterado : TextReceipt { }", "CS0509")]
+    [InlineData("class Cliente { void Set(AvailableFunds f) { f.Cents = 123; } }", "CS0200,CS0272")]
+    public void Compilar_um_consumidor_externo_demonstra_os_modificadores(string source, string expectedDiagnostics)
     {
         var trusted = ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!).Split(Path.PathSeparator);
         var references = trusted.Append(typeof(ReceiptExporter).Assembly.Location).Distinct()
@@ -72,8 +72,8 @@ public class FundamentalsTests
             [CSharpSyntaxTree.ParseText("using Pix.Fundamentals; " + source)], references,
             new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
         var errors = compilation.GetDiagnostics().Where(error => error.Severity == DiagnosticSeverity.Error).ToArray();
-        if (allowed) Assert.Empty(errors);
-        else Assert.Contains(errors, e => e.Id is "CS0122" or "CS0509" or "CS0272" or "CS0117" or "CS0103");
+        if (expectedDiagnostics.Length == 0) Assert.Empty(errors);
+        else Assert.Contains(errors, e => expectedDiagnostics.Split(',').Contains(e.Id));
     }
 
     [Fact]

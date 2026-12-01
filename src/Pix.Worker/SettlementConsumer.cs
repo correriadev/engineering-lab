@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Text.Json;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
@@ -45,11 +46,15 @@ internal sealed class SettlementConsumer(PixStore store, BrokerOptions broker, P
                 continue;
             }
 
-            if (payment.Status is not ("liquidado" or "rejeitado"))
+            var parent = SettlementTrace.FromHeaders(delivery.BasicProperties.Headers)
+                ?? await Store.GetPaymentTraceAsync(payment.PaymentId, stop);
+            using var span = SettlementTrace.Start("pix.consume", ActivityKind.Consumer, parent, Log, delivery.Redelivered);
+
+            // Pending work is already durable and belongs to the budgeted reconciler.
+            if (payment.Status == "aceito")
             {
                 // An unacknowledged message may have reached the participant before a crash.
-                var consultFirst = delivery.Redelivered || payment.Status == "em_conciliacao";
-                var status = await participant.ResolveAsync(payment, consultFirst, stop);
+                var status = await participant.ResolveAsync(payment, delivery.Redelivered, stop);
                 if (!delivery.Redelivered && status == "liquidado" &&
                     payment.Recebedor == config["Worker:PauseAfterParticipantFor"])
                 {

@@ -11,7 +11,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/InitiationTests.cs",
     "test": "Pix.Lessons.Core.Tests.InitiationTests.AbstractDocumentReadsOlderReceipt",
     "testClass": "Pix.Lessons.Core.Tests.InitiationTests",
-    "testMethod": "AbstractDocumentReadsOlderReceipt"
+    "testMethod": "AbstractDocumentReadsOlderReceipt",
+    "limits": "Lição de componente C# com dados sintéticos. A variante de referência e o contraponto são exercitados pelo mesmo teste."
   },
   {
     "pattern": "Abstract Factory",
@@ -25,7 +26,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/InitiationTests.cs",
     "test": "Pix.Lessons.Core.Tests.InitiationTests.AbstractFactoryKeepsValidatorAndEncoderCompatible",
     "testClass": "Pix.Lessons.Core.Tests.InitiationTests",
-    "testMethod": "AbstractFactoryKeepsValidatorAndEncoderCompatible"
+    "testMethod": "AbstractFactoryKeepsValidatorAndEncoderCompatible",
+    "limits": "Lição de componente C# com dados sintéticos. A variante de referência e o contraponto são exercitados pelo mesmo teste."
   },
   {
     "pattern": "Bridge",
@@ -39,7 +41,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/InitiationTests.cs",
     "test": "Pix.Lessons.Core.Tests.InitiationTests.BridgeAddsFormatAcrossTwoChannels",
     "testClass": "Pix.Lessons.Core.Tests.InitiationTests",
-    "testMethod": "BridgeAddsFormatAcrossTwoChannels"
+    "testMethod": "BridgeAddsFormatAcrossTwoChannels",
+    "limits": "Lição de componente C# com dados sintéticos. A variante de referência e o contraponto são exercitados pelo mesmo teste."
   },
   {
     "pattern": "Builder",
@@ -53,7 +56,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/InitiationTests.cs",
     "test": "Pix.Lessons.Core.Tests.InitiationTests.BuilderKeepsFirstPaymentIndependent",
     "testClass": "Pix.Lessons.Core.Tests.InitiationTests",
-    "testMethod": "BuilderKeepsFirstPaymentIndependent"
+    "testMethod": "BuilderKeepsFirstPaymentIndependent",
+    "limits": "Lição de componente C# com dados sintéticos. A variante de referência e o contraponto são exercitados pelo mesmo teste."
   },
   {
     "pattern": "Component",
@@ -67,7 +71,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/InitiationTests.cs",
     "test": "Pix.Lessons.Core.Tests.InitiationTests.ComponentCanAdvanceClockWithoutSending",
     "testClass": "Pix.Lessons.Core.Tests.InitiationTests",
-    "testMethod": "ComponentCanAdvanceClockWithoutSending"
+    "testMethod": "ComponentCanAdvanceClockWithoutSending",
+    "limits": "Lição de componente C# com dados sintéticos. A variante de referência e o contraponto são exercitados pelo mesmo teste."
   },
   {
     "pattern": "Converter",
@@ -81,7 +86,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/InitiationTests.cs",
     "test": "Pix.Lessons.Core.Tests.InitiationTests.ConverterPreservesCentavos",
     "testClass": "Pix.Lessons.Core.Tests.InitiationTests",
-    "testMethod": "ConverterPreservesCentavos"
+    "testMethod": "ConverterPreservesCentavos",
+    "limits": "Lição de componente C# com dados sintéticos. A variante de referência e o contraponto são exercitados pelo mesmo teste."
   },
   {
     "pattern": "Curiously Recurring Template Pattern (CRTP)",
@@ -95,7 +101,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/InitiationTests.cs",
     "test": "Pix.Lessons.Core.Tests.InitiationTests.CrtpPreservesSpecificBuilderType",
     "testClass": "Pix.Lessons.Core.Tests.InitiationTests",
-    "testMethod": "CrtpPreservesSpecificBuilderType"
+    "testMethod": "CrtpPreservesSpecificBuilderType",
+    "limits": "Lição de componente C# com dados sintéticos. A variante de referência e o contraponto são exercitados pelo mesmo teste."
   },
   {
     "pattern": "Extension Objects",
@@ -109,7 +116,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/InitiationTests.cs",
     "test": "Pix.Lessons.Core.Tests.InitiationTests.ExtensionObjectsAdvertiseOptionalLookup",
     "testClass": "Pix.Lessons.Core.Tests.InitiationTests",
-    "testMethod": "ExtensionObjectsAdvertiseOptionalLookup"
+    "testMethod": "ExtensionObjectsAdvertiseOptionalLookup",
+    "limits": "Lição de componente C# com dados sintéticos. A variante de referência e o contraponto são exercitados pelo mesmo teste."
   },
   {
     "pattern": "Factory",
@@ -123,7 +131,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/InitiationTests.cs",
     "test": "Pix.Lessons.Core.Tests.InitiationTests.FactoryRefusesUnrecognizedMode",
     "testClass": "Pix.Lessons.Core.Tests.InitiationTests",
-    "testMethod": "FactoryRefusesUnrecognizedMode"
+    "testMethod": "FactoryRefusesUnrecognizedMode",
+    "limits": "Lição de componente C# com dados sintéticos. A variante de referência e o contraponto são exercitados pelo mesmo teste."
   },
   {
     "pattern": "Factory Kit",
@@ -137,7 +146,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/InitiationTests.cs",
     "test": "Pix.Lessons.Core.Tests.InitiationTests.FactoryKitDetectsMissingRouteBeforeReserving",
     "testClass": "Pix.Lessons.Core.Tests.InitiationTests",
-    "testMethod": "FactoryKitDetectsMissingRouteBeforeReserving"
+    "testMethod": "FactoryKitDetectsMissingRouteBeforeReserving",
+    "limits": "Lição de componente C# com dados sintéticos. A variante de referência e o contraponto são exercitados pelo mesmo teste."
   },
   {
     "pattern": "Factory Method",
@@ -151,7 +161,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/InitiationTests.cs",
     "test": "Pix.Lessons.Core.Tests.InitiationTests.FactoryMethodLetsIssuerChooseFormat",
     "testClass": "Pix.Lessons.Core.Tests.InitiationTests",
-    "testMethod": "FactoryMethodLetsIssuerChooseFormat"
+    "testMethod": "FactoryMethodLetsIssuerChooseFormat",
+    "limits": "Lição de componente C# com dados sintéticos. A variante de referência e o contraponto são exercitados pelo mesmo teste."
   },
   {
     "pattern": "Fluent Interface",
@@ -165,7 +176,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/InitiationTests.cs",
     "test": "Pix.Lessons.Core.Tests.InitiationTests.FluentInterfaceRejectsMissingAmount",
     "testClass": "Pix.Lessons.Core.Tests.InitiationTests",
-    "testMethod": "FluentInterfaceRejectsMissingAmount"
+    "testMethod": "FluentInterfaceRejectsMissingAmount",
+    "limits": "Lição de componente C# com dados sintéticos. A variante de referência e o contraponto são exercitados pelo mesmo teste."
   },
   {
     "pattern": "Immutable",
@@ -179,7 +191,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/InitiationTests.cs",
     "test": "Pix.Lessons.Core.Tests.InitiationTests.ImmutableSnapshotKeepsPriorAmount",
     "testClass": "Pix.Lessons.Core.Tests.InitiationTests",
-    "testMethod": "ImmutableSnapshotKeepsPriorAmount"
+    "testMethod": "ImmutableSnapshotKeepsPriorAmount",
+    "limits": "Lição de componente C# com dados sintéticos. A variante de referência e o contraponto são exercitados pelo mesmo teste."
   },
   {
     "pattern": "Money",
@@ -193,7 +206,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/InitiationTests.cs",
     "test": "Pix.Lessons.Core.Tests.InitiationTests.MoneyAccumulatesExactCents",
     "testClass": "Pix.Lessons.Core.Tests.InitiationTests",
-    "testMethod": "MoneyAccumulatesExactCents"
+    "testMethod": "MoneyAccumulatesExactCents",
+    "limits": "Lição de componente C# com dados sintéticos. A variante de referência e o contraponto são exercitados pelo mesmo teste."
   },
   {
     "pattern": "Parameter Object",
@@ -207,7 +221,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/InitiationTests.cs",
     "test": "Pix.Lessons.Core.Tests.InitiationTests.ParameterObjectKeepsTheRolesDistinct",
     "testClass": "Pix.Lessons.Core.Tests.InitiationTests",
-    "testMethod": "ParameterObjectKeepsTheRolesDistinct"
+    "testMethod": "ParameterObjectKeepsTheRolesDistinct",
+    "limits": "O teste de contrato de tipos compila uma troca de papéis e verifica o diagnóstico CS1503."
   },
   {
     "pattern": "Private Class Data",
@@ -221,7 +236,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/InitiationTests.cs",
     "test": "Pix.Lessons.Core.Tests.InitiationTests.PrivateClassDataProtectsReservation",
     "testClass": "Pix.Lessons.Core.Tests.InitiationTests",
-    "testMethod": "PrivateClassDataProtectsReservation"
+    "testMethod": "PrivateClassDataProtectsReservation",
+    "limits": "Lição de componente C# com dados sintéticos. A variante de referência e o contraponto são exercitados pelo mesmo teste."
   },
   {
     "pattern": "Property",
@@ -235,7 +251,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/InitiationTests.cs",
     "test": "Pix.Lessons.Core.Tests.InitiationTests.PropertyTracksKeyAndExtensionType",
     "testClass": "Pix.Lessons.Core.Tests.InitiationTests",
-    "testMethod": "PropertyTracksKeyAndExtensionType"
+    "testMethod": "PropertyTracksKeyAndExtensionType",
+    "limits": "Lição de componente C# com dados sintéticos. A variante de referência e o contraponto são exercitados pelo mesmo teste."
   },
   {
     "pattern": "Prototype",
@@ -249,7 +266,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/InitiationTests.cs",
     "test": "Pix.Lessons.Core.Tests.InitiationTests.PrototypeCopiesMutableNotes",
     "testClass": "Pix.Lessons.Core.Tests.InitiationTests",
-    "testMethod": "PrototypeCopiesMutableNotes"
+    "testMethod": "PrototypeCopiesMutableNotes",
+    "limits": "Lição de componente C# com dados sintéticos. A variante de referência e o contraponto são exercitados pelo mesmo teste."
   },
   {
     "pattern": "Role Object",
@@ -263,7 +281,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/InitiationTests.cs",
     "test": "Pix.Lessons.Core.Tests.InitiationTests.RoleObjectPreservesParticipantIdentity",
     "testClass": "Pix.Lessons.Core.Tests.InitiationTests",
-    "testMethod": "RoleObjectPreservesParticipantIdentity"
+    "testMethod": "RoleObjectPreservesParticipantIdentity",
+    "limits": "Lição de componente C# com dados sintéticos. A variante de referência e o contraponto são exercitados pelo mesmo teste."
   },
   {
     "pattern": "Step Builder",
@@ -277,7 +296,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/InitiationTests.cs",
     "test": "Pix.Lessons.Core.Tests.InitiationTests.StepBuilderOnlyExposesTheNextStage",
     "testClass": "Pix.Lessons.Core.Tests.InitiationTests",
-    "testMethod": "StepBuilderOnlyExposesTheNextStage"
+    "testMethod": "StepBuilderOnlyExposesTheNextStage",
+    "limits": "Um cliente válido e outro incompleto são compilados com Roslyn; o teste verifica o diagnóstico CS1061."
   },
   {
     "pattern": "Type Object",
@@ -291,7 +311,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/InitiationTests.cs",
     "test": "Pix.Lessons.Core.Tests.InitiationTests.TypeObjectAddsChannelWithItsOwnLimit",
     "testClass": "Pix.Lessons.Core.Tests.InitiationTests",
-    "testMethod": "TypeObjectAddsChannelWithItsOwnLimit"
+    "testMethod": "TypeObjectAddsChannelWithItsOwnLimit",
+    "limits": "Lição de componente C# com dados sintéticos. A variante de referência e o contraponto são exercitados pelo mesmo teste."
   },
   {
     "pattern": "Value Object",
@@ -305,7 +326,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/InitiationTests.cs",
     "test": "Pix.Lessons.Core.Tests.InitiationTests.ValueObjectNormalizesAccountIdentity",
     "testClass": "Pix.Lessons.Core.Tests.InitiationTests",
-    "testMethod": "ValueObjectNormalizesAccountIdentity"
+    "testMethod": "ValueObjectNormalizesAccountIdentity",
+    "limits": "Lição de componente C# com dados sintéticos. A variante de referência e o contraponto são exercitados pelo mesmo teste."
   },
   {
     "pattern": "Bytecode",
@@ -319,7 +341,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/PolicyTests.cs",
     "test": "Pix.Lessons.Core.Tests.PolicyTests.BytecodeRejectsUnknownOpcode",
     "testClass": "Pix.Lessons.Core.Tests.PolicyTests",
-    "testMethod": "BytecodeRejectsUnknownOpcode"
+    "testMethod": "BytecodeRejectsUnknownOpcode",
+    "limits": "Políticas fictícias executadas no processo do teste. A persistência e a reentrega reais são exercitadas nas suítes de integração."
   },
   {
     "pattern": "Chain of Responsibility",
@@ -333,7 +356,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/PolicyTests.cs",
     "test": "Pix.Lessons.Core.Tests.PolicyTests.ChainOfResponsibilityMustVisitTheLimitCheck",
     "testClass": "Pix.Lessons.Core.Tests.PolicyTests",
-    "testMethod": "ChainOfResponsibilityMustVisitTheLimitCheck"
+    "testMethod": "ChainOfResponsibilityMustVisitTheLimitCheck",
+    "limits": "Políticas fictícias executadas no processo do teste. A persistência e a reentrega reais são exercitadas nas suítes de integração."
   },
   {
     "pattern": "Collecting Parameter",
@@ -347,7 +371,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/PolicyTests.cs",
     "test": "Pix.Lessons.Core.Tests.PolicyTests.CollectingParameterKeepsPaymentId",
     "testClass": "Pix.Lessons.Core.Tests.PolicyTests",
-    "testMethod": "CollectingParameterKeepsPaymentId"
+    "testMethod": "CollectingParameterKeepsPaymentId",
+    "limits": "Políticas fictícias executadas no processo do teste. A persistência e a reentrega reais são exercitadas nas suítes de integração."
   },
   {
     "pattern": "Combinator",
@@ -361,7 +386,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/PolicyTests.cs",
     "test": "Pix.Lessons.Core.Tests.PolicyTests.CombinatorPreservesAllRequiredPredicates",
     "testClass": "Pix.Lessons.Core.Tests.PolicyTests",
-    "testMethod": "CombinatorPreservesAllRequiredPredicates"
+    "testMethod": "CombinatorPreservesAllRequiredPredicates",
+    "limits": "Políticas fictícias executadas no processo do teste. A persistência e a reentrega reais são exercitadas nas suítes de integração."
   },
   {
     "pattern": "Currying",
@@ -375,7 +401,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/PolicyTests.cs",
     "test": "Pix.Lessons.Core.Tests.PolicyTests.CurryingKeepsProfileLimitStable",
     "testClass": "Pix.Lessons.Core.Tests.PolicyTests",
-    "testMethod": "CurryingKeepsProfileLimitStable"
+    "testMethod": "CurryingKeepsProfileLimitStable",
+    "limits": "Políticas fictícias executadas no processo do teste. A persistência e a reentrega reais são exercitadas nas suítes de integração."
   },
   {
     "pattern": "Decorator",
@@ -389,7 +416,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/PolicyTests.cs",
     "test": "Pix.Lessons.Core.Tests.PolicyTests.DecoratorCountsPhysicalAttempts",
     "testClass": "Pix.Lessons.Core.Tests.PolicyTests",
-    "testMethod": "DecoratorCountsPhysicalAttempts"
+    "testMethod": "DecoratorCountsPhysicalAttempts",
+    "limits": "Políticas fictícias executadas no processo do teste. A persistência e a reentrega reais são exercitadas nas suítes de integração."
   },
   {
     "pattern": "Domain Model",
@@ -403,7 +431,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/PolicyTests.cs",
     "test": "Pix.Lessons.Core.Tests.PolicyTests.DomainModelProtectsReservationsFromDoubleRelease",
     "testClass": "Pix.Lessons.Core.Tests.PolicyTests",
-    "testMethod": "DomainModelProtectsReservationsFromDoubleRelease"
+    "testMethod": "DomainModelProtectsReservationsFromDoubleRelease",
+    "limits": "Políticas fictícias executadas no processo do teste. A persistência e a reentrega reais são exercitadas nas suítes de integração."
   },
   {
     "pattern": "Filterer",
@@ -417,7 +446,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/PolicyTests.cs",
     "test": "Pix.Lessons.Core.Tests.PolicyTests.FiltererPreservesBaseSetForIndependentQueries",
     "testClass": "Pix.Lessons.Core.Tests.PolicyTests",
-    "testMethod": "FiltererPreservesBaseSetForIndependentQueries"
+    "testMethod": "FiltererPreservesBaseSetForIndependentQueries",
+    "limits": "Políticas fictícias executadas no processo do teste. A persistência e a reentrega reais são exercitadas nas suítes de integração."
   },
   {
     "pattern": "Function Composition",
@@ -431,7 +461,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/PolicyTests.cs",
     "test": "Pix.Lessons.Core.Tests.PolicyTests.FunctionCompositionDoesNotChangeTheMonetaryUnit",
     "testClass": "Pix.Lessons.Core.Tests.PolicyTests",
-    "testMethod": "FunctionCompositionDoesNotChangeTheMonetaryUnit"
+    "testMethod": "FunctionCompositionDoesNotChangeTheMonetaryUnit",
+    "limits": "Políticas fictícias executadas no processo do teste. A persistência e a reentrega reais são exercitadas nas suítes de integração."
   },
   {
     "pattern": "Interpreter",
@@ -445,7 +476,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/PolicyTests.cs",
     "test": "Pix.Lessons.Core.Tests.PolicyTests.InterpreterRespectsGrouping",
     "testClass": "Pix.Lessons.Core.Tests.PolicyTests",
-    "testMethod": "InterpreterRespectsGrouping"
+    "testMethod": "InterpreterRespectsGrouping",
+    "limits": "Políticas fictícias executadas no processo do teste. A persistência e a reentrega reais são exercitadas nas suítes de integração."
   },
   {
     "pattern": "Monad",
@@ -459,7 +491,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/PolicyTests.cs",
     "test": "Pix.Lessons.Core.Tests.PolicyTests.MonadPreservesFirstFailureAndSkipsTheDebit",
     "testClass": "Pix.Lessons.Core.Tests.PolicyTests",
-    "testMethod": "MonadPreservesFirstFailureAndSkipsTheDebit"
+    "testMethod": "MonadPreservesFirstFailureAndSkipsTheDebit",
+    "limits": "Políticas fictícias executadas no processo do teste. A persistência e a reentrega reais são exercitadas nas suítes de integração."
   },
   {
     "pattern": "Notification",
@@ -473,7 +506,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/PolicyTests.cs",
     "test": "Pix.Lessons.Core.Tests.PolicyTests.NotificationReportsAllProblemsBeforeApplyingEffects",
     "testClass": "Pix.Lessons.Core.Tests.PolicyTests",
-    "testMethod": "NotificationReportsAllProblemsBeforeApplyingEffects"
+    "testMethod": "NotificationReportsAllProblemsBeforeApplyingEffects",
+    "limits": "Políticas fictícias executadas no processo do teste. A persistência e a reentrega reais são exercitadas nas suítes de integração."
   },
   {
     "pattern": "Null Object",
@@ -487,7 +521,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/PolicyTests.cs",
     "test": "Pix.Lessons.Core.Tests.PolicyTests.NullObjectIsSafeForOptionalNoticeOnly",
     "testClass": "Pix.Lessons.Core.Tests.PolicyTests",
-    "testMethod": "NullObjectIsSafeForOptionalNoticeOnly"
+    "testMethod": "NullObjectIsSafeForOptionalNoticeOnly",
+    "limits": "Políticas fictícias executadas no processo do teste. A persistência e a reentrega reais são exercitadas nas suítes de integração."
   },
   {
     "pattern": "Rule Engine",
@@ -501,7 +536,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/PolicyTests.cs",
     "test": "Pix.Lessons.Core.Tests.PolicyTests.RuleEngineCanExplainPriorVersion",
     "testClass": "Pix.Lessons.Core.Tests.PolicyTests",
-    "testMethod": "RuleEngineCanExplainPriorVersion"
+    "testMethod": "RuleEngineCanExplainPriorVersion",
+    "limits": "Políticas fictícias executadas no processo do teste. A persistência e a reentrega reais são exercitadas nas suítes de integração."
   },
   {
     "pattern": "Special Case",
@@ -515,7 +551,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/PolicyTests.cs",
     "test": "Pix.Lessons.Core.Tests.PolicyTests.SpecialCaseLeavesUncertainOutcomeReserved",
     "testClass": "Pix.Lessons.Core.Tests.PolicyTests",
-    "testMethod": "SpecialCaseLeavesUncertainOutcomeReserved"
+    "testMethod": "SpecialCaseLeavesUncertainOutcomeReserved",
+    "limits": "Políticas fictícias executadas no processo do teste. A persistência e a reentrega reais são exercitadas nas suítes de integração."
   },
   {
     "pattern": "Specification",
@@ -529,7 +566,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/PolicyTests.cs",
     "test": "Pix.Lessons.Core.Tests.PolicyTests.SpecificationKeepsApiAndWorkerAligned",
     "testClass": "Pix.Lessons.Core.Tests.PolicyTests",
-    "testMethod": "SpecificationKeepsApiAndWorkerAligned"
+    "testMethod": "SpecificationKeepsApiAndWorkerAligned",
+    "limits": "Políticas fictícias executadas no processo do teste. A persistência e a reentrega reais são exercitadas nas suítes de integração."
   },
   {
     "pattern": "Strategy",
@@ -543,7 +581,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/PolicyTests.cs",
     "test": "Pix.Lessons.Core.Tests.PolicyTests.StrategyReplacesWholeAuthorizationPolicy",
     "testClass": "Pix.Lessons.Core.Tests.PolicyTests",
-    "testMethod": "StrategyReplacesWholeAuthorizationPolicy"
+    "testMethod": "StrategyReplacesWholeAuthorizationPolicy",
+    "limits": "Políticas fictícias executadas no processo do teste. A persistência e a reentrega reais são exercitadas nas suítes de integração."
   },
   {
     "pattern": "Template Method",
@@ -557,7 +596,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/PolicyTests.cs",
     "test": "Pix.Lessons.Core.Tests.PolicyTests.TemplateMethodValidatesEveryImportFormat",
     "testClass": "Pix.Lessons.Core.Tests.PolicyTests",
-    "testMethod": "TemplateMethodValidatesEveryImportFormat"
+    "testMethod": "TemplateMethodValidatesEveryImportFormat",
+    "limits": "Políticas fictícias executadas no processo do teste. A persistência e a reentrega reais são exercitadas nas suítes de integração."
   },
   {
     "pattern": "Transaction Script",
@@ -571,7 +611,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/PolicyTests.cs",
     "test": "Pix.Lessons.Core.Tests.PolicyTests.TransactionScriptCannotReserveTwiceAgainstTheSameFunds",
     "testClass": "Pix.Lessons.Core.Tests.PolicyTests",
-    "testMethod": "TransactionScriptCannotReserveTwiceAgainstTheSameFunds"
+    "testMethod": "TransactionScriptCannotReserveTwiceAgainstTheSameFunds",
+    "limits": "A alteração de requisito para devolução parcial é exercitada por exemplos de saldo e limite cumulativo. O custo de manutenção pode ser inspecionado no código."
   },
   {
     "pattern": "Adapter",
@@ -585,7 +626,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/ParticipantTests.cs",
     "test": "Pix.Lessons.Core.Tests.ParticipantTests.AdapterMapsOnlyKnownStatuses",
     "testClass": "Pix.Lessons.Core.Tests.ParticipantTests",
-    "testMethod": "AdapterMapsOnlyKnownStatuses"
+    "testMethod": "AdapterMapsOnlyKnownStatuses",
+    "limits": "Contrato do simulador exercitado no processo do teste. A coleção Bruno cobre a fronteira HTTP."
   },
   {
     "pattern": "Anti-Corruption Layer",
@@ -599,7 +641,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/ParticipantTests.cs",
     "test": "Pix.Lessons.Core.Tests.ParticipantTests.AntiCorruptionLayerNormalizesBothProviders",
     "testClass": "Pix.Lessons.Core.Tests.ParticipantTests",
-    "testMethod": "AntiCorruptionLayerNormalizesBothProviders"
+    "testMethod": "AntiCorruptionLayerNormalizesBothProviders",
+    "limits": "Contrato do simulador exercitado no processo do teste. A coleção Bruno cobre a fronteira HTTP."
   },
   {
     "pattern": "Business Delegate",
@@ -613,7 +656,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/ParticipantTests.cs",
     "test": "Pix.Lessons.Core.Tests.ParticipantTests.BusinessDelegateKeepsChannelResolutionConsistent",
     "testClass": "Pix.Lessons.Core.Tests.ParticipantTests",
-    "testMethod": "BusinessDelegateKeepsChannelResolutionConsistent"
+    "testMethod": "BusinessDelegateKeepsChannelResolutionConsistent",
+    "limits": "Contrato do simulador exercitado no processo do teste. A coleção Bruno cobre a fronteira HTTP."
   },
   {
     "pattern": "Context Object",
@@ -627,7 +671,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/ParticipantTests.cs",
     "test": "Pix.Lessons.Core.Tests.ParticipantTests.ContextObjectPreservesInterleavedRequests",
     "testClass": "Pix.Lessons.Core.Tests.ParticipantTests",
-    "testMethod": "ContextObjectPreservesInterleavedRequests"
+    "testMethod": "ContextObjectPreservesInterleavedRequests",
+    "limits": "Contrato do simulador exercitado no processo do teste. A coleção Bruno cobre a fronteira HTTP."
   },
   {
     "pattern": "Data Transfer Object (DTO)",
@@ -641,7 +686,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/ParticipantTests.cs",
     "test": "Pix.Lessons.Core.Tests.ParticipantTests.DtoExcludesInternalReservationKey",
     "testClass": "Pix.Lessons.Core.Tests.ParticipantTests",
-    "testMethod": "DtoExcludesInternalReservationKey"
+    "testMethod": "DtoExcludesInternalReservationKey",
+    "limits": "Contrato do simulador exercitado no processo do teste. A coleção Bruno cobre a fronteira HTTP."
   },
   {
     "pattern": "Dynamic Proxy",
@@ -655,7 +701,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/ParticipantTests.cs",
     "test": "Pix.Lessons.Core.Tests.ParticipantTests.DynamicProxyPreservesCancellationAndObservesCall",
     "testClass": "Pix.Lessons.Core.Tests.ParticipantTests",
-    "testMethod": "DynamicProxyPreservesCancellationAndObservesCall"
+    "testMethod": "DynamicProxyPreservesCancellationAndObservesCall",
+    "limits": "Contrato do simulador exercitado no processo do teste. A coleção Bruno cobre a fronteira HTTP."
   },
   {
     "pattern": "Facade",
@@ -669,7 +716,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/ParticipantTests.cs",
     "test": "Pix.Lessons.Core.Tests.ParticipantTests.FacadeExposesMissingReceipt",
     "testClass": "Pix.Lessons.Core.Tests.ParticipantTests",
-    "testMethod": "FacadeExposesMissingReceipt"
+    "testMethod": "FacadeExposesMissingReceipt",
+    "limits": "Contrato do simulador exercitado no processo do teste. A coleção Bruno cobre a fronteira HTTP."
   },
   {
     "pattern": "Gateway",
@@ -683,7 +731,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/ParticipantTests.cs",
     "test": "Pix.Lessons.Core.Tests.ParticipantTests.GatewayLooksUpIdentityAfterLostResponse",
     "testClass": "Pix.Lessons.Core.Tests.ParticipantTests",
-    "testMethod": "GatewayLooksUpIdentityAfterLostResponse"
+    "testMethod": "GatewayLooksUpIdentityAfterLostResponse",
+    "limits": "Contrato do simulador exercitado no processo do teste. A coleção Bruno cobre a fronteira HTTP."
   },
   {
     "pattern": "Proxy",
@@ -697,7 +746,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/ParticipantTests.cs",
     "test": "Pix.Lessons.Core.Tests.ParticipantTests.ProxyPartitionsCacheByDocumentAndOwner",
     "testClass": "Pix.Lessons.Core.Tests.ParticipantTests",
-    "testMethod": "ProxyPartitionsCacheByDocumentAndOwner"
+    "testMethod": "ProxyPartitionsCacheByDocumentAndOwner",
+    "limits": "Contrato do simulador exercitado no processo do teste. A coleção Bruno cobre a fronteira HTTP."
   },
   {
     "pattern": "Separated Interface",
@@ -711,7 +761,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/ParticipantTests.cs",
     "test": "Pix.Lessons.Core.Tests.ParticipantTests.SeparatedInterfaceAllowsAlternateImplementations",
     "testClass": "Pix.Lessons.Core.Tests.ParticipantTests",
-    "testMethod": "SeparatedInterfaceAllowsAlternateImplementations"
+    "testMethod": "SeparatedInterfaceAllowsAlternateImplementations",
+    "limits": "Contrato do simulador exercitado no processo do teste. A coleção Bruno cobre a fronteira HTTP."
   },
   {
     "pattern": "Service Stub",
@@ -725,7 +776,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/ParticipantTests.cs",
     "test": "Pix.Lessons.Core.Tests.ParticipantTests.ServiceStubFacesIndependentWireExamples",
     "testClass": "Pix.Lessons.Core.Tests.ParticipantTests",
-    "testMethod": "ServiceStubFacesIndependentWireExamples"
+    "testMethod": "ServiceStubFacesIndependentWireExamples",
+    "limits": "A fixture exercita timeout e payload independente em memória. Os testes Bruno exercitam HTTP no ambiente do sample."
   },
   {
     "pattern": "Tolerant Reader",
@@ -739,7 +791,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/ParticipantTests.cs",
     "test": "Pix.Lessons.Core.Tests.ParticipantTests.TolerantReaderAcceptsExtrasRequiresIdentity",
     "testClass": "Pix.Lessons.Core.Tests.ParticipantTests",
-    "testMethod": "TolerantReaderAcceptsExtrasRequiresIdentity"
+    "testMethod": "TolerantReaderAcceptsExtrasRequiresIdentity",
+    "limits": "Contrato do simulador exercitado no processo do teste. A coleção Bruno cobre a fronteira HTTP."
   },
   {
     "pattern": "Virtual Proxy",
@@ -753,7 +806,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/ParticipantTests.cs",
     "test": "Pix.Lessons.Core.Tests.ParticipantTests.VirtualProxyDefersDocumentLoad",
     "testClass": "Pix.Lessons.Core.Tests.ParticipantTests",
-    "testMethod": "VirtualProxyDefersDocumentLoad"
+    "testMethod": "VirtualProxyDefersDocumentLoad",
+    "limits": "Contrato do simulador exercitado no processo do teste. A coleção Bruno cobre a fronteira HTTP."
   },
   {
     "pattern": "Composite Entity",
@@ -767,7 +821,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/PersistenceTests.cs",
     "test": "Pix.Lessons.Core.Tests.PersistenceTests.CompositeEntityAbortsHeaderAndChildrenTogether",
     "testClass": "Pix.Lessons.Core.Tests.PersistenceTests",
-    "testMethod": "CompositeEntityAbortsHeaderAndChildrenTogether"
+    "testMethod": "CompositeEntityAbortsHeaderAndChildrenTogether",
+    "limits": "Persistência em bancos SQLite temporários. Concorrência, tipos e sintaxe específicos do SQL Server têm cobertura separada no sample."
   },
   {
     "pattern": "DAO Factory",
@@ -781,7 +836,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/PersistenceTests.cs",
     "test": "Pix.Lessons.Core.Tests.PersistenceTests.DaoFactoryKeepsWritersInTheSameProfile",
     "testClass": "Pix.Lessons.Core.Tests.PersistenceTests",
-    "testMethod": "DaoFactoryKeepsWritersInTheSameProfile"
+    "testMethod": "DaoFactoryKeepsWritersInTheSameProfile",
+    "limits": "Persistência em bancos SQLite temporários. Concorrência, tipos e sintaxe específicos do SQL Server têm cobertura separada no sample."
   },
   {
     "pattern": "Data Access Object (DAO)",
@@ -795,7 +851,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/PersistenceTests.cs",
     "test": "Pix.Lessons.Core.Tests.PersistenceTests.DaoLimitsReadScopeWithoutAuthorizingMoney",
     "testClass": "Pix.Lessons.Core.Tests.PersistenceTests",
-    "testMethod": "DaoLimitsReadScopeWithoutAuthorizingMoney"
+    "testMethod": "DaoLimitsReadScopeWithoutAuthorizingMoney",
+    "limits": "Persistência em bancos SQLite temporários. Concorrência, tipos e sintaxe específicos do SQL Server têm cobertura separada no sample."
   },
   {
     "pattern": "Data Mapper",
@@ -809,7 +866,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/PersistenceTests.cs",
     "test": "Pix.Lessons.Core.Tests.PersistenceTests.DataMapperKeepsScaleIdentityAndVersion",
     "testClass": "Pix.Lessons.Core.Tests.PersistenceTests",
-    "testMethod": "DataMapperKeepsScaleIdentityAndVersion"
+    "testMethod": "DataMapperKeepsScaleIdentityAndVersion",
+    "limits": "Persistência em bancos SQLite temporários. Concorrência, tipos e sintaxe específicos do SQL Server têm cobertura separada no sample."
   },
   {
     "pattern": "Identity Map",
@@ -823,7 +881,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/PersistenceTests.cs",
     "test": "Pix.Lessons.Core.Tests.PersistenceTests.IdentityMapIsScopedToOneSession",
     "testClass": "Pix.Lessons.Core.Tests.PersistenceTests",
-    "testMethod": "IdentityMapIsScopedToOneSession"
+    "testMethod": "IdentityMapIsScopedToOneSession",
+    "limits": "Persistência em bancos SQLite temporários. Concorrência, tipos e sintaxe específicos do SQL Server têm cobertura separada no sample."
   },
   {
     "pattern": "Lazy Loading",
@@ -837,7 +896,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/PersistenceTests.cs",
     "test": "Pix.Lessons.Core.Tests.PersistenceTests.LazyLoadingAvoidsOneDatabaseReadPerListItem",
     "testClass": "Pix.Lessons.Core.Tests.PersistenceTests",
-    "testMethod": "LazyLoadingAvoidsOneDatabaseReadPerListItem"
+    "testMethod": "LazyLoadingAvoidsOneDatabaseReadPerListItem",
+    "limits": "O teste conta consultas reais ao SQLite para 100 registros e uma abertura de detalhes."
   },
   {
     "pattern": "Metadata Mapping",
@@ -851,7 +911,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/PersistenceTests.cs",
     "test": "Pix.Lessons.Core.Tests.PersistenceTests.MetadataMappingRetainsHistoricalExternalId",
     "testClass": "Pix.Lessons.Core.Tests.PersistenceTests",
-    "testMethod": "MetadataMappingRetainsHistoricalExternalId"
+    "testMethod": "MetadataMappingRetainsHistoricalExternalId",
+    "limits": "Persistência em bancos SQLite temporários. Concorrência, tipos e sintaxe específicos do SQL Server têm cobertura separada no sample."
   },
   {
     "pattern": "Optimistic Offline Lock",
@@ -865,7 +926,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/PersistenceTests.cs",
     "test": "Pix.Lessons.Core.Tests.PersistenceTests.OptimisticOfflineLockRejectsStaleWriter",
     "testClass": "Pix.Lessons.Core.Tests.PersistenceTests",
-    "testMethod": "OptimisticOfflineLockRejectsStaleWriter"
+    "testMethod": "OptimisticOfflineLockRejectsStaleWriter",
+    "limits": "Duas conexões SQLite leem a mesma versão. O teste controla a ordem de escrita para demonstrar o conflito de forma reprodutível."
   },
   {
     "pattern": "Repository",
@@ -879,7 +941,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/PersistenceTests.cs",
     "test": "Pix.Lessons.Core.Tests.PersistenceTests.RepositoryEnforcesPositiveReservation",
     "testClass": "Pix.Lessons.Core.Tests.PersistenceTests",
-    "testMethod": "RepositoryEnforcesPositiveReservation"
+    "testMethod": "RepositoryEnforcesPositiveReservation",
+    "limits": "Persistência em bancos SQLite temporários. Concorrência, tipos e sintaxe específicos do SQL Server têm cobertura separada no sample."
   },
   {
     "pattern": "Serialized Entity",
@@ -893,7 +956,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/PersistenceTests.cs",
     "test": "Pix.Lessons.Core.Tests.PersistenceTests.SerializedEntityReadsPreviousSchemaAfterRename",
     "testClass": "Pix.Lessons.Core.Tests.PersistenceTests",
-    "testMethod": "SerializedEntityReadsPreviousSchemaAfterRename"
+    "testMethod": "SerializedEntityReadsPreviousSchemaAfterRename",
+    "limits": "Persistência em bancos SQLite temporários. Concorrência, tipos e sintaxe específicos do SQL Server têm cobertura separada no sample."
   },
   {
     "pattern": "Serialized LOB",
@@ -907,7 +971,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/PersistenceTests.cs",
     "test": "Pix.Lessons.Core.Tests.PersistenceTests.SerializedLobNeedsSeparateSearchableFields",
     "testClass": "Pix.Lessons.Core.Tests.PersistenceTests",
-    "testMethod": "SerializedLobNeedsSeparateSearchableFields"
+    "testMethod": "SerializedLobNeedsSeparateSearchableFields",
+    "limits": "O teste compara o resultado e conta desserializações para um dataset de 75 envelopes. O tempo de execução depende do ambiente."
   },
   {
     "pattern": "Single Table Inheritance",
@@ -921,7 +986,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/PersistenceTests.cs",
     "test": "Pix.Lessons.Core.Tests.PersistenceTests.SingleTableInheritanceRejectsHybridMovements",
     "testClass": "Pix.Lessons.Core.Tests.PersistenceTests",
-    "testMethod": "SingleTableInheritanceRejectsHybridMovements"
+    "testMethod": "SingleTableInheritanceRejectsHybridMovements",
+    "limits": "Persistência em bancos SQLite temporários. Concorrência, tipos e sintaxe específicos do SQL Server têm cobertura separada no sample."
   },
   {
     "pattern": "Table Inheritance",
@@ -935,7 +1001,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/PersistenceTests.cs",
     "test": "Pix.Lessons.Core.Tests.PersistenceTests.TableInheritanceRequiresTheBaseRecord",
     "testClass": "Pix.Lessons.Core.Tests.PersistenceTests",
-    "testMethod": "TableInheritanceRequiresTheBaseRecord"
+    "testMethod": "TableInheritanceRequiresTheBaseRecord",
+    "limits": "Persistência em bancos SQLite temporários. Concorrência, tipos e sintaxe específicos do SQL Server têm cobertura separada no sample."
   },
   {
     "pattern": "Table Module",
@@ -949,7 +1016,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/PersistenceTests.cs",
     "test": "Pix.Lessons.Core.Tests.PersistenceTests.TableModuleReconcilesOnlyTheSelectedParticipant",
     "testClass": "Pix.Lessons.Core.Tests.PersistenceTests",
-    "testMethod": "TableModuleReconcilesOnlyTheSelectedParticipant"
+    "testMethod": "TableModuleReconcilesOnlyTheSelectedParticipant",
+    "limits": "Persistência em bancos SQLite temporários. Concorrência, tipos e sintaxe específicos do SQL Server têm cobertura separada no sample."
   },
   {
     "pattern": "Unit of Work",
@@ -963,7 +1031,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/PersistenceTests.cs",
     "test": "Pix.Lessons.Core.Tests.PersistenceTests.UnitOfWorkIncludesDurableOutbox",
     "testClass": "Pix.Lessons.Core.Tests.PersistenceTests",
-    "testMethod": "UnitOfWorkIncludesDurableOutbox"
+    "testMethod": "UnitOfWorkIncludesDurableOutbox",
+    "limits": "Persistência em bancos SQLite temporários. Concorrência, tipos e sintaxe específicos do SQL Server têm cobertura separada no sample."
   },
   {
     "pattern": "Version Number",
@@ -977,7 +1046,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/PersistenceTests.cs",
     "test": "Pix.Lessons.Core.Tests.PersistenceTests.VersionNumberIgnoresOldProjectionUpdate",
     "testClass": "Pix.Lessons.Core.Tests.PersistenceTests",
-    "testMethod": "VersionNumberIgnoresOldProjectionUpdate"
+    "testMethod": "VersionNumberIgnoresOldProjectionUpdate",
+    "limits": "Persistência em bancos SQLite temporários. Concorrência, tipos e sintaxe específicos do SQL Server têm cobertura separada no sample."
   },
   {
     "pattern": "Write-Ahead Log",
@@ -991,7 +1061,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/PersistenceTests.cs",
     "test": "Pix.Lessons.Core.Tests.PersistenceTests.WriteAheadLogRecoversAfterFlushBeforeProjection",
     "testClass": "Pix.Lessons.Core.Tests.PersistenceTests",
-    "testMethod": "WriteAheadLogRecoversAfterFlushBeforeProjection"
+    "testMethod": "WriteAheadLogRecoversAfterFlushBeforeProjection",
+    "limits": "Log didático em arquivo com flush e recuperação de uma entrada completa. O exercício interrompe o fluxo após o flush; escrita parcial e corrupção do meio físico exigiriam ensaios adicionais."
   },
   {
     "pattern": "Command",
@@ -1005,7 +1076,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/SettlementTests.cs",
     "test": "Pix.Lessons.Core.Tests.SettlementTests.CommandKeepsIdentityAcrossRetry",
     "testClass": "Pix.Lessons.Core.Tests.SettlementTests",
-    "testMethod": "CommandKeepsIdentityAcrossRetry"
+    "testMethod": "CommandKeepsIdentityAcrossRetry",
+    "limits": "Entrega e ordem dos eventos controladas pela fixture. A suíte distribuída cobre ciclo de vida dos processos, transporte RabbitMQ e razão SQL Server."
   },
   {
     "pattern": "Command Query Responsibility Segregation (CQRS)",
@@ -1019,7 +1091,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/SettlementTests.cs",
     "test": "Pix.Lessons.Core.Tests.SettlementTests.CqrsDoesNotAuthorizeFromLaggingProjection",
     "testClass": "Pix.Lessons.Core.Tests.SettlementTests",
-    "testMethod": "CqrsDoesNotAuthorizeFromLaggingProjection"
+    "testMethod": "CqrsDoesNotAuthorizeFromLaggingProjection",
+    "limits": "Entrega e ordem dos eventos controladas pela fixture. A suíte distribuída cobre ciclo de vida dos processos, transporte RabbitMQ e razão SQL Server."
   },
   {
     "pattern": "Commander",
@@ -1033,7 +1106,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/SettlementTests.cs",
     "test": "Pix.Lessons.Core.Tests.SettlementTests.CommanderResumesFromRecordedStep",
     "testClass": "Pix.Lessons.Core.Tests.SettlementTests",
-    "testMethod": "CommanderResumesFromRecordedStep"
+    "testMethod": "CommanderResumesFromRecordedStep",
+    "limits": "Entrega e ordem dos eventos controladas pela fixture. A suíte distribuída cobre ciclo de vida dos processos, transporte RabbitMQ e razão SQL Server."
   },
   {
     "pattern": "Data Bus",
@@ -1047,7 +1121,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/SettlementTests.cs",
     "test": "Pix.Lessons.Core.Tests.SettlementTests.DataBusDeliversImmutableNoticeAndIdentifiesReaders",
     "testClass": "Pix.Lessons.Core.Tests.SettlementTests",
-    "testMethod": "DataBusDeliversImmutableNoticeAndIdentifiesReaders"
+    "testMethod": "DataBusDeliversImmutableNoticeAndIdentifiesReaders",
+    "limits": "Entrega e ordem dos eventos controladas pela fixture. A suíte distribuída cobre ciclo de vida dos processos, transporte RabbitMQ e razão SQL Server."
   },
   {
     "pattern": "Event Aggregator",
@@ -1061,7 +1136,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/SettlementTests.cs",
     "test": "Pix.Lessons.Core.Tests.SettlementTests.EventAggregatorUnsubscribesClosedPanel",
     "testClass": "Pix.Lessons.Core.Tests.SettlementTests",
-    "testMethod": "EventAggregatorUnsubscribesClosedPanel"
+    "testMethod": "EventAggregatorUnsubscribesClosedPanel",
+    "limits": "Entrega e ordem dos eventos controladas pela fixture. A suíte distribuída cobre ciclo de vida dos processos, transporte RabbitMQ e razão SQL Server."
   },
   {
     "pattern": "Event Queue",
@@ -1075,7 +1151,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/SettlementTests.cs",
     "test": "Pix.Lessons.Core.Tests.SettlementTests.EventQueueIsBoundedAndNeedsADurableSource",
     "testClass": "Pix.Lessons.Core.Tests.SettlementTests",
-    "testMethod": "EventQueueIsBoundedAndNeedsADurableSource"
+    "testMethod": "EventQueueIsBoundedAndNeedsADurableSource",
+    "limits": "Entrega e ordem dos eventos controladas pela fixture. A suíte distribuída cobre ciclo de vida dos processos, transporte RabbitMQ e razão SQL Server."
   },
   {
     "pattern": "Event Sourcing",
@@ -1089,7 +1166,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/SettlementTests.cs",
     "test": "Pix.Lessons.Core.Tests.SettlementTests.EventSourcingRebuildsStateWithoutNewTransfer",
     "testClass": "Pix.Lessons.Core.Tests.SettlementTests",
-    "testMethod": "EventSourcingRebuildsStateWithoutNewTransfer"
+    "testMethod": "EventSourcingRebuildsStateWithoutNewTransfer",
+    "limits": "Entrega e ordem dos eventos controladas pela fixture. A suíte distribuída cobre ciclo de vida dos processos, transporte RabbitMQ e razão SQL Server."
   },
   {
     "pattern": "Event-Based Asynchronous",
@@ -1103,7 +1181,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/SettlementTests.cs",
     "test": "Pix.Lessons.Core.Tests.SettlementTests.EventBasedAsyncCancelsWaitWithoutCancellingPayment",
     "testClass": "Pix.Lessons.Core.Tests.SettlementTests",
-    "testMethod": "EventBasedAsyncCancelsWaitWithoutCancellingPayment"
+    "testMethod": "EventBasedAsyncCancelsWaitWithoutCancellingPayment",
+    "limits": "Entrega e ordem dos eventos controladas pela fixture. A suíte distribuída cobre ciclo de vida dos processos, transporte RabbitMQ e razão SQL Server."
   },
   {
     "pattern": "Event-Driven Architecture",
@@ -1117,7 +1196,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/SettlementTests.cs",
     "test": "Pix.Lessons.Core.Tests.SettlementTests.EventDrivenPaymentSurvivesNoticeFailure",
     "testClass": "Pix.Lessons.Core.Tests.SettlementTests",
-    "testMethod": "EventDrivenPaymentSurvivesNoticeFailure"
+    "testMethod": "EventDrivenPaymentSurvivesNoticeFailure",
+    "limits": "Entrega e ordem dos eventos controladas pela fixture. A suíte distribuída cobre ciclo de vida dos processos, transporte RabbitMQ e razão SQL Server."
   },
   {
     "pattern": "Mediator",
@@ -1131,7 +1211,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/SettlementTests.cs",
     "test": "Pix.Lessons.Core.Tests.SettlementTests.MediatorRoutesMoneyRulesToWallet",
     "testClass": "Pix.Lessons.Core.Tests.SettlementTests",
-    "testMethod": "MediatorRoutesMoneyRulesToWallet"
+    "testMethod": "MediatorRoutesMoneyRulesToWallet",
+    "limits": "Entrega e ordem dos eventos controladas pela fixture. A suíte distribuída cobre ciclo de vida dos processos, transporte RabbitMQ e razão SQL Server."
   },
   {
     "pattern": "Memento",
@@ -1145,7 +1226,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/SettlementTests.cs",
     "test": "Pix.Lessons.Core.Tests.SettlementTests.MementoRestoresOnlyTheUnsubmittedDraft",
     "testClass": "Pix.Lessons.Core.Tests.SettlementTests",
-    "testMethod": "MementoRestoresOnlyTheUnsubmittedDraft"
+    "testMethod": "MementoRestoresOnlyTheUnsubmittedDraft",
+    "limits": "Entrega e ordem dos eventos controladas pela fixture. A suíte distribuída cobre ciclo de vida dos processos, transporte RabbitMQ e razão SQL Server."
   },
   {
     "pattern": "Microservices Idempotent Consumer",
@@ -1159,7 +1241,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/SettlementTests.cs",
     "test": "Pix.Lessons.Core.Tests.SettlementTests.IdempotentConsumerRecordsEffectAndInboxTogether",
     "testClass": "Pix.Lessons.Core.Tests.SettlementTests",
-    "testMethod": "IdempotentConsumerRecordsEffectAndInboxTogether"
+    "testMethod": "IdempotentConsumerRecordsEffectAndInboxTogether",
+    "limits": "A prova usa SQLite com reinício da conexão e reentrega determinística. O worker do sample cobre o ACK no broker."
   },
   {
     "pattern": "Microservices Messaging",
@@ -1173,7 +1256,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/SettlementTests.cs",
     "test": "Pix.Lessons.Core.Tests.SettlementTests.MicroservicesMessagingPreservesIdentityAcrossVersions",
     "testClass": "Pix.Lessons.Core.Tests.SettlementTests",
-    "testMethod": "MicroservicesMessagingPreservesIdentityAcrossVersions"
+    "testMethod": "MicroservicesMessagingPreservesIdentityAcrossVersions",
+    "limits": "Entrega e ordem dos eventos controladas pela fixture. A suíte distribuída cobre ciclo de vida dos processos, transporte RabbitMQ e razão SQL Server."
   },
   {
     "pattern": "Observer",
@@ -1187,7 +1271,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/SettlementTests.cs",
     "test": "Pix.Lessons.Core.Tests.SettlementTests.ObserverFailureCannotHideOtherObservers",
     "testClass": "Pix.Lessons.Core.Tests.SettlementTests",
-    "testMethod": "ObserverFailureCannotHideOtherObservers"
+    "testMethod": "ObserverFailureCannotHideOtherObservers",
+    "limits": "Entrega e ordem dos eventos controladas pela fixture. A suíte distribuída cobre ciclo de vida dos processos, transporte RabbitMQ e razão SQL Server."
   },
   {
     "pattern": "Poison Pill",
@@ -1201,7 +1286,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/SettlementTests.cs",
     "test": "Pix.Lessons.Core.Tests.SettlementTests.PoisonPillDrainsAcceptedWorkBeforeStopping",
     "testClass": "Pix.Lessons.Core.Tests.SettlementTests",
-    "testMethod": "PoisonPillDrainsAcceptedWorkBeforeStopping"
+    "testMethod": "PoisonPillDrainsAcceptedWorkBeforeStopping",
+    "limits": "Entrega e ordem dos eventos controladas pela fixture. A suíte distribuída cobre ciclo de vida dos processos, transporte RabbitMQ e razão SQL Server."
   },
   {
     "pattern": "Polling Pub/Sub",
@@ -1211,11 +1297,12 @@
     "modality": "Variante do caso de uso",
     "scenario": "Retomar polling dos eventos a partir de cursor durável e reprocessar uma borda de página.",
     "counterexample": "Avançar o cursor antes de consolidar resultados.",
-    "implementation": "lessons/Pix.Lessons.Core/Settlement.cs",
+    "implementation": "lessons/Pix.Lessons.Core/Ledger.cs",
     "testFile": "tests/Pix.Lessons.Core.Tests/SettlementTests.cs",
     "test": "Pix.Lessons.Core.Tests.SettlementTests.PollingPublisherAdvancesDurableCursorWithEffect",
     "testClass": "Pix.Lessons.Core.Tests.SettlementTests",
-    "testMethod": "PollingPublisherAdvancesDurableCursorWithEffect"
+    "testMethod": "PollingPublisherAdvancesDurableCursorWithEffect",
+    "limits": "Uma fixture SQL com fonte sequenciada e cursor persistido exercita falha antes do checkpoint e retomada da leitura."
   },
   {
     "pattern": "Publish-Subscribe",
@@ -1229,7 +1316,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/SettlementTests.cs",
     "test": "Pix.Lessons.Core.Tests.SettlementTests.PublishSubscribeGivesEachConsumerItsOwnBacklog",
     "testClass": "Pix.Lessons.Core.Tests.SettlementTests",
-    "testMethod": "PublishSubscribeGivesEachConsumerItsOwnBacklog"
+    "testMethod": "PublishSubscribeGivesEachConsumerItsOwnBacklog",
+    "limits": "Entrega e ordem dos eventos controladas pela fixture. A suíte distribuída cobre ciclo de vida dos processos, transporte RabbitMQ e razão SQL Server."
   },
   {
     "pattern": "Saga",
@@ -1243,7 +1331,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/SettlementTests.cs",
     "test": "Pix.Lessons.Core.Tests.SettlementTests.SagaDoesNotCompensateAnUnknownOutcome",
     "testClass": "Pix.Lessons.Core.Tests.SettlementTests",
-    "testMethod": "SagaDoesNotCompensateAnUnknownOutcome"
+    "testMethod": "SagaDoesNotCompensateAnUnknownOutcome",
+    "limits": "Entrega e ordem dos eventos controladas pela fixture. A suíte distribuída cobre ciclo de vida dos processos, transporte RabbitMQ e razão SQL Server."
   },
   {
     "pattern": "State",
@@ -1257,7 +1346,8 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/SettlementTests.cs",
     "test": "Pix.Lessons.Core.Tests.SettlementTests.StateRejectsLateTransitionFromTerminalOutcome",
     "testClass": "Pix.Lessons.Core.Tests.SettlementTests",
-    "testMethod": "StateRejectsLateTransitionFromTerminalOutcome"
+    "testMethod": "StateRejectsLateTransitionFromTerminalOutcome",
+    "limits": "Entrega e ordem dos eventos controladas pela fixture. A suíte distribuída cobre ciclo de vida dos processos, transporte RabbitMQ e razão SQL Server."
   },
   {
     "pattern": "Transactional Outbox",
@@ -1271,6 +1361,7 @@
     "testFile": "tests/Pix.Lessons.Core.Tests/SettlementTests.cs",
     "test": "Pix.Lessons.Core.Tests.SettlementTests.TransactionalOutboxRetainsMessageAfterProducerRestart",
     "testClass": "Pix.Lessons.Core.Tests.SettlementTests",
-    "testMethod": "TransactionalOutboxRetainsMessageAfterProducerRestart"
+    "testMethod": "TransactionalOutboxRetainsMessageAfterProducerRestart",
+    "limits": "A prova local encerra e reabre a conexão SQLite para inspecionar a outbox e o defeito da escrita dupla. O E2E distribuído cobre publicação e consumo reais."
   }
 ]

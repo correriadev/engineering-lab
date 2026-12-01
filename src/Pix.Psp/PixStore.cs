@@ -1,4 +1,5 @@
 using System.Data;
+using System.Diagnostics;
 using Microsoft.Data.SqlClient;
 using Pix.Domain;
 
@@ -7,6 +8,7 @@ namespace Pix.Psp;
 public sealed record OutboxEntry(Guid EventId, Guid PaymentId, string EndToEndId, string Pagador, string Recebedor, long ValorCentavos)
 {
     public string? OriginalEndToEndId { get; init; }
+    public string? TraceParent { get; init; }
 }
 public sealed record Account(string AccountId, long DisponivelCentavos, long ReservadoCentavos, long DebitadoCentavos, long DevolvidoCentavos);
 
@@ -45,6 +47,21 @@ public sealed partial class PixStore(string connectionString)
         }
     }
 
+    public async Task<bool> IsReadyAsync(CancellationToken token)
+    {
+        using var timeout = CancellationTokenSource.CreateLinkedTokenSource(token);
+        timeout.CancelAfter(TimeSpan.FromSeconds(2));
+        try
+        {
+            await using var connection = await OpenAsync(timeout.Token);
+            using var command = new SqlCommand("SELECT TOP (0) PaymentId FROM dbo.Outbox", connection);
+            await command.ExecuteScalarAsync(timeout.Token);
+            return true;
+        }
+        catch (SqlException) { return false; }
+        catch (OperationCanceledException) when (!token.IsCancellationRequested) { return false; }
+    }
+
     public async Task InitializeAsync(CancellationToken token)
     {
         await using var connection = await OpenAsync(token);
@@ -55,28 +72,34 @@ public sealed partial class PixStore(string connectionString)
     public Task<Payment> CreatePaymentAsync(string clientId, string idempotencyKey, PaymentRequest request, CancellationToken token)
     {
         request.Validate();
-        return CreateAsync(clientId, idempotencyKey, request.Pagador, request.Recebedor, request.ValorCentavos, null, request.PixKey, token);
+        return CreateAsync(clientId, idempotencyKey, request.Pagador, request.Recebedor, request.ValorCentavos, null, request.PixKey, null, token);
     }
 
-    public Task<Payment> CreateRefundAsync(string clientId, string idempotencyKey, Guid originalPaymentId, long amountCents, CancellationToken token)
+    public Task<Payment> CreateRefundAsync(string clientId, string idempotencyKey, Guid originalPaymentId, long amountCents, string receiverAccount, CancellationToken token)
     {
         PixRules.RequirePositive(amountCents);
-        return CreateAsync(clientId, idempotencyKey, null, null, amountCents, originalPaymentId, null, token);
+        PixRules.RequireIdentifier(receiverAccount,100);
+        return CreateAsync(clientId, idempotencyKey, null, null, amountCents, originalPaymentId, null, receiverAccount, token);
     }
 
     private async Task<Payment> CreateAsync(string clientId, string key, string? payer, string? receiver, long amount,
-        Guid? originalId, string? pixKey, CancellationToken token)
+        Guid? originalId, string? pixKey, string? receiverAccount, CancellationToken token)
     {
         PixRules.RequireIdentifier(clientId, 100);
         PixRules.RequireIdentifier(key, 128);
         var id = Guid.NewGuid();
         await using var connection = await OpenAsync(token);
         using var command = new SqlCommand(CreateSql, connection);
+        // Persist only the W3C context for this original command. A replay retains the first trace.
+        var requestSpan = Activity.Current;
+        command.Parameters.Add("@traceParent", SqlDbType.VarChar, 55).Value =
+            (object?)(requestSpan?.IdFormat == ActivityIdFormat.W3C ? requestSpan.Id : null) ?? DBNull.Value;
         AddString(command, "@clientId", clientId, 100);
         AddString(command, "@key", key, 128);
         AddString(command, "@payer", payer, 100);
         AddString(command, "@receiver", receiver, 100);
         AddString(command, "@pixKey", pixKey, 128);
+        AddString(command, "@receiverAccount", receiverAccount, 100);
         command.Parameters.Add("@amount", SqlDbType.BigInt).Value = amount;
         command.Parameters.Add("@originalId", SqlDbType.UniqueIdentifier).Value = (object?)originalId ?? DBNull.Value;
         command.Parameters.Add("@paymentId", SqlDbType.UniqueIdentifier).Value = id;
@@ -142,7 +165,7 @@ public sealed partial class PixStore(string connectionString)
     {
         await using var connection = await OpenAsync(token);
         const string sql = """
-            SELECT TOP (@limit) o.EventId,p.PaymentId,p.EndToEndId,p.Pagador,p.Recebedor,p.ValorCentavos,original.EndToEndId
+            SELECT TOP (@limit) o.EventId,p.PaymentId,p.EndToEndId,p.Pagador,p.Recebedor,p.ValorCentavos,original.EndToEndId,o.TraceParent
             FROM dbo.Outbox o JOIN dbo.Payments p ON p.PaymentId=o.PaymentId
             LEFT JOIN dbo.Payments original ON original.PaymentId=p.OriginalPaymentId
             WHERE o.PublishedAt IS NULL ORDER BY o.CreatedAt,o.EventId
@@ -154,7 +177,8 @@ public sealed partial class PixStore(string connectionString)
         while (await reader.ReadAsync(token))
             entries.Add(new OutboxEntry(reader.GetGuid(0), reader.GetGuid(1), reader.GetString(2), reader.GetString(3), reader.GetString(4), reader.GetInt64(5))
             {
-                OriginalEndToEndId = reader.IsDBNull(6) ? null : reader.GetString(6)
+                OriginalEndToEndId = reader.IsDBNull(6) ? null : reader.GetString(6),
+                TraceParent = reader.IsDBNull(7) ? null : reader.GetString(7)
             });
         return entries;
     }
@@ -180,13 +204,29 @@ public sealed partial class PixStore(string connectionString)
     public async Task<IReadOnlyList<Payment>> GetUnresolvedAsync(int limit, Guid? afterPaymentId, CancellationToken token)
     {
         await using var connection = await OpenAsync(token);
-        using var command = new SqlCommand($"SELECT TOP (@limit) {PaymentSelect} {PaymentFrom} WHERE p.Status='em_conciliacao' AND (@after IS NULL OR p.PaymentId>@after) ORDER BY p.PaymentId", connection);
+        using var command = new SqlCommand($"SELECT TOP (@limit) {PaymentSelect} {PaymentFrom} WHERE p.Status='em_conciliacao' AND (p.NextProbeAt IS NULL OR p.NextProbeAt <= SYSUTCDATETIME()) AND (@after IS NULL OR p.PaymentId>@after) ORDER BY p.PaymentId", connection);
         command.Parameters.Add("@limit", SqlDbType.Int).Value = limit;
         command.Parameters.Add("@after", SqlDbType.UniqueIdentifier).Value = (object?)afterPaymentId ?? DBNull.Value;
         var payments = new List<Payment>();
         await using var reader = await command.ExecuteReaderAsync(token);
         while (await reader.ReadAsync(token)) payments.Add(ReadPayment(reader));
         return payments;
+    }
+
+    public async Task<bool> TryClaimReconciliationAsync(Guid paymentId, CancellationToken token)
+    {
+        // The due date lives in SQL so concurrent workers and restarts share the same retry budget.
+        const string sql = """
+            UPDATE dbo.Payments
+            SET NextProbeAt=DATEADD(second, CASE ProbeAttempts WHEN 0 THEN 1 WHEN 1 THEN 2
+                WHEN 2 THEN 4 WHEN 3 THEN 8 WHEN 4 THEN 16 ELSE 30 END, SYSUTCDATETIME()),
+                ProbeAttempts=CASE WHEN ProbeAttempts < 5 THEN ProbeAttempts+1 ELSE 5 END
+            WHERE PaymentId=@id AND Status='em_conciliacao' AND (NextProbeAt IS NULL OR NextProbeAt <= SYSUTCDATETIME())
+            """;
+        await using var connection = await OpenAsync(token);
+        using var command = new SqlCommand(sql, connection);
+        command.Parameters.Add("@id", SqlDbType.UniqueIdentifier).Value = paymentId;
+        return await command.ExecuteNonQueryAsync(token) == 1;
     }
 
     public async Task<bool> ApplyResultAsync(Guid eventId, Guid paymentId, string status, CancellationToken token)

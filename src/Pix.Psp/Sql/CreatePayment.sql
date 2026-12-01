@@ -6,6 +6,14 @@ DECLARE @resource nvarchar(255) = N'pix.command.' + CONVERT(varchar(64), HASHBYT
     CONCAT(@clientId, N'|', @scope, N'|', @key)), 2), @lock int;
 EXEC @lock = sys.sp_getapplock @Resource = @resource, @LockMode = 'Exclusive', @LockOwner = 'Transaction';
 IF @lock < 0 THROW 51020, 'command_lock_failed', 1;
+-- Replays also require the original recipient’s simulated account identity.
+IF @originalId IS NOT NULL
+BEGIN
+    DECLARE @originalReceiver nvarchar(100);
+    SELECT @originalReceiver = Recebedor FROM dbo.Payments WHERE PaymentId = @originalId;
+    IF @originalReceiver IS NULL THROW 51004, 'pagamento_inexistente', 1;
+    IF @receiverAccount COLLATE Latin1_General_100_BIN2 <> @originalReceiver THROW 51008, 'recebedor_nao_autorizado', 1;
+END;
 DECLARE @found uniqueidentifier, @oldAmount bigint, @oldPayer nvarchar(100), @oldReceiver nvarchar(100), @oldPixKey nvarchar(128);
 SELECT @found = PaymentId,@oldAmount = ValorCentavos,@oldPayer = Pagador,@oldReceiver = Recebedor,@oldPixKey = PixKey
 FROM dbo.Payments WHERE ClientId = @clientId AND OperationScope = @scope AND IdempotencyKey = @key;
@@ -45,7 +53,7 @@ BEGIN
     INSERT INTO dbo.PaymentHistory(PaymentId,Version,Status,AccountId,Kind,AmountCents)
     VALUES (@paymentId,1,'aceito',CASE WHEN @originalId IS NULL THEN @payer ELSE @receiver END,
         CASE WHEN @originalId IS NULL THEN 'pagamento' ELSE 'devolucao' END,@amount);
-    INSERT INTO dbo.Outbox(PaymentId) VALUES (@paymentId);
+    INSERT INTO dbo.Outbox(PaymentId,TraceParent) VALUES (@paymentId,@traceParent);
 END;
 COMMIT;
 SELECT @paymentId;

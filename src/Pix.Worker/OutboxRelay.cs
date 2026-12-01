@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Text.Json;
 using Microsoft.Extensions.Logging;
 using Pix.Psp;
@@ -18,9 +19,11 @@ internal sealed class OutboxRelay(PixStore store, BrokerOptions broker, ILogger<
             var rows = await Store.GetPendingOutboxAsync(64, stop);
             foreach (var row in rows)
             {
+                using var span = SettlementTrace.Start("pix.publish", ActivityKind.Producer, row.TraceParent, Log);
                 var message = new PaymentEvent(1, row.EventId, row.PaymentId);
                 var properties = channel.CreateBasicProperties();
                 properties.Persistent = true;
+                properties.Headers = SettlementTrace.Headers(span);
                 properties.ContentType = "application/json";
                 properties.MessageId = row.EventId.ToString();
                 channel.BasicPublish("", Broker.Queue, mandatory: true, properties,

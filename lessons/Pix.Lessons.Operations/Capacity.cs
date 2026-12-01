@@ -10,12 +10,6 @@ public sealed class ReceiptBacklog(int capacity)
     public bool TryAdmit(int id) => queue.Writer.TryWrite(id);
 }
 
-public sealed class Bulkheads
-{
-    public SemaphoreSlim Payments { get; } = new(1);
-    public SemaphoreSlim Exports { get; } = new(1);
-}
-
 // Half-open probes compete for one slot. Calls rejected while open never touch the partner.
 public sealed class PartnerCircuit(Func<long> now, long cooldown)
 {

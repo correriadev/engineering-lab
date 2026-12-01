@@ -12,6 +12,8 @@ O PSP registra a intenção e a reserva no SQL Server. Um worker publica a Outbo
 4. Abra a coleção no Bruno e selecione o ambiente **Local** para explorar o contrato em funcionamento. [Coleção e exemplos de eventos](contracts/README.md)
 5. No GitHub Actions, abra a execução do PR e baixe o artefato `pix-report-…`. Extraia-o e abra a pasta `allure-report` usando um servidor HTTP local. O relatório conserva o resultado de cada teste e a evidência financeira disponível. [Pipeline](.github/workflows/pix-lab.yml)
 
+O [plano de estudo](docs/plano.md) relaciona os marcos aos critérios de aceite.
+
 ## O que estudar
 
 | Pergunta | Entrada |
@@ -23,6 +25,19 @@ O PSP registra a intenção e a reserva no SQL Server. Um worker publica a Outbo
 | O que o cache realmente preserva? | [Teste de comprovante consultando HTTP, SQL e Redis](tests/Pix.Sample.Tests/SampleJourneys.cs) |
 | O que acontece quando o sidecar reinicia? | [Experimento em Kubernetes local](infra/kind) |
 | Como uma classe fica visível entre assemblies e o que o compilador rejeita? | [Consumidores compilados em teste e ciclos de vida de DI](tests/Pix.Fundamentals.Tests/FundamentalsTests.cs) |
+
+## Caminho de uma transferência
+
+```mermaid
+flowchart TD
+  A["API do PSP"] -->|"reserva, pagamento e outbox"| D["SQL Server do PSP"]
+  D -->|"relay"| Q["RabbitMQ"]
+  Q --> W["Worker e conciliador"]
+  W -->|"envio ou consulta por endToEndId"| P["Participante simulado"]
+  P --> E["Extrato externo em SQLite"]
+  W -->|"resultado e lançamento"| D
+  A -->|"comprovante liquidado"| C["Redis com TTL"]
+```
 
 ## Fronteiras
 

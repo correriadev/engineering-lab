@@ -35,20 +35,29 @@ public sealed class LedgerReadModel(long initial)
     }
 }
 
-public sealed class SettlementCoordinator(IDictionary<string, Phase> checkpoints, Action<string> send, Func<string, Phase> lookup)
+// The remote lookup returns null only for an authoritative "not found"; a lost
+// query response raises TimeoutException. The payment ID is stable across sends.
+public sealed class SettlementCoordinator(
+    IDictionary<string, Phase> checkpoints,
+    Action<string> send,
+    Func<string, Phase?> lookup)
 {
     public Phase Run(string id)
     {
-        if (!checkpoints.TryGetValue(id, out var phase))
+        var resuming = checkpoints.TryGetValue(id, out var phase);
+        if (phase is Phase.Settled or Phase.Rejected) return phase;
+        checkpoints[id] = Phase.Pending;
+        try
         {
-            // Record intent before sending. The external command also uses id for deduplication.
-            checkpoints[id] = Phase.Pending;
-            try { send(id); }
-            catch (TimeoutException) { return Phase.Pending; }
+            if (resuming && lookup(id) is { } known)
+                return checkpoints[id] = known;
+            send(id);
+            return checkpoints[id] = lookup(id) ?? Phase.Pending;
         }
-        else if (phase is Phase.Settled or Phase.Rejected) return phase;
-        // For this model, lookup is an authoritative query after an attempted send.
-        return checkpoints[id] = lookup(id);
+        catch (TimeoutException)
+        {
+            return Phase.Pending;
+        }
     }
 }
 

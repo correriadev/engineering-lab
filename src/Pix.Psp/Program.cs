@@ -23,6 +23,7 @@ app.Use(async (context, next) =>
     {
         var status = error.Code switch
         {
+            "recebedor_nao_autorizado" => StatusCodes.Status403Forbidden,
             "conta_inexistente" or "pagamento_inexistente" => StatusCodes.Status404NotFound,
             "idempotencia_conflito" or "saldo_insuficiente" or "origem_invalida" or
             "devolucao_excede_original" or "resultado_conflitante" or "evento_conflitante" => StatusCodes.Status409Conflict,
@@ -34,6 +35,12 @@ app.Use(async (context, next) =>
 });
 
 app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
+app.MapGet("/health/ready", async (PixStore store, CancellationToken ct) =>
+{
+    var ready = await store.IsReadyAsync(ct);
+    return Results.Json(new { status = ready ? "ready" : "sql_indisponivel" },
+        statusCode: ready ? StatusCodes.Status200OK : StatusCodes.Status503ServiceUnavailable);
+});
 app.MapPost("/pix/pagamentos", async (StartPayment body, HttpRequest http, PixStore store, CancellationToken ct) =>
 {
     var payment = await store.CreatePaymentAsync(
@@ -49,7 +56,8 @@ app.MapGet("/pix/pagamentos/{id:guid}", async (Guid id, PixStore store, Cancella
 app.MapPost("/pix/pagamentos/{id:guid}/devolucoes", async (Guid id, Refund body, HttpRequest http, PixStore store, CancellationToken ct) =>
 {
     var refund = await store.CreateRefundAsync(
-        RequiredHeader(http, "X-Client-Id"), RequiredHeader(http, "Idempotency-Key"), id, body.ValorCentavos, ct);
+        RequiredHeader(http, "X-Client-Id"), RequiredHeader(http, "Idempotency-Key"), id, body.ValorCentavos,
+        RequiredHeader(http, "X-Receiver-Account"), ct);
     return Results.Accepted($"/pix/pagamentos/{refund.PaymentId}", refund);
 });
 app.MapGet("/contas/{id}", async (string id, PixStore store, CancellationToken ct) =>

@@ -56,3 +56,7 @@ Com a stack Compose ativa e as variáveis acima configuradas, instale kind v0.29
 O teste reinicia apenas o coletor de um dos Pods, pausa a amostragem, liquida um Pix pela API do mesmo Pod e conta a movimentação no extrato independente. Em seguida, retoma as amostras e anexa a duração da lacuna, o identificador do pagamento e os contadores de reinício a `artifacts/raw/sidecar.xml`. O cluster é removido ao terminar. Em PR, o job escolhe esse ensaio quando muda a topologia correspondente. Cada push em main, agendamento e execução manual também exercita o perfil kind.
 
 Use `docker compose stop` para interromper o laboratório preservando os dados; a criação posterior com as mesmas credenciais reutiliza os volumes.
+
+## Fencing no armazenamento
+
+O caso `SqlFencingTests` da suíte `Pix.Integration.Tests` usa um banco descartável por fixture, duas sessões SQL independentes e um relógio lógico persistido. A adquire o primeiro token e pausa. No limite de expiração, B assume e grava o checkpoint 201. Ao retomar, A tenta gravar 102. O SQL verifica o token sob trava na mesma operação de escrita e preserva 201. Uma escrita de controle sem guarda aceita o valor obsoleto. Por fim A volta a ser o dono, mas sua primeira época continua inválida. O relatório registra as épocas e os valores de controle. As tabelas desta lição ficam exclusivamente na base descartável da fixture.

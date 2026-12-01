@@ -4,6 +4,14 @@ O PSP grava a reserva e a outbox na mesma transação SQL. O relay publica um en
 
 O participante mantém o próprio extrato SQLite e exige identidade externa estável. Quando a resposta se perde, a reserva fica em conciliação. O worker consulta o participante pelo mesmo endToEndId. Um 404 permite repetir o PUT com a mesma identidade. Resposta temporariamente indisponível, campos divergentes ou conteúdo inconclusivo mantêm a operação pendente. São pressupostos do simulador a deduplicação durável desse identificador e a consulta ao resultado persistido. A entrega admite duplicatas. Uma indisponibilidade externa duradoura também pode prolongar a pendência.
 
+### Orçamento de consultas
+
+Cada rodada faz um GET. Somente um 404 permite um PUT adicional, com a mesma identidade. As duas chamadas compartilham um prazo de cinco segundos. O conciliador disputa no SQL uma janela por pagamento com intervalos de 1, 2, 4, 8, 16 e depois 30 segundos. O próximo horário persiste após a queda do processo. Registros pendentes permanecem disponíveis para conciliação tardia. O limite de frequência é por pagamento; dimensione o orçamento agregado separadamente ao comparar cargas.
+
+## Provas de queda de processo
+
+Após as suítes que compartilham o Compose, `scripts/ci/test_process_recovery.py` para o worker e inicia um Pix. Ele verifica a reserva e a linha de outbox ainda sem publicação e então reinicia o processo. No segundo caso, o teste isola uma instância com `Worker__PauseAfterParticipantFor`, aguarda a confirmação do participante e interrompe a instância com SIGKILL. O worker regular recupera a entrega do broker. O teste compara o eventId, o lançamento do razão e a liquidação no extrato do participante. O escopo de durabilidade do ensaio é o reinício dos processos com os volumes da stack preservados.
+
 ## Redrive
 
 O consumidor envia envelopes malformados, incompatíveis ou com associação de identidade inválida para `pix.liquidacoes.dlq`. O relay origina o identificador AMQP MessageId a partir de eventId. Após diagnosticar a mensagem e restabelecer a condição de consumo, republique o evento do laboratório com sua identidade original.

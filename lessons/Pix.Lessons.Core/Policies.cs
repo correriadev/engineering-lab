@@ -25,6 +25,7 @@ public static class Policies
     {
         if (row.Cents <= 0) issues.Add(new(row.Id, "amount"));
         if (string.IsNullOrWhiteSpace(row.Destination)) issues.Add(new(row.Id, "destination"));
+        if (!row.Active) issues.Add(new(row.Id, "inactive"));
     }
 
     public static Func<T, V> Then<T, U, V>(this Func<T, U> first, Func<U, V> next)
@@ -133,15 +134,34 @@ public sealed class ReserveScript
 {
     private readonly object gate = new();
     private readonly Dictionary<string, long> balance;
-    private readonly Dictionary<string, long> holds = [];
+    private sealed record Payment(string Account, long Original, bool Settled = false, long Returned = 0);
+    private readonly Dictionary<string, Payment> payments = [];
+    private readonly HashSet<string> returns = [];
     public ReserveScript(string account, long cents) => balance = new() { [account] = cents };
     public bool Run(string account, string id, long cents)
     {
         lock (gate)
         {
-            if (holds.ContainsKey(id) || cents <= 0 || balance[account] < cents) return false;
-            holds.Add(id, cents);
+            if (payments.ContainsKey(id) || cents <= 0 || balance[account] < cents) return false;
+            payments.Add(id, new Payment(account, cents));
             balance[account] -= cents;
+            return true;
+        }
+    }
+    public void Settle(string id)
+    {
+        lock (gate) payments[id] = payments[id] with { Settled = true };
+    }
+
+    public bool Return(string id, string returnId, long cents)
+    {
+        lock (gate)
+        {
+            var payment = payments[id];
+            if (!payment.Settled || cents <= 0 || cents > payment.Original - payment.Returned) return false;
+            if (!returns.Add(returnId)) return false;
+            payments[id] = payment with { Returned = payment.Returned + cents };
+            balance[payment.Account] += cents;
             return true;
         }
     }

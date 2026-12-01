@@ -184,3 +184,33 @@ public sealed class FileJournal(string directory)
         return total;
     }
 }
+
+// Single-reader polling consumer. The source sequence and the committed cursor survive restarts.
+public sealed class PollingLedger(LedgerConnection db)
+{
+    public void Initialize() => db.Execute("""
+        CREATE TABLE IF NOT EXISTS feed(seq INTEGER PRIMARY KEY, id TEXT NOT NULL, cents INTEGER NOT NULL);
+        CREATE TABLE IF NOT EXISTS cursor(singleton INTEGER PRIMARY KEY CHECK(singleton=1), position INTEGER NOT NULL);
+        INSERT OR IGNORE INTO cursor(singleton,position) VALUES(1,0);
+        """);
+
+    public int Poll(int pageSize, Action? beforeCheckpoint = null)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(pageSize);
+        var rows = db.Read("""
+            SELECT seq,id,cents FROM feed WHERE seq>(SELECT position FROM cursor WHERE singleton=1)
+            ORDER BY seq LIMIT $limit
+            """, r => (Seq: r.GetInt64(0), Id: r.GetString(1), Cents: r.GetInt64(2)), ("$limit", pageSize));
+
+        foreach (var item in rows)
+        {
+            db.Atomic(tx =>
+            {
+                db.Execute("INSERT OR IGNORE INTO debits VALUES($id,$cents)", tx, ("$id", item.Id), ("$cents", item.Cents));
+                beforeCheckpoint?.Invoke();
+                db.Execute("UPDATE cursor SET position=$seq WHERE singleton=1", tx, ("$seq", item.Seq));
+            });
+        }
+        return rows.Count;
+    }
+}

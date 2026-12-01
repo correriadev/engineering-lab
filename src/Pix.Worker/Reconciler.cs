@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Security.Cryptography;
 using System.Text;
 using Microsoft.Extensions.Hosting;
@@ -20,6 +21,10 @@ internal sealed class Reconciler(PixStore store, ParticipantClient participant, 
                 var rows = await store.GetUnresolvedAsync(pageSize, cursor, stop);
                 foreach (var payment in rows)
                 {
+                    cursor = payment.PaymentId;
+                    if (!await store.TryClaimReconciliationAsync(payment.PaymentId, stop)) continue;
+                    var parent = await store.GetPaymentTraceAsync(payment.PaymentId, stop);
+                    using var span = SettlementTrace.Start("pix.reconcile", ActivityKind.Internal, parent, logger);
                     var outcome = await participant.ResolveAsync(payment, consultFirst: true, stop);
                     if (outcome != "em_conciliacao")
                     {
@@ -28,7 +33,6 @@ internal sealed class Reconciler(PixStore store, ParticipantClient participant, 
                         var reconciliationId = new Guid(digest.AsSpan(0, 16));
                         await store.ApplyResultAsync(reconciliationId, payment.PaymentId, outcome, stop);
                     }
-                    cursor = payment.PaymentId;
                 }
                 if (rows.Count < pageSize)
                 {

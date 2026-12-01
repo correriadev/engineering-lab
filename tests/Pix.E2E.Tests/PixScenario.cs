@@ -34,15 +34,69 @@ internal sealed class PixScenario : IDisposable
 
     public async Task SeedAsync(long availableCents = 10000)
     {
-        string connectionString = Environment.GetEnvironmentVariable("PIX_SQL_CONNECTION")
-            ?? throw new InvalidOperationException("Set PIX_SQL_CONNECTION to the disposable Pix test database.");
-        await using var sql = new SqlConnection(connectionString);
+        await using var sql = new SqlConnection(SqlConnectionString);
         await sql.OpenAsync();
         await using var seed = new SqlCommand("INSERT dbo.Accounts(AccountId, AvailableCents) VALUES (@payer, @cents)", sql);
         seed.Parameters.AddWithValue("@payer", Payer);
         seed.Parameters.AddWithValue("@cents", availableCents);
         await seed.ExecuteNonQueryAsync();
         output.WriteLine($"Scenario={scenario} initial={availableCents} BRL cents");
+    }
+
+    private static string SqlConnectionString => Environment.GetEnvironmentVariable("PIX_SQL_CONNECTION")
+        ?? throw new InvalidOperationException("Set PIX_SQL_CONNECTION to the disposable Pix test database.");
+
+    public async Task WaitForRedeliveryAsync(Guid paymentId)
+    {
+        await using var sql = new SqlConnection(SqlConnectionString);
+        await sql.OpenAsync();
+        await using var cmd = new SqlCommand("SELECT EventId FROM dbo.Outbox WHERE PaymentId=@id", sql);
+        cmd.Parameters.AddWithValue("@id", paymentId);
+        var eventId = Assert.IsType<Guid>(await cmd.ExecuteScalarAsync());
+        string? suppliedLog = Environment.GetEnvironmentVariable("PIX_WORKER_LOG_FILE");
+        string? composeFile = null;
+        if (string.IsNullOrEmpty(suppliedLog))
+        {
+            var root = new DirectoryInfo(AppContext.BaseDirectory);
+            while (root is not null && !File.Exists(Path.Combine(root.FullName, "docker-compose.yml")))
+                root = root.Parent;
+            composeFile = root is null ? throw new DirectoryNotFoundException("Set PIX_WORKER_LOG_FILE for a remote stack.")
+                : Path.Combine(root.FullName, "docker-compose.yml");
+        }
+        await UntilAsync(async () =>
+        {
+            var logs = string.IsNullOrEmpty(suppliedLog) ? await ComposeWorkerLogsAsync(composeFile!)
+                : await File.ReadAllTextAsync(suppliedLog);
+            return logs.Contains($"PIX_LAB_NACK {eventId:D}", StringComparison.OrdinalIgnoreCase)
+                && logs.Contains($"PIX_LAB_REDELIVERY {eventId:D}", StringComparison.OrdinalIgnoreCase);
+        }, observed => observed, $"post-commit NACK and redelivered ACK of event {eventId:D}");
+        cmd.CommandText = "SELECT COUNT(*) FROM dbo.Ledger WHERE PaymentId=@id AND Kind='debito'";
+        Assert.Equal(1, Assert.IsType<int>(await cmd.ExecuteScalarAsync()));
+        output.WriteLine($"Broker redelivered event {eventId:D} after committed debit of {paymentId:D}.");
+    }
+
+    private static async Task<string> ComposeWorkerLogsAsync(string composeFile)
+    {
+        var start = new ProcessStartInfo("docker")
+        {
+            RedirectStandardOutput = true, RedirectStandardError = true, UseShellExecute = false
+        };
+        foreach (var arg in new[] { "compose", "-f", composeFile, "logs", "--no-color", "--since", "2m", "worker" })
+            start.ArgumentList.Add(arg);
+        using var process = Process.Start(start) ?? throw new InvalidOperationException("Could not read worker logs.");
+        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(10));
+        var stdout = process.StandardOutput.ReadToEndAsync(timeout.Token);
+        var stderr = process.StandardError.ReadToEndAsync(timeout.Token);
+        try
+        {
+            await process.WaitForExitAsync(timeout.Token);
+            if (process.ExitCode != 0) throw new InvalidOperationException(await stderr);
+            return await stdout;
+        }
+        finally
+        {
+            if (!process.HasExited) process.Kill(entireProcessTree: true);
+        }
     }
 
     public async Task RuleAsync(string mode, bool blockQueries)
@@ -52,26 +106,27 @@ internal sealed class PixScenario : IDisposable
         reply.EnsureSuccessStatusCode();
     }
 
-    public Task<HttpResponseMessage> SubmitAsync(string key, long cents, string? recipient = null) =>
-        SendAsync("/pix/pagamentos", key, new { pagador = Payer, recebedor = recipient ?? Recipient, valorCentavos = cents });
+    public Task<HttpResponseMessage> SubmitAsync(string key, long cents, string? recipient = null, string? traceParent = null) =>
+        SendAsync("/pix/pagamentos", key, new { pagador = Payer, recebedor = recipient ?? Recipient, valorCentavos = cents }, traceParent: traceParent);
 
     public Task<HttpResponseMessage> RefundAsync(Guid original, string key, long cents, string? initiatingReceiver = null) =>
         SendAsync($"/pix/pagamentos/{original}/devolucoes", key, new { valorCentavos = cents },
             receiverAccount: initiatingReceiver ?? Recipient);
 
-    private async Task<HttpResponseMessage> SendAsync(string route, string key, object payload, string? receiverAccount = null)
+    private async Task<HttpResponseMessage> SendAsync(string route, string key, object payload, string? receiverAccount = null, string? traceParent = null)
     {
         using var request = new HttpRequestMessage(HttpMethod.Post, route);
         request.Headers.Add("X-Client-Id", receiverAccount is null ? ClientId : $"receiver-{scenario}");
         if (receiverAccount is not null) request.Headers.Add("X-Receiver-Account", receiverAccount);
         request.Headers.Add("Idempotency-Key", key);
+        if (traceParent is not null) request.Headers.Add("traceparent", traceParent);
         request.Content = JsonContent.Create(payload);
         return await psp.SendAsync(request);
     }
 
-    public async Task<Payment> AcceptedAsync(string key, long cents, string? recipient = null)
+    public async Task<Payment> AcceptedAsync(string key, long cents, string? recipient = null, string? traceParent = null)
     {
-        using var reply = await SubmitAsync(key, cents, recipient);
+        using var reply = await SubmitAsync(key, cents, recipient, traceParent);
         Assert.Equal(HttpStatusCode.Accepted, reply.StatusCode);
         var payment = await ReadAsync<Payment>(reply);
         Assert.NotEqual(Guid.Empty, payment.PaymentId);
@@ -90,6 +145,23 @@ internal sealed class PixScenario : IDisposable
         Assert.Equal(id, payment.PaymentId);
         output.WriteLine($"PSP {id} status={status}");
         return payment;
+    }
+
+    public sealed record ParticipantSpan(string Method, string TraceId, string SpanId, string ParentSpanId);
+
+    public async Task AssertParticipantTraceAsync(string traceId)
+    {
+        using var reply = await participant.GetAsync($"/lab/traces/{traceId}");
+        var entries = await ReadAsync<ParticipantSpan[]>(reply);
+        Assert.Single(entries, entry => entry.Method == "PUT");
+        Assert.Contains(entries, entry => entry.Method == "GET");
+        Assert.Equal(entries.Length, entries.Select(e => e.SpanId).Distinct().Count());
+        Assert.All(entries, entry =>
+        {
+            Assert.Equal(traceId, entry.TraceId);
+            Assert.NotEqual("0000000000000000", entry.ParentSpanId);
+            output.WriteLine($"participant {entry.Method} trace={traceId} span={entry.SpanId} parent={entry.ParentSpanId}");
+        });
     }
 
     public async Task<Entry[]> ExternalLedgerAsync()

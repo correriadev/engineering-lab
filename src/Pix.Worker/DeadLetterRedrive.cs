@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Text.Json;
 using Microsoft.Extensions.Logging;
 using Pix.Psp;
@@ -30,9 +31,13 @@ internal static class DeadLetterRedrive
             // Other dead letters stay unacknowledged and return when the channel closes.
             if (!Guid.TryParse(entry.BasicProperties.MessageId, out var candidate) || candidate != eventId) continue;
 
+            var parent = await store.GetPaymentTraceAsync(paymentId.Value, CancellationToken.None)
+                ?? SettlementTrace.FromHeaders(entry.BasicProperties.Headers);
+            using var span = SettlementTrace.Start("pix.redrive", ActivityKind.Producer, parent, logger);
             var repaired = new PaymentEvent(1, eventId, paymentId.Value);
             var props = channel.CreateBasicProperties();
             props.Persistent = true;
+            props.Headers = SettlementTrace.Headers(span);
             props.ContentType = "application/json";
             props.MessageId = eventId.ToString();
             channel.BasicPublish("", broker.Queue, mandatory: true, props,

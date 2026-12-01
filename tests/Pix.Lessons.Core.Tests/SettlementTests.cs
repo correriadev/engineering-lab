@@ -164,8 +164,17 @@ public sealed class SettlementTests
         Assert.Equal("B", draft.To);
         var external = new LedgerReadModel(10000);
         external.On(Paid);
-        var staleLocalCopy = new LedgerReadModel(10000);
-        Assert.NotEqual(external.Available, staleLocalCopy.Available);
+        var unsafeBalances = new Stack<long>();
+        long localAvailable = 10000;
+        void DebitKeepingUndo(long cents)
+        {
+            unsafeBalances.Push(localAvailable);
+            localAvailable -= cents;
+        }
+        DebitKeepingUndo(8000);
+        localAvailable = unsafeBalances.Pop();
+        Assert.Equal(10000, localAvailable);
+        Assert.Equal(2000, external.Available);
     }
 
     private static void Persistent(Action<DaoFactory> test)
@@ -237,23 +246,22 @@ public sealed class SettlementTests
         {
             using (var db = factory.Open())
             {
-                db.Execute("CREATE TABLE cursor(position INTEGER); INSERT INTO cursor VALUES(0)");
-                Assert.Throws<IOException>(() => db.Atomic(tx =>
-                {
-                    db.Execute("INSERT INTO debits VALUES('P1',8000)", tx);
-                    throw new IOException("crash before cursor");
-                }));
+                var reader = new PollingLedger(db);
+                reader.Initialize();
+                db.Execute("INSERT INTO feed VALUES(1,'P1',8000),(2,'P2',400),(3,'P3',50)");
+                Assert.Equal(1, reader.Poll(1));
+                Assert.Throws<IOException>(() => reader.Poll(1, () => throw new IOException("before checkpoint")));
             }
             using var recovered = factory.Open();
-            Assert.Equal(0, recovered.Scalar("SELECT position FROM cursor"));
-            recovered.Atomic(tx =>
-            {
-                recovered.Execute("INSERT OR IGNORE INTO debits VALUES('P1',8000)", tx);
-                recovered.Execute("UPDATE cursor SET position=1", tx);
-            });
-            Assert.Equal(1, recovered.Scalar("SELECT count(*) FROM debits"));
-            recovered.Execute("UPDATE cursor SET position=2"); // Premature checkpoint skips P2 on restart.
-            Assert.Equal(0, recovered.Scalar("SELECT count(*) FROM debits WHERE id='P2'"));
+            var resumed = new PollingLedger(recovered);
+            Assert.Equal(1, recovered.Scalar("SELECT position FROM cursor"));
+            Assert.Equal(1, resumed.Poll(1));
+            Assert.Equal(8400, recovered.Scalar("SELECT sum(cents) FROM debits"));
+
+            // A consumer that acknowledges the third feed record before consolidating loses it after restart.
+            recovered.Execute("UPDATE cursor SET position=3");
+            Assert.Equal(0, resumed.Poll(1));
+            Assert.Equal(0, recovered.Scalar("SELECT count(*) FROM debits WHERE id='P3'"));
         });
     }
 

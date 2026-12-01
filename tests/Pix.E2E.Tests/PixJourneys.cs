@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Net;
 using Xunit;
 using Xunit.Abstractions;
@@ -17,7 +18,9 @@ public sealed class PixJourneys
         using var pix = new PixScenario(output);
         await pix.SeedAsync();
         await pix.RuleAsync("perder_resposta", blockQueries: true);
-        var accepted = await pix.AcceptedAsync("intencao-80", 8000);
+        var traceId = ActivityTraceId.CreateRandom().ToHexString();
+        var parent = $"00-{traceId}-{ActivitySpanId.CreateRandom().ToHexString()}-01";
+        var accepted = await pix.AcceptedAsync("intencao-80", 8000, traceParent: parent);
         try
         {
             await pix.WaitForStatusAsync(accepted.PaymentId, "em_conciliacao");
@@ -44,6 +47,7 @@ public sealed class PixJourneys
 
         await pix.WaitForStatusAsync(accepted.PaymentId, "liquidado");
         await pix.AssertAccountAsync(2000, 0, 8000);
+        await pix.AssertParticipantTraceAsync(traceId);
         var item = Assert.Single(await pix.ExternalLedgerAsync());
         Assert.Equal(accepted.EndToEndId, item.EndToEndId);
         Assert.Equal(pix.Recipient, item.Recebedor);
@@ -103,6 +107,7 @@ public sealed class PixJourneys
         await pix.SeedAsync();
         // This recipient activates the worker's deterministic post-commit, pre-ACK requeue point.
         var payment = await pix.AcceptedAsync("reentrega", 8000, "lab-redelivery");
+        await pix.WaitForRedeliveryAsync(payment.PaymentId);
         await pix.WaitForStatusAsync(payment.PaymentId, "liquidado");
         await pix.AssertAccountAsync(2000, 0, 8000);
         Assert.Equal(payment.EndToEndId, Assert.Single(await pix.ExternalLedgerAsync()).EndToEndId);

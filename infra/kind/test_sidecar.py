@@ -39,7 +39,8 @@ def rest(path, data=None):
 def pod_state():
     pod = json.loads(kubectl("get", "pod", os.environ["PIX_KIND_POD"], "-o", "json"))
     return (pod["metadata"]["uid"], pod["status"]["containerStatuses"][0]["restartCount"],
-            pod["status"]["initContainerStatuses"][0]["restartCount"])
+            pod["status"]["initContainerStatuses"][0]["restartCount"],
+            pod["status"]["initContainerStatuses"][0]["ready"])
 
 
 def samples():
@@ -55,7 +56,7 @@ def test_restarting_collector_preserves_financial_effect_and_measures_telemetry_
     before = pod_state()
     until(lambda: any(item["status"] == 200 for item in samples()))
     collector("touch", "/telemetry/pause", "/telemetry/restart-once")
-    until(lambda: pod_state()[2] > before[2])
+    until(lambda: (s := pod_state())[2] > before[2] and s[3])
     paused = samples()
     p = rest("/pix/pagamentos", {"pagador": "conta-a", "recebedor": "kind-sidecar", "valorCentavos": 1})
     until(lambda: rest(f"/pix/pagamentos/{p['paymentId']}")["status"] == "liquidado", timeout=90)
