@@ -6,3 +6,7 @@
 artifacts/
 .env
 .vs/
+__pycache__/
+*.pyc
+node_modules/
+playwright-report/

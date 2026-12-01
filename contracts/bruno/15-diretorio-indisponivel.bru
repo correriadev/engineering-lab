@@ -1,0 +1,17 @@
+meta {
+  name: Observar indisponibilidade do diretório
+  type: http
+  seq: 15
+}
+
+get {
+  url: {{participantUrl}}/diretorio/lab-indisponivel
+  body: none
+  auth: none
+}
+
+tests {
+  test("A indisponibilidade é distinguível de uma chave ausente", function () {
+    expect(res.getStatus()).to.equal(503);
+  });
+}

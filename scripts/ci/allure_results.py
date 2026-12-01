@@ -1,0 +1,112 @@
+"""Convert actual TRX / JUnit cases to Allure 2 results, preserving case outcomes."""
+import argparse
+import hashlib
+import json
+import os
+import uuid
+from datetime import datetime
+from pathlib import Path
+from xml.etree import ElementTree as ET
+
+
+def plain_tags(root):
+    for element in root.iter():
+        element.tag = element.tag.rsplit("}", 1)[-1]
+    return root
+
+
+def milliseconds(value):
+    return int(datetime.fromisoformat(value.replace("Z", "+00:00")).timestamp() * 1000)
+
+
+def test_layer(suite):
+    if suite == "bruno":
+        return "Contrato HTTP"
+    if "Integration" in suite:
+        return "Integração"
+    if "E2E" in suite or "Sample" in suite:
+        return "Ponta a ponta"
+    if suite in {"sidecar", "redelivery"}:
+        return "Operação"
+    if "Lessons" in suite:
+        return "Padrões e contrapontos"
+    return "Unidade e componente"
+
+
+def parse_trx(root):
+    decisions = {"Passed": "passed", "Failed": "failed", "NotExecuted": "skipped",
+                 "Inconclusive": "broken", "Aborted": "broken", "Timeout": "broken"}
+    definitions = {node.get("id"): node for node in root.findall("./TestDefinitions/UnitTest")}
+    for item in root.findall("./Results/UnitTestResult"):
+        definition = definitions.get(item.get("testId"))
+        method = definition.find("TestMethod") if definition is not None else None
+        class_name = method.get("className", "").split(",")[0] if method is not None else ""
+        name = item.attrib["testName"]
+        start = milliseconds(item.attrib["startTime"])
+        stop = milliseconds(item.attrib["endTime"])
+        yield dict(name=name, group=class_name, status=decisions.get(item.get("outcome"), "broken"),
+                   start=start, stop=stop, message=item.findtext("./Output/ErrorInfo/Message", ""),
+                   trace=item.findtext("./Output/ErrorInfo/StackTrace", ""),
+                   output=item.findtext("./Output/StdOut", ""))
+
+
+def parse_junit(root, start):
+    for item in root.iter("testcase"):
+        status, message, trace = "passed", "", ""
+        for tag, outcome in [("error", "broken"), ("failure", "failed"), ("skipped", "skipped")]:
+            issue = item.find(tag)
+            if issue is not None:
+                status, message, trace = outcome, issue.get("message", ""), issue.text or ""
+                break
+        stop = start + round(1000 * float(item.get("time") or 0))
+        yield dict(name=item.attrib["name"], group=item.get("classname", ""), status=status,
+                   start=start, stop=stop, message=message, trace=trace, output=item.findtext("system-out", ""))
+        start = stop
+
+
+def emit(output, suite, case):
+    full_name = f"{suite}/{case['group']}/{case['name']}"
+    case_id = hashlib.sha256(full_name.encode()).hexdigest()
+    run_id = str(uuid.uuid4())
+    result = {key: case[key] for key in ("name", "start", "stop", "status")}
+    result.update(uuid=run_id, historyId=case_id, testCaseId=case_id, fullName=full_name,
+                  statusDetails={"message": case["message"], "trace": case["trace"]},
+                  labels=[{"name": "parentSuite", "value": test_layer(suite)},
+                          {"name": "suite", "value": suite},
+                          {"name": "subSuite", "value": case["group"] or suite},
+                          {"name": "feature", "value": case["group"] or suite}])
+    if case["output"].strip():
+        attachment = f"{run_id}-attachment.txt"
+        (output / attachment).write_text(case["output"], encoding="utf-8")
+        result["attachments"] = [{"name": "Saída do teste", "type": "text/plain", "source": attachment}]
+    (output / f"{run_id}-result.json").write_text(json.dumps(result, ensure_ascii=False), encoding="utf-8")
+
+
+def convert(raw, output):
+    output.mkdir(parents=True, exist_ok=True)
+    total = 0
+    for file in sorted(raw.iterdir()):
+        if file.suffix not in {".trx", ".xml"}:
+            continue
+        doc = plain_tags(ET.parse(file).getroot())
+        if file.suffix == ".trx":
+            cases = list(parse_trx(doc))
+        else:
+            cases = list(parse_junit(doc, int(file.stat().st_mtime * 1000)))
+        if not cases:
+            raise ValueError(f"No test cases in {file}")
+        for case in cases:
+            emit(output, file.stem, case)
+        total += len(cases)
+    if total == 0:
+        raise ValueError(f"No test results in {raw}")
+    (output / "environment.properties").write_text(f"commit={os.getenv('GITHUB_SHA', 'local')}\n", encoding="utf-8")
+    print(f"{total} test cases converted to {output}")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("raw", type=Path)
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+    convert(args.raw, args.output)

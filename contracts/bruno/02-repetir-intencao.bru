@@ -1,0 +1,32 @@
+meta {
+  name: Repetir a mesma intenção
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{pspUrl}}/pix/pagamentos
+  body: json
+  auth: none
+}
+
+headers {
+  X-Client-Id: bruno-lab-pix
+  Idempotency-Key: contrato-estavel-01
+}
+
+body:json {
+  {
+    "pagador": "conta-b",
+    "recebedor": "bruno-destino",
+    "valorCentavos": 1
+  }
+}
+
+tests {
+  test("Uma retentativa conserva as duas identidades", function () {
+    expect(res.getStatus()).to.equal(202);
+    expect(res.getBody().paymentId).to.equal(bru.getVar("paymentId"));
+    expect(res.getBody().endToEndId).to.equal(bru.getVar("endToEndId"));
+  });
+}

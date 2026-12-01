@@ -1,0 +1,77 @@
+SET XACT_ABORT ON;
+BEGIN TRANSACTION;
+DECLARE @lock int;
+EXEC @lock = sys.sp_getapplock @Resource = 'pix.schema.v1', @LockMode = 'Exclusive', @LockOwner = 'Transaction';
+IF @lock < 0 THROW 51020, 'schema_lock_failed', 1;
+
+IF OBJECT_ID('dbo.Accounts', 'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.Accounts (
+        AccountId nvarchar(100) COLLATE Latin1_General_100_BIN2 PRIMARY KEY,
+        AvailableCents bigint NOT NULL CHECK (AvailableCents >= 0),
+        ReservedCents bigint NOT NULL DEFAULT 0 CHECK (ReservedCents >= 0)
+    );
+    CREATE TABLE dbo.Payments (
+        PaymentId uniqueidentifier PRIMARY KEY,
+        EndToEndId char(32) COLLATE Latin1_General_100_BIN2 NOT NULL UNIQUE,
+        Pagador nvarchar(100) COLLATE Latin1_General_100_BIN2 NOT NULL,
+        Recebedor nvarchar(100) COLLATE Latin1_General_100_BIN2 NOT NULL,
+        ValorCentavos bigint NOT NULL CHECK (ValorCentavos > 0),
+        Status varchar(20) NOT NULL CHECK (Status IN ('aceito','em_conciliacao','liquidado','rejeitado')),
+        PixKey nvarchar(128) COLLATE Latin1_General_100_BIN2 NULL,
+        ClientId nvarchar(100) COLLATE Latin1_General_100_BIN2 NOT NULL,
+        OperationScope varchar(45) NOT NULL,
+        IdempotencyKey nvarchar(128) COLLATE Latin1_General_100_BIN2 NOT NULL,
+        OriginalPaymentId uniqueidentifier NULL REFERENCES dbo.Payments(PaymentId),
+        CommittedRefundCents bigint NOT NULL DEFAULT 0,
+        CreatedAt datetime2(3) NOT NULL DEFAULT SYSUTCDATETIME(),
+        CONSTRAINT CK_Payments_Refunds CHECK (CommittedRefundCents BETWEEN 0 AND ValorCentavos),
+        CONSTRAINT UQ_Payments_Idempotency UNIQUE(ClientId, OperationScope, IdempotencyKey)
+    );
+    CREATE INDEX IX_Payments_Unresolved ON dbo.Payments(Status,PaymentId);
+    CREATE TABLE dbo.PaymentHistory (
+        PaymentId uniqueidentifier NOT NULL REFERENCES dbo.Payments(PaymentId),
+        Version int NOT NULL CHECK (Version > 0),
+        Status varchar(20) NOT NULL CHECK (Status IN ('aceito','em_conciliacao','liquidado','rejeitado')),
+        AccountId nvarchar(100) COLLATE Latin1_General_100_BIN2 NOT NULL REFERENCES dbo.Accounts(AccountId),
+        Kind varchar(12) NOT NULL CHECK (Kind IN ('pagamento','devolucao')),
+        AmountCents bigint NOT NULL CHECK (AmountCents > 0),
+        RecordedAt datetime2(3) NOT NULL DEFAULT SYSUTCDATETIME(),
+        PRIMARY KEY (PaymentId, Version)
+    );
+    CREATE TABLE dbo.StatementProjection (
+        PaymentId uniqueidentifier PRIMARY KEY,
+        Version int NOT NULL,
+        Status varchar(20) NOT NULL,
+        AccountId nvarchar(100) COLLATE Latin1_General_100_BIN2 NOT NULL,
+        Kind varchar(12) NOT NULL,
+        AmountCents bigint NOT NULL,
+        RecordedAt datetime2(3) NOT NULL
+    );
+    CREATE INDEX IX_StatementProjection_Account ON dbo.StatementProjection(AccountId,RecordedAt,PaymentId);
+    CREATE TABLE dbo.Outbox (
+        EventId uniqueidentifier PRIMARY KEY DEFAULT NEWID(),
+        PaymentId uniqueidentifier NOT NULL UNIQUE REFERENCES dbo.Payments(PaymentId),
+        PublishedAt datetime2(3) NULL,
+        CreatedAt datetime2(3) NOT NULL DEFAULT SYSUTCDATETIME()
+    );
+    CREATE INDEX IX_Outbox_Pending ON dbo.Outbox(CreatedAt,EventId) INCLUDE (PaymentId,PublishedAt) WHERE PublishedAt IS NULL;
+    CREATE TABLE dbo.Inbox (
+        EventId uniqueidentifier NOT NULL,
+        Status varchar(20) NOT NULL,
+        PaymentId uniqueidentifier NOT NULL REFERENCES dbo.Payments(PaymentId),
+        CreatedAt datetime2(3) NOT NULL DEFAULT SYSUTCDATETIME(),
+        PRIMARY KEY (EventId,Status)
+    );
+    CREATE TABLE dbo.Ledger (
+        EntryId bigint IDENTITY PRIMARY KEY,
+        PaymentId uniqueidentifier NOT NULL UNIQUE REFERENCES dbo.Payments(PaymentId),
+        AccountId nvarchar(100) COLLATE Latin1_General_100_BIN2 NOT NULL REFERENCES dbo.Accounts(AccountId),
+        Kind varchar(12) NOT NULL CHECK (Kind IN ('debito', 'devolucao')),
+        AmountCents bigint NOT NULL CHECK (AmountCents > 0),
+        CreatedAt datetime2(3) NOT NULL DEFAULT SYSUTCDATETIME()
+    );
+    CREATE INDEX IX_Ledger_Account ON dbo.Ledger(AccountId,Kind) INCLUDE(AmountCents);
+    INSERT INTO dbo.Accounts(AccountId, AvailableCents) VALUES (N'conta-a', 10000),(N'conta-b',10000);
+END;
+COMMIT;

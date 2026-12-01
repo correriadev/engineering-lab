@@ -1,0 +1,11 @@
+.git
+.github
+**/bin
+**/obj
+**/TestResults
+artifacts
+.env
+.env.*
+**/node_modules
+**/__pycache__
+**/.pytest_cache

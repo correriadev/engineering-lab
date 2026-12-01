@@ -1,0 +1,78 @@
+using Pix.Domain;
+using Pix.Psp;
+
+var builder = WebApplication.CreateBuilder(args);
+var connectionString = builder.Configuration.GetConnectionString("Pix")
+    ?? throw new InvalidOperationException("Set ConnectionStrings__Pix to the SQL Server Pix database.");
+builder.Services.AddSingleton(new PixStore(connectionString));
+builder.Services.AddPixReadServices(builder.Configuration);
+if (builder.Configuration.GetValue("Projection:Enabled", true))
+    builder.Services.AddHostedService<StatementProjector>();
+
+var app = builder.Build();
+await app.Services.GetRequiredService<PixStore>().InitializeAsync(app.Lifetime.ApplicationStopping);
+app.UseDefaultFiles();
+app.UseStaticFiles();
+app.Use(async (context, next) =>
+{
+    try
+    {
+        await next(context);
+    }
+    catch (PixRuleException error)
+    {
+        var status = error.Code switch
+        {
+            "conta_inexistente" or "pagamento_inexistente" => StatusCodes.Status404NotFound,
+            "idempotencia_conflito" or "saldo_insuficiente" or "origem_invalida" or
+            "devolucao_excede_original" or "resultado_conflitante" or "evento_conflitante" => StatusCodes.Status409Conflict,
+            _ => StatusCodes.Status400BadRequest
+        };
+        context.Response.StatusCode = status;
+        await context.Response.WriteAsJsonAsync(new { code = error.Code }, context.RequestAborted);
+    }
+});
+
+app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
+app.MapPost("/pix/pagamentos", async (StartPayment body, HttpRequest http, PixStore store, CancellationToken ct) =>
+{
+    var payment = await store.CreatePaymentAsync(
+        RequiredHeader(http, "X-Client-Id"), RequiredHeader(http, "Idempotency-Key"),
+        new PaymentRequest(body.Pagador, body.Recebedor, body.ValorCentavos), ct);
+    return Results.Accepted($"/pix/pagamentos/{payment.PaymentId}", payment);
+});
+app.MapGet("/pix/pagamentos/{id:guid}", async (Guid id, PixStore store, CancellationToken ct) =>
+{
+    var payment = await store.GetPaymentAsync(id, ct);
+    return payment is null ? Results.NotFound(new { code = "pagamento_inexistente" }) : Results.Ok(payment);
+});
+app.MapPost("/pix/pagamentos/{id:guid}/devolucoes", async (Guid id, Refund body, HttpRequest http, PixStore store, CancellationToken ct) =>
+{
+    var refund = await store.CreateRefundAsync(
+        RequiredHeader(http, "X-Client-Id"), RequiredHeader(http, "Idempotency-Key"), id, body.ValorCentavos, ct);
+    return Results.Accepted($"/pix/pagamentos/{refund.PaymentId}", refund);
+});
+app.MapGet("/contas/{id}", async (string id, PixStore store, CancellationToken ct) =>
+{
+    var account = await store.GetAccountAsync(id, ct);
+    return account is null ? Results.NotFound(new { code = "conta_inexistente" }) : Results.Ok(account);
+});
+app.MapGet("/pix/pagamentos/{id:guid}/historico", async (Guid id, PixStore store, CancellationToken ct) =>
+{
+    var history = await store.GetHistoryAsync(id, ct);
+    return history.Count == 0 ? Results.NotFound(new { code = "pagamento_inexistente" }) : Results.Ok(history);
+});
+app.MapGet("/pix/extrato/{id}", async (string id, PixStore store, CancellationToken ct) =>
+    Results.Ok(await store.GetStatementAsync(id, ct)));
+app.MapPixReads();
+app.Run();
+
+static string RequiredHeader(HttpRequest request, string header)
+{
+    if (!request.Headers.TryGetValue(header, out var values) || values.Count != 1 || string.IsNullOrWhiteSpace(values[0]))
+        throw new PixRuleException("cabecalho_invalido");
+    return values[0]!;
+}
+
+internal sealed record StartPayment(string Pagador, string Recebedor, long ValorCentavos);
+internal sealed record Refund(long ValorCentavos);

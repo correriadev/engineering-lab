@@ -1,0 +1,25 @@
+meta {
+  name: Recusar alteração de uma identidade já registrada
+  type: http
+  seq: 9
+}
+
+put {
+  url: {{participantUrl}}/liquidacoes/EBRUNO00000000000000000000000001
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "pagador": "origem-bruno",
+    "recebedor": "destino-bruno",
+    "valorCentavos": 820
+  }
+}
+
+tests {
+  test("A identidade externa não pode ser reutilizada com outro valor", function () {
+    expect(res.getStatus()).to.equal(409);
+  });
+}
