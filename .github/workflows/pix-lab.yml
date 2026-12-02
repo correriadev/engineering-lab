@@ -116,7 +116,7 @@ jobs:
         run: ./tests/Pix.Sample.Tests/bin/Release/net10.0/playwright.ps1 install --with-deps chromium
       - name: Validate report adapter
         if: ${{ matrix.suite == 'report-adapter' }}
-        run: python -m pytest -q scripts/ci/test_allure_results.py --junitxml=artifacts/raw/report-adapter.xml
+        run: python -m pytest -q scripts/ci/test_allure_results.py scripts/metrics/test_pr_latency.py --junitxml=artifacts/raw/report-adapter.xml
       - name: Start isolated infrastructure and sample
         id: stack
         if: ${{ env.ACTIVE == 'true' && matrix.suite != 'report-adapter' && matrix.suite != 'offline' && matrix.suite != 'upgrade' }}

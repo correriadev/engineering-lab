@@ -28,11 +28,20 @@ def compose(*args):
 def sql(statement):
     return compose("exec", "-T", "sql", "sh", "-c",
                    'SQLCMDPASSWORD="$MSSQL_SA_PASSWORD" exec /opt/mssql-tools18/bin/sqlcmd -C -S localhost '
-                   '-U sa -d Pix -b -h -1 -w 65535 -y 0 -Q "$1"', "sh", "SET NOCOUNT ON; " + statement)
+                   '-U sa -d Pix -b -w 65535 -y 0 -Q "$1"', "sh", "SET NOCOUNT ON; " + statement)
 
 
 def query(statement):
-    return json.loads(sql(statement))
+    # sqlcmd forbids suppressing headings with -h when -y 0 is used. The
+    # latter preserves long JSON results; skip its heading and separator.
+    output = sql(statement)
+    lines = output.splitlines()
+    for index, line in enumerate(lines):
+        stripped = line.lstrip()
+        if stripped.startswith(("{", "[")):
+            # sqlcmd can wrap or split long JSON across output lines.
+            return json.loads("".join(part.strip() for part in lines[index:]))
+    raise ValueError("SQL JSON result missing")
 
 
 def http(base, route, payload=None, headers=None):
@@ -139,14 +148,19 @@ def execute():
     report["result"] = "passed"
 
 
-try:
-    execute()
-except Exception as error:
-    # Exception details can include connection strings or response bodies: publish the class only.
-    report["failure_type"] = type(error).__name__
-finally:
-    REPORT.parent.mkdir(parents=True, exist_ok=True)
-    REPORT.write_text(json.dumps(report, indent=2) + "\n")
-print(json.dumps({"result": report["result"], "profile": PROFILE, "evidence": str(REPORT)}))
-if report["result"] != "passed":
-    raise SystemExit(1)
+def main():
+    try:
+        execute()
+    except Exception as error:
+        # Exception details can include connection strings or response bodies.
+        report["failure_type"] = type(error).__name__
+    finally:
+        REPORT.parent.mkdir(parents=True, exist_ok=True)
+        REPORT.write_text(json.dumps(report, indent=2) + "\n")
+    print(json.dumps({"result": report["result"], "profile": PROFILE, "evidence": str(REPORT)}))
+    if report["result"] != "passed":
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()

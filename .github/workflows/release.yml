@@ -47,8 +47,11 @@ jobs:
             tag="localhost:5000/lab-pix-$service:ci"
             docker build -f "src/$project/Dockerfile" -t "$tag" .
             docker push "$tag"
-            reference=$(docker image inspect "$tag" --format '{{index .RepoDigests 0}}')
-            digest=${reference##*@}
+            digest=$(curl --fail --silent --head \
+              -H 'Accept: application/vnd.oci.image.manifest.v1+json, application/vnd.docker.distribution.manifest.v2+json' \
+              "http://localhost:5000/v2/lab-pix-$service/manifests/ci" | \
+              tr -d '\r' | awk 'tolower($1)=="docker-content-digest:" {print $2}')
+            [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
             printf '%s' "$digest" > "$RUNNER_TEMP/$service.digest"
           done
           mkdir -p artifacts/release
@@ -227,7 +230,6 @@ jobs:
             --arg evidence_sha256 "$(sha256sum artifacts/release/staging.json | cut -d' ' -f1)" \
             '{result:"promoted", commit:$commit, ciRunId:$ci_run, releaseRunId:$release_run,
               manifestSha256:$manifest_sha256, stagingEvidenceSha256:$evidence_sha256}' > artifacts/release/promotion.json
-          cat artifacts/release/promotion.json >> "$GITHUB_STEP_SUMMARY"
       - name: Preserve promotion manifest, attestations and staging evidence
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
@@ -235,6 +237,8 @@ jobs:
           path: artifacts/release/
           if-no-files-found: error
           retention-days: 90
+      - name: Report successful promotion
+        run: cat artifacts/release/promotion.json >> "$GITHUB_STEP_SUMMARY"
       - name: Preserve failed promotion evidence
         if: ${{ failure() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

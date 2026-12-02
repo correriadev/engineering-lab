@@ -63,4 +63,4 @@ O caso `SqlFencingTests` da suíte `Pix.Integration.Tests` usa um banco descart�
 
 ### Regra de integração de main
 
-A definição versionada em [.github/rulesets/main.json](../.github/rulesets/main.json) exige o check **Pix · build, tests and contracts** em PRs contra `main`. A política foi desenhada para estudo individual, com zero aprovações humanas obrigatórias. O GitHub aplica regras administrativas cadastradas nas configurações do repositório. Um administrador pode importar o JSON em **Settings → Rules → Rulesets → New ruleset → Import a ruleset** e conferir o mesmo nome de check na regra ativa.
+A definição versionada em [.github/rulesets/main.json](../.github/rulesets/main.json) exige os checks **Pix · build, tests and contracts** e **Pix · release contract** em PRs contra `main`. A política foi desenhada para estudo individual, com zero aprovações humanas obrigatórias. O GitHub aplica regras administrativas cadastradas nas configurações do repositório. Um administrador pode importar o JSON em **Settings → Rules → Rulesets → New ruleset → Import a ruleset** e conferir o mesmo nome de check na regra ativa.
