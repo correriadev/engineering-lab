@@ -50,3 +50,5 @@ O laboratório mantém três identidades com funções distintas. A chave de ide
 A API do PSP e o worker dividem o armazenamento das transações locais. A contraparte mantém seu próprio extrato. Redis guarda o comprovante de uma liquidação finalizada, com TTL de cinco minutos. O diretório simulado resolve uma chave quando esse modo de iniciação é escolhido. A consulta do saldo usa o modelo de escrita; o extrato projetado pode estar atrasado.
 
 As lições de classe e componente podem reproduzir intencionalmente um defeito. O teste exige a diferença observada entre as implementações. Provas que dependem de reentrega real, persistência entre reinícios ou ciclo de vida de Pod têm suítes e infraestrutura próprias.
+
+A arquitetura da pipeline e seus exercícios estão no [guia de CI e entrega contínua](docs/esteira.md).

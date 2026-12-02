@@ -18,130 +18,230 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  verify:
-    name: Pix · build, tests and contracts
+  operational:
+    name: Select operational coverage
     runs-on: ubuntu-24.04
-    timeout-minutes: 50
-    env:
-      DOTNET_NOLOGO: 'true'
-      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
-      PIX_PSP_URL: http://127.0.0.1:5100
-      PIX_PARTICIPANT_URL: http://127.0.0.1:5101
-      PIX_REDIS: 127.0.0.1:6379
+    outputs:
+      run: ${{ steps.select.outputs.run }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           fetch-depth: 0
-      - name: Select operational coverage
-        id: operational
+      - id: select
         env:
           PR_BASE: ${{ github.event.pull_request.base.sha }}
           PR_HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
           if [[ "$GITHUB_EVENT_NAME" != pull_request ]] || ! git diff --quiet "$PR_BASE" "$PR_HEAD" -- infra/kind scripts/ci/kind-sidecar.sh docker-compose.yml src/Pix.Psp/Dockerfile .github/workflows/pix-lab.yml; then
             echo 'run=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'run=false' >> "$GITHUB_OUTPUT"
           fi
-      - uses: actions/setup-dotnet@v4
+
+  checks:
+    name: Pix · ${{ matrix.suite }}
+    needs: operational
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [offline, integrated, contracts, recovery, sidecar, report-adapter, upgrade]
+    env:
+      DOTNET_NOLOGO: 'true'
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      PIX_PSP_URL: http://127.0.0.1:5100
+      PIX_PARTICIPANT_URL: http://127.0.0.1:5101
+      PIX_REDIS: 127.0.0.1:6379
+      ACTIVE: ${{ matrix.suite != 'sidecar' || needs.operational.outputs.run == 'true' }}
+    steps:
+      - name: Start timing
+        run: echo "PIX_STARTED=$(date +%s)" >> "$GITHUB_ENV"
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: ${{ matrix.suite == 'upgrade' && '0' || '1' }} # upgrade smoke needs its baseline commit
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4.3.1
+        if: ${{ (matrix.suite == 'offline' || matrix.suite == 'integrated') }}
         with:
           dotnet-version: '10.0.x'
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        if: ${{ matrix.suite == 'contracts' }}
         with:
           node-version: '22'
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        if: ${{ env.ACTIVE == 'true' && matrix.suite != 'contracts' }}
         with:
           python-version: '3.12'
       - name: Prepare isolated run
         run: |
           set -euo pipefail
-          db_pass="Aa2!$(openssl rand -hex 18)"
-          broker_pass="$(openssl rand -hex 24)"
-          echo "::add-mask::$db_pass"
-          echo "::add-mask::$broker_pass"
-          echo "PIX_SQL_PASSWORD=$db_pass" >> "$GITHUB_ENV"
-          echo "PIX_BROKER_PASSWORD=$broker_pass" >> "$GITHUB_ENV"
-          echo "PIX_SQL_CONNECTION=Server=localhost,1433;Database=Pix;User Id=sa;Password=$db_pass;Encrypt=True;TrustServerCertificate=True" >> "$GITHUB_ENV"
-          mkdir -p artifacts/{raw,history}
+          mkdir -p artifacts/{raw,browser-evidence,timings}
+          if [[ "$ACTIVE" == true && '${{ matrix.suite }}' != report-adapter && '${{ matrix.suite }}' != offline && '${{ matrix.suite }}' != upgrade ]]; then
+            db_pass="Aa2!$(openssl rand -hex 18)"
+            broker_pass="$(openssl rand -hex 24)"
+            echo "::add-mask::$db_pass"
+            echo "::add-mask::$broker_pass"
+            echo "PIX_SQL_PASSWORD=$db_pass" >> "$GITHUB_ENV"
+            echo "PIX_BROKER_PASSWORD=$broker_pass" >> "$GITHUB_ENV"
+            echo "PIX_SQL_CONNECTION=Server=localhost,1433;Database=Pix;User Id=sa;Password=$db_pass;Encrypt=True;TrustServerCertificate=True" >> "$GITHUB_ENV"
+          fi
       - name: Install test tooling
+        if: ${{ env.ACTIVE == 'true' && matrix.suite != 'offline' && matrix.suite != 'upgrade' }}
         run: |
-          npm ci --prefix scripts/ci/reporting
-          npm install --prefix "$RUNNER_TEMP/bruno" @usebruno/cli@2.12.0
-          echo "$RUNNER_TEMP/bruno/node_modules/.bin" >> "$GITHUB_PATH"
-          python -m pip install 'pytest==8.4.2'
+          if [[ '${{ matrix.suite }}' == contracts ]]; then
+            npm install --prefix "$RUNNER_TEMP/bruno" @usebruno/cli@2.12.0
+            echo "$RUNNER_TEMP/bruno/node_modules/.bin" >> "$GITHUB_PATH"
+          else
+            python -m pip install 'pytest==8.4.2'
+          fi
       - name: Compile solution
         id: build
+        if: ${{ (matrix.suite == 'offline' || matrix.suite == 'integrated') }}
         run: |
           set -o pipefail
           dotnet restore engineering-lab.sln | tee artifacts/restore.log
           dotnet build engineering-lab.sln --no-restore --configuration Release | tee artifacts/build.log
       - name: Preserve compilation diagnostic
         if: ${{ failure() && steps.build.outcome == 'failure' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: pix-build-diagnostic-${{ github.sha }}-${{ github.run_attempt }}
+          name: pix-build-diagnostic-${{ github.sha }}-${{ github.run_attempt }}${{ matrix.suite == 'offline' && '-offline' || '' }}
           path: |
             artifacts/restore.log
             artifacts/build.log
           retention-days: 14
       - name: Install browser
+        if: ${{ matrix.suite == 'integrated' }}
         shell: pwsh
         run: ./tests/Pix.Sample.Tests/bin/Release/net10.0/playwright.ps1 install --with-deps chromium
       - name: Validate report adapter
+        if: ${{ matrix.suite == 'report-adapter' }}
         run: python -m pytest -q scripts/ci/test_allure_results.py --junitxml=artifacts/raw/report-adapter.xml
       - name: Start isolated infrastructure and sample
         id: stack
+        if: ${{ env.ACTIVE == 'true' && matrix.suite != 'report-adapter' && matrix.suite != 'offline' && matrix.suite != 'upgrade' }}
         run: |
           docker compose up -d --build
           scripts/ci/wait-http.sh "$PIX_PSP_URL/health/ready" "$PIX_PARTICIPANT_URL/health"
-      - name: Execute discovered .NET suites
-        if: ${{ !cancelled() && steps.stack.outcome == 'success' }}
-        run: scripts/ci/test-dotnet.sh
+      - name: Execute offline .NET suites
+        if: ${{ matrix.suite == 'offline' }}
+        run: scripts/ci/test-dotnet.sh offline
+      - name: Execute integrated .NET suites
+        if: ${{ !cancelled() && matrix.suite == 'integrated' && steps.stack.outcome == 'success' }}
+        run: scripts/ci/test-dotnet.sh integrated
       - name: External contracts (Bruno)
-        if: ${{ !cancelled() && steps.stack.outcome == 'success' }}
+        if: ${{ !cancelled() && matrix.suite == 'contracts' && steps.stack.outcome == 'success' }}
         working-directory: contracts/bruno
         run: bru run --env Local --reporter-junit "$GITHUB_WORKSPACE/artifacts/raw/bruno.xml"
       - name: Audit real broker redelivery and monetary effects
-        if: ${{ !cancelled() && steps.stack.outcome == 'success' }}
+        if: ${{ !cancelled() && matrix.suite == 'integrated' && steps.stack.outcome == 'success' }}
         run: python -m pytest -q scripts/ci/test_redelivery.py --junitxml=artifacts/raw/redelivery.xml -o junit_logging=all
       - name: Audit post-commit process failure and outbox recovery
-        if: ${{ !cancelled() && steps.stack.outcome == 'success' }}
+        if: ${{ !cancelled() && matrix.suite == 'recovery' && steps.stack.outcome == 'success' }}
         run: python -m pytest -q scripts/ci/test_process_recovery.py --junitxml=artifacts/raw/process-recovery.xml -o junit_logging=all
+      - name: Exercise the upgrade and rollback
+        if: ${{ matrix.suite == 'upgrade' }}
+        run: bash scripts/upgrade/smoke.sh
       - name: Install kind
-        if: ${{ success() && steps.operational.outputs.run == 'true' }}
+        if: ${{ success() && matrix.suite == 'sidecar' && env.ACTIVE == 'true' }}
         run: |
           curl -fsSLo "$RUNNER_TEMP/kind" https://kind.sigs.k8s.io/dl/v0.29.0/kind-linux-amd64
           curl -fsSLo "$RUNNER_TEMP/kind.sha256" https://kind.sigs.k8s.io/dl/v0.29.0/kind-linux-amd64.sha256sum
           test "$(sha256sum "$RUNNER_TEMP/kind" | cut -d' ' -f1)" = "$(cut -d' ' -f1 "$RUNNER_TEMP/kind.sha256")"
           sudo install -m 0755 "$RUNNER_TEMP/kind" /usr/local/bin/kind
       - name: Restart sidecar during a real payment
-        if: ${{ success() && steps.operational.outputs.run == 'true' }}
+        if: ${{ success() && matrix.suite == 'sidecar' && env.ACTIVE == 'true' }}
         run: scripts/ci/kind-sidecar.sh
+      - name: Sanitize suite evidence
+        if: ${{ always() }}
+        run: |
+          mkdir -p artifacts/raw
+          python3 scripts/ci/sanitize_evidence.py artifacts/raw artifacts/results
+      - name: Tear down disposable stack
+        if: ${{ always() && steps.stack.outcome != 'skipped' }}
+        run: docker compose down --volumes --remove-orphans
+      - name: Record suite timing
+        if: ${{ always() }}
+        run: |
+          mkdir -p artifacts/timings
+          printf '%s\t%s\n' '${{ matrix.suite }}' "$(( $(date +%s) - PIX_STARTED ))" > "artifacts/timings/${{ matrix.suite }}.tsv"
+      - name: Preserve sanitized evidence for report
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: pix-raw-${{ matrix.suite }}-${{ github.run_id }}
+          path: |
+            artifacts/results
+            artifacts/browser-evidence
+            artifacts/timings
+            artifacts/upgrade
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 14
+
+  report:
+    name: Pix · consolidated report
+    needs: [operational, checks]
+    if: ${{ !cancelled() && needs.operational.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+      - name: Download suite evidence
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: pix-raw-*-${{ github.run_id }}
+          path: artifacts
+          merge-multiple: true
+      - name: Summarize suite timings
+        if: ${{ always() }}
+        run: |
+          {
+            echo '### Suite durations'
+            echo '| Suite | Seconds |'
+            echo '| --- | ---: |'
+            for file in artifacts/timings/*.tsv; do
+              [[ -f "$file" ]] || continue
+              IFS=$'\t' read -r suite seconds < "$file"
+              printf '| %s | %s |\n' "$suite" "$seconds"
+            done
+            echo
+            echo 'Measured from suite start through teardown; suites run in parallel.'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Install reporting tools
+        run: npm ci --prefix scripts/ci/reporting
       - name: Restore trunk report history
         if: ${{ !cancelled() && github.event_name == 'push' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: scripts/ci/restore-history.sh
       - name: Generate Allure 3 report
-        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        if: ${{ !cancelled() }}
         run: |
-          python scripts/ci/sanitize_evidence.py artifacts/raw artifacts/results
+          mkdir -p artifacts/{raw,history,browser-evidence}
           python scripts/ci/allure_results.py artifacts/results artifacts/allure-results --browser-artifacts artifacts/browser-evidence --catalogue . --coverage artifacts/catalogue-coverage.json
           node scripts/ci/reporting/node_modules/allure/cli.js generate artifacts/allure-results --config scripts/ci/allure.config.mjs --output artifacts/allure-report
           test -n "$(find artifacts/allure-report -name index.html -print -quit)"
       - name: Verify executed catalogue mappings
-        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
-        run: |
-          jq -e '.expected == 192 and .observed == .expected and (.unmappedLessonTests | length) == 0' artifacts/catalogue-coverage.json
+        if: ${{ !cancelled() }}
+        run: jq -e '.expected == 192 and .observed == .expected and (.unmappedLessonTests | length) == 0' artifacts/catalogue-coverage.json
       - name: Verify downloadable browser and operational evidence
-        if: ${{ success() }}
+        if: ${{ success() && needs.checks.result == 'success' }}
         env:
-          SIDECAR: ${{ steps.operational.outputs.run }}
+          SIDECAR: ${{ needs.operational.outputs.run }}
         run: |
           args=()
           if [[ "$SIDECAR" == true ]]; then args+=(--sidecar); fi
           python scripts/ci/verify_report_evidence.py artifacts/allure-results artifacts/allure-report "${args[@]}"
       - name: Preserve financial evidence and report
-        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
-        uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: pix-report-${{ github.sha }}-${{ github.run_attempt }}
           path: |
@@ -152,14 +252,26 @@ jobs:
           if-no-files-found: error
           retention-days: 30
       - name: Preserve trunk history
-        if: ${{ success() && github.event_name == 'push' }}
-        uses: actions/upload-artifact@v4
+        if: ${{ success() && needs.checks.result == 'success' && github.event_name == 'push' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: pix-history-${{ github.run_id }}
           path: artifacts/history/history.jsonl
           if-no-files-found: error
           overwrite: true
           retention-days: 90
-      - name: Tear down disposable stack
-        if: ${{ always() && steps.stack.outcome != 'skipped' }}
-        run: docker compose down --volumes --remove-orphans
+
+  verify:
+    name: Pix · build, tests and contracts
+    if: ${{ always() }}
+    needs: [operational, checks, report]
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Require every job to pass
+        env:
+          OPERATIONAL: ${{ needs.operational.result }}
+          CHECKS: ${{ needs.checks.result }}
+          REPORT: ${{ needs.report.result }}
+        run: |
+          printf 'Selection: %s\nSuites: %s\nReport: %s\n' "$OPERATIONAL" "$CHECKS" "$REPORT"
+          [[ "$OPERATIONAL" == success && "$CHECKS" == success && "$REPORT" == success ]]
