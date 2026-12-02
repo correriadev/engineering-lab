@@ -1,17 +1,17 @@
-# Catálogo executável do Pix
+# Executable Pix catalogue
 
-Selecione o padrão no Test Explorer pelo método da última coluna. Os experimentos de estruturas, linguagem e apresentação têm fronteiras próprias. As provas de transporte, transação e retomada estão nas suítes de integração e E2E. A descrição específica do contraponto está no [roteiro](roteiro.md).
+Select the pattern in Test Explorer by the method in the last column. Structure, language, and presentation experiments have their own boundaries. Transport, transaction, and recovery proofs are in the integration and E2E suites. The specific counterexample is described in the [guide](study-guide.md).
 
-## 01 · Iniciação e comprovante
+## 01 · Initiation and receipt
 
-| Padrão | Código | Teste xUnit |
+| Pattern | Code | xUnit test |
 |---|---|---|
 | Abstract Document | [Initiation](../lessons/Pix.Lessons.Core/Initiation.cs) | [AbstractDocumentReadsOlderReceipt](../tests/Pix.Lessons.Core.Tests/InitiationTests.cs) |
 | Abstract Factory | [Initiation](../lessons/Pix.Lessons.Core/Initiation.cs) | [AbstractFactoryKeepsValidatorAndEncoderCompatible](../tests/Pix.Lessons.Core.Tests/InitiationTests.cs) |
 | Bridge | [Initiation](../lessons/Pix.Lessons.Core/Initiation.cs) | [BridgeAddsFormatAcrossTwoChannels](../tests/Pix.Lessons.Core.Tests/InitiationTests.cs) |
 | Builder | [Initiation](../lessons/Pix.Lessons.Core/Initiation.cs) | [BuilderKeepsFirstPaymentIndependent](../tests/Pix.Lessons.Core.Tests/InitiationTests.cs) |
 | Component | [Initiation](../lessons/Pix.Lessons.Core/Initiation.cs) | [ComponentCanAdvanceClockWithoutSending](../tests/Pix.Lessons.Core.Tests/InitiationTests.cs) |
-| Converter | [Initiation](../lessons/Pix.Lessons.Core/Initiation.cs) | [ConverterPreservesCentavos](../tests/Pix.Lessons.Core.Tests/InitiationTests.cs) |
+| Converter | [Initiation](../lessons/Pix.Lessons.Core/Initiation.cs) | [ConverterPreservesCents](../tests/Pix.Lessons.Core.Tests/InitiationTests.cs) |
 | Curiously Recurring Template Pattern (CRTP) | [Initiation](../lessons/Pix.Lessons.Core/Initiation.cs) | [CrtpPreservesSpecificBuilderType](../tests/Pix.Lessons.Core.Tests/InitiationTests.cs) |
 | Extension Objects | [Initiation](../lessons/Pix.Lessons.Core/Initiation.cs) | [ExtensionObjectsAdvertiseOptionalLookup](../tests/Pix.Lessons.Core.Tests/InitiationTests.cs) |
 | Factory | [Initiation](../lessons/Pix.Lessons.Core/Initiation.cs) | [FactoryRefusesUnrecognizedMode](../tests/Pix.Lessons.Core.Tests/InitiationTests.cs) |
@@ -29,9 +29,9 @@ Selecione o padrão no Test Explorer pelo método da última coluna. Os experime
 | Type Object | [Initiation](../lessons/Pix.Lessons.Core/Initiation.cs) | [TypeObjectAddsChannelWithItsOwnLimit](../tests/Pix.Lessons.Core.Tests/InitiationTests.cs) |
 | Value Object | [Initiation](../lessons/Pix.Lessons.Core/Initiation.cs) | [ValueObjectNormalizesAccountIdentity](../tests/Pix.Lessons.Core.Tests/InitiationTests.cs) |
 
-## 02 · Saldo, limites e validação
+## 02 · Balance, limits, and validation
 
-| Padrão | Código | Teste xUnit |
+| Pattern | Code | xUnit test |
 |---|---|---|
 | Bytecode | [Policies](../lessons/Pix.Lessons.Core/Policies.cs) | [BytecodeRejectsUnknownOpcode](../tests/Pix.Lessons.Core.Tests/PolicyTests.cs) |
 | Chain of Responsibility | [Policies](../lessons/Pix.Lessons.Core/Policies.cs) | [ChainOfResponsibilityMustVisitTheLimitCheck](../tests/Pix.Lessons.Core.Tests/PolicyTests.cs) |
@@ -53,9 +53,9 @@ Selecione o padrão no Test Explorer pelo método da última coluna. Os experime
 | Template Method | [Policies](../lessons/Pix.Lessons.Core/Policies.cs) | [TemplateMethodValidatesEveryImportFormat](../tests/Pix.Lessons.Core.Tests/PolicyTests.cs) |
 | Transaction Script | [Policies](../lessons/Pix.Lessons.Core/Policies.cs) | [TransactionScriptCannotReserveTwiceAgainstTheSameFunds](../tests/Pix.Lessons.Core.Tests/PolicyTests.cs) |
 
-## 03 · Participante e diretório simulados
+## 03 · Simulated participant and directory
 
-| Padrão | Código | Teste xUnit |
+| Pattern | Code | xUnit test |
 |---|---|---|
 | Adapter | [ParticipantContracts](../lessons/Pix.Lessons.Core/ParticipantContracts.cs) | [AdapterMapsOnlyKnownStatuses](../tests/Pix.Lessons.Core.Tests/ParticipantTests.cs) |
 | Anti-Corruption Layer | [ParticipantContracts](../lessons/Pix.Lessons.Core/ParticipantContracts.cs) | [AntiCorruptionLayerNormalizesBothProviders](../tests/Pix.Lessons.Core.Tests/ParticipantTests.cs) |
@@ -71,9 +71,9 @@ Selecione o padrão no Test Explorer pelo método da última coluna. Os experime
 | Tolerant Reader | [ParticipantContracts](../lessons/Pix.Lessons.Core/ParticipantContracts.cs) | [TolerantReaderAcceptsExtrasRequiresIdentity](../tests/Pix.Lessons.Core.Tests/ParticipantTests.cs) |
 | Virtual Proxy | [ParticipantContracts](../lessons/Pix.Lessons.Core/ParticipantContracts.cs) | [VirtualProxyDefersDocumentLoad](../tests/Pix.Lessons.Core.Tests/ParticipantTests.cs) |
 
-## 04 · Razão, reserva e persistência
+## 04 · Ledger, reservation, and persistence
 
-| Padrão | Código | Teste xUnit |
+| Pattern | Code | xUnit test |
 |---|---|---|
 | Composite Entity | [Ledger](../lessons/Pix.Lessons.Core/Ledger.cs) | [CompositeEntityAbortsHeaderAndChildrenTogether](../tests/Pix.Lessons.Core.Tests/PersistenceTests.cs) |
 | DAO Factory | [Ledger](../lessons/Pix.Lessons.Core/Ledger.cs) | [DaoFactoryKeepsWritersInTheSameProfile](../tests/Pix.Lessons.Core.Tests/PersistenceTests.cs) |
@@ -93,9 +93,9 @@ Selecione o padrão no Test Explorer pelo método da última coluna. Os experime
 | Version Number | [Ledger](../lessons/Pix.Lessons.Core/Ledger.cs) | [VersionNumberIgnoresOldProjectionUpdate](../tests/Pix.Lessons.Core.Tests/PersistenceTests.cs) |
 | Write-Ahead Log | [Ledger](../lessons/Pix.Lessons.Core/Ledger.cs) | [WriteAheadLogRecoversAfterFlushBeforeProjection](../tests/Pix.Lessons.Core.Tests/PersistenceTests.cs) |
 
-## 05 · Liquidação, eventos e conciliação
+## 05 · Settlement, events, and reconciliation
 
-| Padrão | Código | Teste xUnit |
+| Pattern | Code | xUnit test |
 |---|---|---|
 | Command | [Settlement](../lessons/Pix.Lessons.Core/Settlement.cs) | [CommandKeepsIdentityAcrossRetry](../tests/Pix.Lessons.Core.Tests/SettlementTests.cs) |
 | Command Query Responsibility Segregation (CQRS) | [Settlement](../lessons/Pix.Lessons.Core/Settlement.cs) | [CqrsDoesNotAuthorizeFromLaggingProjection](../tests/Pix.Lessons.Core.Tests/SettlementTests.cs) |
@@ -118,9 +118,9 @@ Selecione o padrão no Test Explorer pelo método da última coluna. Os experime
 | State | [Settlement](../lessons/Pix.Lessons.Core/Settlement.cs) | [StateRejectsLateTransitionFromTerminalOutcome](../tests/Pix.Lessons.Core.Tests/SettlementTests.cs) |
 | Transactional Outbox | [Settlement](../lessons/Pix.Lessons.Core/Settlement.cs) | [TransactionalOutboxRetainsMessageAfterProducerRestart](../tests/Pix.Lessons.Core.Tests/SettlementTests.cs) |
 
-## 06 · Concorrência e processamento de extrato
+## 06 · Concurrency and statement processing
 
-| Padrão | Código | Teste xUnit |
+| Pattern | Code | xUnit test |
 |---|---|---|
 | Active Object | [Concurrency](../lessons/Pix.Lessons.Operations/Concurrency.cs) | [Blocked_command_preserves_mailbox_order_while_bypass_reorders_effects](../tests/Pix.Lessons.Operations.Tests/ConcurrencyTests.cs) |
 | Actor Model | [Concurrency](../lessons/Pix.Lessons.Operations/Concurrency.cs) | [Restart_rebuilds_account_from_committed_messages](../tests/Pix.Lessons.Operations.Tests/ConcurrencyTests.cs) |
@@ -142,9 +142,9 @@ Selecione o padrão no Test Explorer pelo método da última coluna. Os experime
 | Thread-Pool Executor | [Concurrency](../lessons/Pix.Lessons.Operations/Concurrency.cs) | [Queued_exports_do_not_acquire_every_slot](../tests/Pix.Lessons.Operations.Tests/ConcurrencyTests.cs) |
 | Thread-Specific Storage | [Concurrency](../lessons/Pix.Lessons.Operations/Concurrency.cs) | [Logical_context_can_be_carried_to_another_thread](../tests/Pix.Lessons.Operations.Tests/ConcurrencyTests.cs) |
 
-## 07 · Capacidade e dependências lentas
+## 07 · Capacity and slow dependencies
 
-| Padrão | Código | Teste xUnit |
+| Pattern | Code | xUnit test |
 |---|---|---|
 | Backpressure | [Capacity](../lessons/Pix.Lessons.Operations/Capacity.cs) | [Blocked_writer_resumes_only_when_a_slot_opens](../tests/Pix.Lessons.Operations.Tests/CapacityTests.cs) |
 | Bulkhead | [Capacity](../lessons/Pix.Lessons.Operations/Capacity.cs) | [Exports_cannot_take_payment_capacity](../tests/Pix.Lessons.Operations.Tests/CapacityTests.cs) |
@@ -157,9 +157,9 @@ Selecione o padrão no Test Explorer pelo método da última coluna. Os experime
 | Retry | [Capacity](../lessons/Pix.Lessons.Operations/Capacity.cs) | [Retry_keeps_identity_across_loss_after_commit](../tests/Pix.Lessons.Operations.Tests/CapacityTests.cs) |
 | Throttling | [Capacity](../lessons/Pix.Lessons.Operations/Capacity.cs) | [Export_pacing_keeps_interactive_work_available_between_ticks](../tests/Pix.Lessons.Operations.Tests/CapacityTests.cs) |
 
-## 08 · Fechamento e simulação em memória
+## 08 · Closing and in-memory simulation
 
-| Padrão | Código | Teste xUnit |
+| Pattern | Code | xUnit test |
 |---|---|---|
 | Acyclic Visitor | [Closing](../lessons/Pix.Lessons.Operations/Closing.cs) | [Refund_audit_only_accepts_its_optional_movement_interface](../tests/Pix.Lessons.Operations.Tests/ClosingTests.cs) |
 | Collection Pipeline | [Closing](../lessons/Pix.Lessons.Operations/Closing.cs) | [Distinct_identity_preserves_independent_equal_amounts](../tests/Pix.Lessons.Operations.Tests/ClosingTests.cs) |
@@ -177,9 +177,9 @@ Selecione o padrão no Test Explorer pelo método da última coluna. Os experime
 | Update Method | [Closing](../lessons/Pix.Lessons.Operations/Closing.cs) | [Reordering_entities_preserves_due_payments](../tests/Pix.Lessons.Operations.Tests/ClosingTests.cs) |
 | Visitor | [Closing](../lessons/Pix.Lessons.Operations/Closing.cs) | [Financial_audit_accounts_for_every_movement_type](../tests/Pix.Lessons.Operations.Tests/ClosingTests.cs) |
 
-## 09 · Operação e topologia
+## 09 · Operations and topology
 
-| Padrão | Código | Teste xUnit |
+| Pattern | Code | xUnit test |
 |---|---|---|
 | Ambassador | [Topology](../lessons/Pix.Lessons.Operations/Topology.cs) | [Client_and_egress_proxy_share_attempt_budget](../tests/Pix.Lessons.Operations.Tests/TopologyTests.cs) |
 | Caching | [Topology](../lessons/Pix.Lessons.Operations/Topology.cs) | [Cached_read_expires_and_cannot_authorize_a_second_payment](../tests/Pix.Lessons.Operations.Tests/TopologyTests.cs) |
@@ -194,9 +194,9 @@ Selecione o padrão no Test Explorer pelo método da última coluna. Os experime
 | Sharding | [Topology](../lessons/Pix.Lessons.Operations/Topology.cs) | [Repeated_amounts_spread_across_account_partitions](../tests/Pix.Lessons.Operations.Tests/TopologyTests.cs) |
 | Strangler | [Topology](../lessons/Pix.Lessons.Operations/Topology.cs) | [Shadow_reads_detect_disagreement_without_replaying_money_movement](../tests/Pix.Lessons.Operations.Tests/TopologyTests.cs) |
 
-## 10 · Princípios e composição em C#
+## 10 · Principles and composition in C#
 
-| Padrão | Código | Teste xUnit |
+| Pattern | Code | xUnit test |
 |---|---|---|
 | Arrange/Act/Assert | [Composition](../lessons/Pix.Lessons.Operations/Composition.cs) | [Isolate_duplicate_input_from_an_unrelated_network_failure](../tests/Pix.Lessons.Operations.Tests/CompositionTests.cs) |
 | Clean Architecture | [Composition](../lessons/Pix.Lessons.Operations/Composition.cs) | [Monetary_rule_has_no_http_or_persistence_parameter](../tests/Pix.Lessons.Operations.Tests/CompositionTests.cs) |
@@ -221,9 +221,9 @@ Selecione o padrão no Test Explorer pelo método da última coluna. Os experime
 | Trampoline | [Composition](../lessons/Pix.Lessons.Operations/Composition.cs) | [Long_reference_chain_finishes_with_constant_call_stack_and_detects_cycle](../tests/Pix.Lessons.Operations.Tests/CompositionTests.cs) |
 | Twin | [Composition](../lessons/Pix.Lessons.Operations/Composition.cs) | [Reader_and_exporter_share_one_source_of_receipt_status](../tests/Pix.Lessons.Operations.Tests/CompositionTests.cs) |
 
-## 11 · Portal do pagador e da conciliação
+## 11 · Payer and reconciliation portal
 
-| Padrão | Código | Teste xUnit |
+| Pattern | Code | xUnit test |
 |---|---|---|
 | Backends For Frontends | [Portal](../lessons/Pix.Lessons.Operations/Portal.cs) | [Payer_and_operator_share_the_same_authoritative_payment_status](../tests/Pix.Lessons.Operations.Tests/PortalTests.cs) |
 | Bloc | [Portal](../lessons/Pix.Lessons.Operations/Portal.cs) | [Double_click_keeps_intent_until_confirmation](../tests/Pix.Lessons.Operations.Tests/PortalTests.cs) |

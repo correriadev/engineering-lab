@@ -6,7 +6,7 @@ namespace Pix.Lessons.Core.Tests;
 public class ParticipantTests
 {
     private static readonly CallContext Context = new("trace-a", DateTimeOffset.UnixEpoch.AddMinutes(1));
-    private const string Settled = """{"endToEndId":"E1","valorCentavos":8000,"status":"liquidado","novo":true}""";
+    private const string Settled = """{"endToEndId":"E1","amountCents":8000,"status":"settled","newField":true}""";
 
     [Theory]
     [InlineData("SET", Outcome.Settled)]
@@ -141,7 +141,7 @@ public class ParticipantTests
     {
         var responses = new Queue<Func<string>>();
         responses.Enqueue(() => throw new TimeoutException());
-        responses.Enqueue(() => """{"endToEndId":"E1","valorCentavos":8000,"status":"rejeitado","v":2}""");
+        responses.Enqueue(() => """{"endToEndId":"E1","amountCents":8000,"status":"rejected","v":2}""");
         var stub = new WireStatusPort(_ => responses.Dequeue()());
         Assert.Throws<TimeoutException>(() => stub.Lookup("E1", Context, default));
         Assert.Equal(Outcome.Rejected, stub.Lookup("E1", Context, default));
@@ -152,10 +152,10 @@ public class ParticipantTests
     public void TolerantReaderAcceptsExtrasRequiresIdentity()
     {
         Assert.Equal(Outcome.Settled, SettlementReader.Read(Settled).Outcome);
-        const string missing = """{"valorCentavos":8000,"status":"liquidado"}""";
+        const string missing = """{"amountCents":8000,"status":"settled"}""";
         Assert.Throws<JsonException>(() => SettlementReader.Read(missing));
         using var loose = JsonDocument.Parse(missing);
-        Assert.Equal("liquidado", loose.RootElement.GetProperty("status").GetString());
+        Assert.Equal("settled", loose.RootElement.GetProperty("status").GetString());
     }
 
     [Fact]

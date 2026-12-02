@@ -120,7 +120,7 @@ jobs:
       - name: Validate report adapter
         if: ${{ matrix.suite == 'report-adapter' }}
         run: |
-          python -m pytest -q scripts/ci/test_allure_results.py scripts/ci/test_auth_token.py scripts/ci/test_run_experiment.py scripts/metrics/test_pr_latency.py --junitxml=artifacts/raw/report-adapter.xml
+          python -m pytest -q scripts/ci/test_allure_results.py scripts/ci/test_auth_token.py scripts/ci/test_run_experiment.py scripts/upgrade/test_smoke.py scripts/metrics/test_pr_latency.py --junitxml=artifacts/raw/report-adapter.xml
           node --test --test-reporter=junit --test-reporter-destination=artifacts/raw/portal-unit.xml scripts/ci/test_portal.js
       - name: Start isolated infrastructure and sample
         id: stack
@@ -138,7 +138,7 @@ jobs:
         if: ${{ !cancelled() && matrix.suite == 'contracts' && steps.stack.outcome == 'success' }}
         working-directory: contracts/bruno
         run: |
-          token=$(python3 "$GITHUB_WORKSPACE/scripts/ci/lab_token.py" conta-b)
+          token=$(python3 "$GITHUB_WORKSPACE/scripts/ci/lab_token.py" account-b)
           echo "::add-mask::$token"
           bru run --env Local --env-var "labPayerToken=$token" --reporter-junit "$GITHUB_WORKSPACE/artifacts/raw/bruno.xml"
       - name: Audit real broker redelivery and monetary effects

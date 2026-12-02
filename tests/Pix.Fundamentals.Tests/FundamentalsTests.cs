@@ -10,7 +10,7 @@ namespace Pix.Fundamentals.Tests;
 public class FundamentalsTests
 {
     [Fact]
-    public void Ocp_Dip_e_encapsulamento_preservam_saldo_quando_entra_uma_nova_politica()
+    public void Ocp_Dip_and_encapsulation_preserve_balance_when_a_policy_is_added()
     {
         var funds = new AvailableFunds(10000);
         var another = new AvailableFunds(10000);
@@ -36,7 +36,7 @@ public class FundamentalsTests
     public sealed class Captive(Request request) { public Request Request { get; } = request; }
 
     [Fact]
-    public void Di_distingue_lifetimes_genericos_abertos_e_dependencia_cativa()
+    public void Di_distinguishes_lifetimes_open_generics_and_captive_dependencies()
     {
         var registrations = new ServiceCollection()
             .AddScoped<Request>().AddSingleton<Clock>().AddTransient<Transient>()
@@ -63,7 +63,7 @@ public class FundamentalsTests
     [InlineData("public sealed class Canal : ReceiptExporter { protected override string Format(long x) => CentsPerReal.ToString(); }", "CS0122,CS0103")]
     [InlineData("public class Alterado : TextReceipt { }", "CS0509")]
     [InlineData("class Cliente { void Set(AvailableFunds f) { f.Cents = 123; } }", "CS0200,CS0272")]
-    public void Compilar_um_consumidor_externo_demonstra_os_modificadores(string source, string expectedDiagnostics)
+    public void Compiling_an_external_consumer_demonstrates_access_modifiers(string source, string expectedDiagnostics)
     {
         var trusted = ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!).Split(Path.PathSeparator);
         var references = trusted.Append(typeof(ReceiptExporter).Assembly.Location).Distinct()
@@ -77,7 +77,7 @@ public class FundamentalsTests
     }
 
     [Fact]
-    public void Dominio_financeiro_independe_de_armazenamento_framework_web_e_broker()
+    public void Financial_domain_is_independent_of_storage_web_framework_and_broker()
     {
         var dependencies = typeof(Payment).Assembly.GetReferencedAssemblies().Select(n => n.Name ?? "");
         Assert.DoesNotContain(dependencies, name => new[] { "Microsoft.AspNetCore", "Microsoft.Data.Sql", "RabbitMQ", "Redis", "Pix.Psp" }

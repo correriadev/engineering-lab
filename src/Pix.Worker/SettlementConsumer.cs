@@ -51,12 +51,12 @@ internal sealed class SettlementConsumer(PixStore store, BrokerOptions broker, P
             using var span = SettlementTrace.Start("pix.consume", ActivityKind.Consumer, parent, Log, delivery.Redelivered);
 
             // Pending work is already durable and belongs to the budgeted reconciler.
-            if (payment.Status == "aceito")
+            if (payment.Status == "accepted")
             {
                 // An unacknowledged message may have reached the participant before a crash.
                 var status = await participant.ResolveAsync(payment, delivery.Redelivered, stop);
-                if (!delivery.Redelivered && status == "liquidado" &&
-                    payment.Recebedor == config["Worker:PauseAfterParticipantFor"])
+                if (!delivery.Redelivered && status == "settled" &&
+                    payment.Receiver == config["Worker:PauseAfterParticipantFor"])
                 {
                     // Used by the isolated crash experiment. The test kills this process while the
                     // broker delivery is unacknowledged and the PSP has not committed the outcome.
@@ -65,7 +65,7 @@ internal sealed class SettlementConsumer(PixStore store, BrokerOptions broker, P
                 }
                 await Store.ApplyResultAsync(envelope.EventId, payment.PaymentId, status, stop);
             }
-            if (!delivery.Redelivered && payment.Recebedor == config["Worker:RedeliverBeforeAckFor"])
+            if (!delivery.Redelivered && payment.Receiver == config["Worker:RedeliverBeforeAckFor"])
             {
                 channel.BasicNack(delivery.DeliveryTag, multiple: false, requeue: true);
                 Log.LogInformation("PIX_LAB_NACK {EventId}", envelope.EventId);

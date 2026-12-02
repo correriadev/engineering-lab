@@ -44,10 +44,10 @@ public sealed class ParticipantStore
         if (existing is not null)
             return new Submission(existing, LostResponse: false, Conflict: !existing.Matches(instruction));
 
-        var rule = GetRule(db, tx, instruction.Recebedor);
-        var rejected = rule.Modo == "rejeitar" || !IsRefundAllowed(db, tx, instruction);
-        var settlement = new Settlement(id, instruction.Pagador, instruction.Recebedor,
-            instruction.ValorCentavos, rejected ? "rejeitado" : "liquidado", instruction.OriginalEndToEndId);
+        var rule = GetRule(db, tx, instruction.Receiver);
+        var rejected = rule.Mode == "reject" || !IsRefundAllowed(db, tx, instruction);
+        var settlement = new Settlement(id, instruction.Payer, instruction.Receiver,
+            instruction.AmountCents, rejected ? "rejected" : "settled", instruction.OriginalEndToEndId);
 
         using var cmd = db.CreateCommand();
         cmd.Transaction = tx;
@@ -56,14 +56,14 @@ public sealed class ParticipantStore
             VALUES ($id, $payer, $receiver, $amount, $status, $original)
             """;
         cmd.Parameters.AddWithValue("$id", id);
-        cmd.Parameters.AddWithValue("$payer", settlement.Pagador);
-        cmd.Parameters.AddWithValue("$receiver", settlement.Recebedor);
-        cmd.Parameters.AddWithValue("$amount", settlement.ValorCentavos);
-        cmd.Parameters.AddWithValue("$status", settlement.Status);
+        cmd.Parameters.AddWithValue("$payer", settlement.Payer);
+        cmd.Parameters.AddWithValue("$receiver", settlement.Receiver);
+        cmd.Parameters.AddWithValue("$amount", settlement.AmountCents);
+        cmd.Parameters.AddWithValue("$status", settlement.Status == "settled" ? "liquidado" : "rejeitado");
         cmd.Parameters.AddWithValue("$original", (object?)settlement.OriginalEndToEndId ?? DBNull.Value);
         cmd.ExecuteNonQuery();
         tx.Commit();
-        return new Submission(settlement, LostResponse: rule.Modo == "perder_resposta", Conflict: false);
+        return new Submission(settlement, LostResponse: rule.Mode == "lose_response", Conflict: false);
     }
 
     public Lookup Query(string id)
@@ -71,7 +71,7 @@ public sealed class ParticipantStore
         using var db = Open();
         using var tx = db.BeginTransaction(deferred: true);
         var entry = Find(db, tx, id);
-        var blocked = entry is not null && GetRule(db, tx, entry.Recebedor).ConsultasBloqueadas;
+        var blocked = entry is not null && GetRule(db, tx, entry.Receiver).QueriesBlocked;
         return new Lookup(entry, blocked);
     }
 
@@ -95,8 +95,8 @@ public sealed class ParticipantStore
             ON CONFLICT(Recebedor) DO UPDATE SET Modo=excluded.Modo, ConsultasBloqueadas=excluded.ConsultasBloqueadas
             """;
         cmd.Parameters.AddWithValue("$receiver", receiver);
-        cmd.Parameters.AddWithValue("$mode", rule.Modo);
-        cmd.Parameters.AddWithValue("$blocked", rule.ConsultasBloqueadas);
+        cmd.Parameters.AddWithValue("$mode", rule.Mode switch { "reject" => "rejeitar", "lose_response" => "perder_resposta", var mode => mode });
+        cmd.Parameters.AddWithValue("$blocked", rule.QueriesBlocked);
         cmd.ExecuteNonQuery();
     }
 
@@ -111,14 +111,14 @@ public sealed class ParticipantStore
     {
         if (instruction.OriginalEndToEndId is null) return true;
         var original = Find(db, tx, instruction.OriginalEndToEndId);
-        if (original is null || original.Status != "liquidado" || original.OriginalEndToEndId is not null ||
-            original.Pagador != instruction.Recebedor || original.Recebedor != instruction.Pagador) return false;
+        if (original is null || original.Status != "settled" || original.OriginalEndToEndId is not null ||
+            original.Payer != instruction.Receiver || original.Receiver != instruction.Payer) return false;
         using var cmd = db.CreateCommand();
         cmd.Transaction = tx;
         cmd.CommandText = "SELECT COALESCE(SUM(ValorCentavos),0) FROM Settlements WHERE OriginalEndToEndId=$id AND Status='liquidado'";
         cmd.Parameters.AddWithValue("$id", original.EndToEndId);
         long prior = Convert.ToInt64(cmd.ExecuteScalar());
-        return instruction.ValorCentavos <= original.ValorCentavos - prior;
+        return instruction.AmountCents <= original.AmountCents - prior;
     }
 
     private static ReceiverRule GetRule(SqliteConnection db, SqliteTransaction tx, string receiver)
@@ -128,7 +128,7 @@ public sealed class ParticipantStore
         cmd.CommandText = "SELECT Modo, ConsultasBloqueadas FROM ReceiverRules WHERE Recebedor=$receiver";
         cmd.Parameters.AddWithValue("$receiver", receiver);
         using var reader = cmd.ExecuteReader();
-        return reader.Read() ? new ReceiverRule(reader.GetString(0), reader.GetBoolean(1)) : new ReceiverRule("normal");
+        return reader.Read() ? new ReceiverRule(reader.GetString(0) switch { "rejeitar" => "reject", "perder_resposta" => "lose_response", var mode => mode }, reader.GetBoolean(1)) : new ReceiverRule("normal");
     }
 
     private static Settlement? Find(SqliteConnection db, SqliteTransaction tx, string id)
@@ -142,5 +142,5 @@ public sealed class ParticipantStore
     }
 
     private static Settlement Read(SqliteDataReader reader) => new(reader.GetString(0), reader.GetString(1),
-        reader.GetString(2), reader.GetInt64(3), reader.GetString(4), reader.IsDBNull(5) ? null : reader.GetString(5));
+        reader.GetString(2), reader.GetInt64(3), reader.GetString(4) == "liquidado" ? "settled" : "rejected", reader.IsDBNull(5) ? null : reader.GetString(5));
 }

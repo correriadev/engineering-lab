@@ -9,11 +9,11 @@ namespace Pix.Integration.Tests;
 public sealed class ReconciliationBudgetTests(IsolatedPixDatabase db) : IClassFixture<IsolatedPixDatabase>
 {
     [Fact]
-    public async Task Consulta_em_andamento_mantem_exclusao_mesmo_apos_proximo_prazo()
+    public async Task In_flight_query_retains_exclusion_even_after_next_deadline()
     {
         var payer = await db.SeedAsync();
         var payment = await db.Store.CreatePaymentAsync(payer, "lease", new PaymentRequest(payer, "rcv", 8000), default);
-        await db.Store.ApplyResultAsync(Guid.NewGuid(), payment.PaymentId, "em_conciliacao", default);
+        await db.Store.ApplyResultAsync(Guid.NewGuid(), payment.PaymentId, "reconciling", default);
 
         var first = await db.Store.TryAcquireReconciliationLockAsync(payment.PaymentId, default);
         Assert.NotNull(first);
@@ -40,12 +40,12 @@ public sealed class ReconciliationBudgetTests(IsolatedPixDatabase db) : IClassFi
     }
 
     [Fact]
-    public async Task Workers_e_reinicios_compartilham_o_mesmo_orcamento_de_consulta()
+    public async Task Workers_and_restarts_share_the_same_query_budget()
     {
         var token = CancellationToken.None;
         var payer = await db.SeedAsync();
-        var payment = await db.Store.CreatePaymentAsync(payer, "pendente", new PaymentRequest(payer, "rcv", 8000), token);
-        await db.Store.ApplyResultAsync(Guid.NewGuid(), payment.PaymentId, "em_conciliacao", token);
+        var payment = await db.Store.CreatePaymentAsync(payer, "pending", new PaymentRequest(payer, "rcv", 8000), token);
+        await db.Store.ApplyResultAsync(Guid.NewGuid(), payment.PaymentId, "reconciling", token);
         // A capped interval keeps scheduling variance from expiring a claim during this test.
         await using var dbAdmin = new SqlConnection(db.ConnectionString);
         await dbAdmin.OpenAsync();
@@ -58,13 +58,13 @@ public sealed class ReconciliationBudgetTests(IsolatedPixDatabase db) : IClassFi
         var restarted = new PixStore(db.ConnectionString);
         Assert.False(await restarted.TryClaimReconciliationAsync(payment.PaymentId, token));
         Assert.DoesNotContain(await restarted.GetUnresolvedAsync(32, token), p => p.PaymentId == payment.PaymentId);
-        Assert.Equal("em_conciliacao", (await restarted.GetPaymentAsync(payment.PaymentId, token))!.Status);
+        Assert.Equal("reconciling", (await restarted.GetPaymentAsync(payment.PaymentId, token))!.Status);
 
         using var expire = new SqlCommand("UPDATE dbo.Payments SET NextProbeAt=DATEADD(second,-1,SYSUTCDATETIME()) WHERE PaymentId=@id", dbAdmin);
         expire.Parameters.AddWithValue("@id", payment.PaymentId);
         await expire.ExecuteNonQueryAsync();
         Assert.True(await restarted.TryClaimReconciliationAsync(payment.PaymentId, token));
-        await restarted.ApplyResultAsync(Guid.NewGuid(), payment.PaymentId, "liquidado", token);
+        await restarted.ApplyResultAsync(Guid.NewGuid(), payment.PaymentId, "settled", token);
         Assert.False(await restarted.TryClaimReconciliationAsync(payment.PaymentId, token));
     }
 }

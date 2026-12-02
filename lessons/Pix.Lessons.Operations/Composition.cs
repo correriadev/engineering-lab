@@ -14,7 +14,7 @@ public sealed class Balance(long available)
     public long Available { get; private set; } = available;
     public void Reserve(long cents)
     {
-        if (cents <= 0 || cents > Available) throw new InvalidOperationException("saldo");
+        if (cents <= 0 || cents > Available) throw new InvalidOperationException("balance");
         Available -= cents;
     }
 }
@@ -32,7 +32,7 @@ public sealed class HttpPartner(HttpClient http) : IPartnerStatus
 {
     public async Task<string> Get(string id)
     {
-        using var response = await http.GetAsync("liquidacoes/" + Uri.EscapeDataString(id));
+        using var response = await http.GetAsync("settlements/" + Uri.EscapeDataString(id));
         response.EnsureSuccessStatusCode();
         using var payload = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
         return payload.RootElement.GetProperty("status").GetString() ?? throw new FormatException("status");
@@ -112,8 +112,8 @@ public static class OptionalNotice
 public sealed class PaymentFixture
 {
     public Balance Account { get; init; } = new(10000);
-    public string Status { get; init; } = "aceito";
-    public static PaymentFixture Pending() => new() { Status = "em_conciliacao" };
+    public string Status { get; init; } = "accepted";
+    public static PaymentFixture Pending() => new() { Status = "reconciling" };
 }
 
 public interface IReceiptIdentity { string Identifier { get; } }
@@ -153,15 +153,15 @@ public sealed class StatusCatalog
 {
     public static StatusCatalog Instance { get; } = new();
     private StatusCatalog() { }
-    public string Decode(int status) => status switch { 0 => "liquidado", 1 => "rejeitado", _ => "desconhecido" };
+    public string Decode(int status) => status switch { 0 => "settled", 1 => "rejected", _ => "unknown" };
 }
 
 public abstract class PartnerBehavior
 {
     private readonly List<string> responses = [];
     public IReadOnlyList<string> Responses => responses.AsReadOnly();
-    protected void Confirm() => responses.Add("liquidado");
-    protected void Reject() => responses.Add("rejeitado");
+    protected void Confirm() => responses.Add("settled");
+    protected void Reject() => responses.Add("rejected");
     public abstract void Process(long cents);
 }
 public sealed class ThresholdBehavior(long maximum) : PartnerBehavior

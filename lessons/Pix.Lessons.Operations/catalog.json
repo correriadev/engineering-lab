@@ -7,13 +7,13 @@
     "source": "https://java-design-patterns.com/patterns/active-object/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/ConcurrencyTests.cs",
     "scope": "runtime-local",
-    "limits": "Fronteira de mailbox em um processo.",
+    "limits": "Mailbox boundary within one process.",
     "implementation": "lessons/Pix.Lessons.Operations/Concurrency.cs",
     "test": "Pix.Lessons.Operations.Tests.ConcurrencyTests.Blocked_command_preserves_mailbox_order_while_bypass_reorders_effects",
-    "capability": "Concorrência e processamento de extrato",
-    "modality": "Experimento isolado",
-    "scenario": "Serializar comandos de uma conta num objeto ativo e observar backlog e ordem.",
-    "counterexample": "Executar por fora da fila uma liberação concorrente."
+    "capability": "Concurrency and statement processing",
+    "modality": "Isolated experiment",
+    "scenario": "Serialize account commands in an active object and observe backlog and order.",
+    "counterexample": "Execute a concurrent release outside the queue."
   },
   {
     "pattern": "Actor Model",
@@ -23,13 +23,13 @@
     "source": "https://java-design-patterns.com/patterns/actor-model/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/ConcurrencyTests.cs",
     "scope": "arquivo-local",
-    "limits": "Recria o ator lendo um journal real em arquivo. Comparação com trava SQL e kill do processo exigem a suíte distribuída.",
+    "limits": "Recreates the actor by reading an actual file journal. Comparison with a SQL lock and killing the process require the distributed suite.",
     "implementation": "lessons/Pix.Lessons.Operations/Concurrency.cs",
     "test": "Pix.Lessons.Operations.Tests.ConcurrencyTests.Restart_rebuilds_account_from_committed_messages",
-    "capability": "Concorrência e processamento de extrato",
-    "modality": "Experimento isolado",
-    "scenario": "Comparar atores por conta com reservas sob trava SQL, incluindo reinício do processo.",
-    "counterexample": "Assumir que a caixa postal em memória torna a reserva durável."
+    "capability": "Concurrency and statement processing",
+    "modality": "Isolated experiment",
+    "scenario": "Compare actors per account with reservations under a SQL lock, including process restart.",
+    "counterexample": "Assume the in-memory mailbox makes the reservation durable."
   },
   {
     "pattern": "Async Method Invocation",
@@ -39,13 +39,13 @@
     "source": "https://java-design-patterns.com/patterns/async-method-invocation/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/ConcurrencyTests.cs",
     "scope": "runtime-local",
-    "limits": "A tarefa é controlada para reproduzir conclusão tardia.",
+    "limits": "The task is controlled to reproduce late completion.",
     "implementation": "lessons/Pix.Lessons.Operations/Concurrency.cs",
     "test": "Pix.Lessons.Operations.Tests.ConcurrencyTests.Caller_observes_the_operation_that_fails_later",
-    "capability": "Concorrência e processamento de extrato",
-    "modality": "Experimento isolado",
-    "scenario": "Iniciar consulta de conciliação assíncrona e observar conclusão, falha e cancelamento.",
-    "counterexample": "Descartar a tarefa e perder o erro da consulta."
+    "capability": "Concurrency and statement processing",
+    "modality": "Isolated experiment",
+    "scenario": "Start an asynchronous reconciliation lookup and observe completion, failure, and cancellation.",
+    "counterexample": "Discard the task and lose the lookup error."
   },
   {
     "pattern": "Balking",
@@ -55,13 +55,13 @@
     "source": "https://java-design-patterns.com/patterns/balking/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/ConcurrencyTests.cs",
     "scope": "modelo-local",
-    "limits": "Caso de estudo isolado em memória.",
+    "limits": "Isolated in-memory case study.",
     "implementation": "lessons/Pix.Lessons.Operations/Concurrency.cs",
     "test": "Pix.Lessons.Operations.Tests.ConcurrencyTests.Refusal_is_scoped_to_the_running_batch",
-    "capability": "Concorrência e processamento de extrato",
-    "modality": "Experimento isolado",
-    "scenario": "Recusar um segundo disparo do mesmo lote enquanto o primeiro está ativo.",
-    "counterexample": "Descartar silenciosamente outro lote legítimo do mesmo dia."
+    "capability": "Concurrency and statement processing",
+    "modality": "Isolated experiment",
+    "scenario": "Reject a second launch of the same batch while the first is active.",
+    "counterexample": "Silently discard another legitimate batch from the same day."
   },
   {
     "pattern": "Callback",
@@ -71,13 +71,13 @@
     "source": "https://java-design-patterns.com/patterns/callback/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/ConcurrencyTests.cs",
     "scope": "modelo-local",
-    "limits": "Caso de estudo isolado em memória.",
+    "limits": "Isolated in-memory case study.",
     "implementation": "lessons/Pix.Lessons.Operations/Concurrency.cs",
     "test": "Pix.Lessons.Operations.Tests.ConcurrencyTests.Response_is_bound_to_the_original_payment_identity",
-    "capability": "Concorrência e processamento de extrato",
-    "modality": "Experimento isolado",
-    "scenario": "Receber o retorno tardio da consulta e conferir identidade e estado do Pix.",
-    "counterexample": "Associar o callback ao último Pix iniciado na sessão."
+    "capability": "Concurrency and statement processing",
+    "modality": "Isolated experiment",
+    "scenario": "Receive a late lookup response and check the Pix identity and status.",
+    "counterexample": "Associate the callback with the last Pix started in the session."
   },
   {
     "pattern": "Double-Checked Locking",
@@ -87,13 +87,13 @@
     "source": "https://java-design-patterns.com/patterns/double-checked-locking/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/ConcurrencyTests.cs",
     "scope": "threads",
-    "limits": "Publicação segura em múltiplos threads. O intervalo inseguro é reproduzido em ordem determinística.",
+    "limits": "Safe publication across multiple threads. The unsafe interval is reproduced in deterministic order.",
     "implementation": "lessons/Pix.Lessons.Operations/Concurrency.cs",
     "test": "Pix.Lessons.Operations.Tests.ConcurrencyTests.Factory_is_called_once_and_readers_get_initialized_codes",
-    "capability": "Concorrência e processamento de extrato",
-    "modality": "Experimento isolado",
-    "scenario": "Inicializar sob concorrência a tabela imutável de códigos externos e verificar publicação segura.",
-    "counterexample": "Publicar uma tabela parcialmente inicializada."
+    "capability": "Concurrency and statement processing",
+    "modality": "Isolated experiment",
+    "scenario": "Initialize an immutable table of external codes concurrently and verify safe publication.",
+    "counterexample": "Publish a partially initialized table."
   },
   {
     "pattern": "Fork/Join",
@@ -103,13 +103,13 @@
     "source": "https://java-design-patterns.com/patterns/fork-join/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/ConcurrencyTests.cs",
     "scope": "threads",
-    "limits": "Partições de linhas já lidas em memória.",
+    "limits": "Partitions of rows already read into memory.",
     "implementation": "lessons/Pix.Lessons.Operations/Concurrency.cs",
     "test": "Pix.Lessons.Operations.Tests.ConcurrencyTests.Joining_half_open_chunks_does_not_double_count_the_boundary",
-    "capability": "Concorrência e processamento de extrato",
-    "modality": "Experimento isolado",
-    "scenario": "Dividir um arquivo de conciliação em blocos e conferir o total com a leitura sequencial.",
-    "counterexample": "Partir uma linha ao meio ou somar duas vezes a fronteira."
+    "capability": "Concurrency and statement processing",
+    "modality": "Isolated experiment",
+    "scenario": "Split a reconciliation file into blocks and check the total against sequential reading.",
+    "counterexample": "Split a line in half or count the boundary twice."
   },
   {
     "pattern": "Guarded Suspension",
@@ -119,13 +119,13 @@
     "source": "https://java-design-patterns.com/patterns/guarded-suspension/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/ConcurrencyTests.cs",
     "scope": "runtime-local",
-    "limits": "Canal, cancelamento e semáforo; tráfego externo e temporização de rede são modelados.",
+    "limits": "Channel, cancellation, and semaphore; external traffic and network timing are modeled.",
     "implementation": "lessons/Pix.Lessons.Operations/Concurrency.cs",
     "test": "Pix.Lessons.Operations.Tests.ConcurrencyTests.Waiting_reader_does_not_hold_the_account_lock_and_can_cancel",
-    "capability": "Concorrência e processamento de extrato",
-    "modality": "Experimento isolado",
-    "scenario": "Esperar por um lote disponível com condição, cancelamento e prazo explícitos.",
-    "counterexample": "Manter uma trava financeira enquanto espera a rede."
+    "capability": "Concurrency and statement processing",
+    "modality": "Isolated experiment",
+    "scenario": "Wait for an available batch with explicit condition, cancellation, and deadline.",
+    "counterexample": "Hold a financial lock while waiting for the network."
   },
   {
     "pattern": "Half-Sync/Half-Async",
@@ -135,13 +135,13 @@
     "source": "https://java-design-patterns.com/patterns/half-sync-half-async/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/ConcurrencyTests.cs",
     "scope": "runtime-local",
-    "limits": "A admissão e a concorrência são reais; a abertura da transação é representada por contador.",
+    "limits": "Admission and concurrency are real; transaction opening is represented by a counter.",
     "implementation": "lessons/Pix.Lessons.Operations/Concurrency.cs",
     "test": "Pix.Lessons.Operations.Tests.ConcurrencyTests.Only_admitted_work_opens_a_transaction",
-    "capability": "Concorrência e processamento de extrato",
-    "modality": "Experimento isolado",
-    "scenario": "Separar recepção assíncrona da fila e aplicação transacional com limite de concorrência.",
-    "counterexample": "Abrir uma transação SQL para cada mensagem antes de haver capacidade."
+    "capability": "Concurrency and statement processing",
+    "modality": "Isolated experiment",
+    "scenario": "Separate asynchronous queue reception from transactional application with a concurrency limit.",
+    "counterexample": "Open a SQL transaction for every message before capacity is available."
   },
   {
     "pattern": "Leader-Followers",
@@ -151,13 +151,13 @@
     "source": "https://java-design-patterns.com/patterns/leader-followers/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/ConcurrencyTests.cs",
     "scope": "runtime-local",
-    "limits": "Alternância de liderança em memória, com jobs bloqueados por sinal controlado.",
+    "limits": "In-memory leadership rotation with jobs blocked by a controlled signal.",
     "implementation": "lessons/Pix.Lessons.Operations/Concurrency.cs",
     "test": "Pix.Lessons.Operations.Tests.ConcurrencyTests.Next_follower_can_accept_while_previous_leader_processes",
-    "capability": "Concorrência e processamento de extrato",
-    "modality": "Experimento isolado",
-    "scenario": "Alternar o worker que aguarda o próximo item e medir distribuição do trabalho.",
-    "counterexample": "Manter a liderança durante todo o processamento e bloquear recepção."
+    "capability": "Concurrency and statement processing",
+    "modality": "Isolated experiment",
+    "scenario": "Rotate the worker waiting for the next item and measure work distribution.",
+    "counterexample": "Retain leadership throughout processing and block reception."
   },
   {
     "pattern": "Lockable Object",
@@ -167,13 +167,13 @@
     "source": "https://java-design-patterns.com/patterns/lockable-object/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/ConcurrencyTests.cs",
     "scope": "threads",
-    "limits": "Duas instâncias representam isolamento entre travas; não inicia dois processos.",
+    "limits": "Two instances represent isolation between locks; no two processes are started.",
     "implementation": "lessons/Pix.Lessons.Operations/Concurrency.cs",
     "test": "Pix.Lessons.Operations.Tests.ConcurrencyTests.Per_instance_lock_cannot_protect_two_independent_hosts",
-    "capability": "Concorrência e processamento de extrato",
-    "modality": "Experimento isolado",
-    "scenario": "Proteger em processo um acumulador de teste e repetir com duas instâncias.",
-    "counterexample": "Confiar na trava de objeto para coordenar saldos em processos distintos."
+    "capability": "Concurrency and statement processing",
+    "modality": "Isolated experiment",
+    "scenario": "Protect a test accumulator in process and repeat with two instances.",
+    "counterexample": "Rely on an object lock to coordinate balances across processes."
   },
   {
     "pattern": "Master-Worker",
@@ -183,13 +183,13 @@
     "source": "https://java-design-patterns.com/patterns/master-worker/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/ConcurrencyTests.cs",
     "scope": "modelo-local",
-    "limits": "Caso de estudo isolado em memória.",
+    "limits": "Isolated in-memory case study.",
     "implementation": "lessons/Pix.Lessons.Operations/Concurrency.cs",
     "test": "Pix.Lessons.Operations.Tests.ConcurrencyTests.Lost_assignment_is_returned_until_acknowledged",
-    "capability": "Concorrência e processamento de extrato",
-    "modality": "Experimento isolado",
-    "scenario": "Distribuir partições de conciliação e atribuir novamente o trabalho de um worker perdido.",
-    "counterexample": "Marcar a partição concluída na distribuição."
+    "capability": "Concurrency and statement processing",
+    "modality": "Isolated experiment",
+    "scenario": "Distribute reconciliation partitions and reassign the work of a lost worker.",
+    "counterexample": "Mark the partition complete when distributing it."
   },
   {
     "pattern": "Monitor",
@@ -199,13 +199,13 @@
     "source": "https://java-design-patterns.com/patterns/monitor/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/ConcurrencyTests.cs",
     "scope": "modelo-local",
-    "limits": "Caso de estudo isolado em memória.",
+    "limits": "Isolated in-memory case study.",
     "implementation": "lessons/Pix.Lessons.Operations/Concurrency.cs",
     "test": "Pix.Lessons.Operations.Tests.ConcurrencyTests.Two_waiters_cannot_consume_one_notification_twice",
-    "capability": "Concorrência e processamento de extrato",
-    "modality": "Experimento isolado",
-    "scenario": "Acordar leitores quando uma página de extrato fica disponível e validar a condição ao acordar.",
-    "counterexample": "Usar o sinal como prova de que há dados para cada leitor."
+    "capability": "Concurrency and statement processing",
+    "modality": "Isolated experiment",
+    "scenario": "Wake readers when a statement page becomes available and validate the condition on waking.",
+    "counterexample": "Treat the signal as proof that data exists for each reader."
   },
   {
     "pattern": "Object Pool",
@@ -215,13 +215,13 @@
     "source": "https://java-design-patterns.com/patterns/object-pool/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/ConcurrencyTests.cs",
     "scope": "runtime-local",
-    "limits": "Pool de buffers em memória; compara identidade do buffer e bytes disponíveis após reutilização.",
+    "limits": "In-memory buffer pool; compares buffer identity and available bytes after reuse.",
     "implementation": "lessons/Pix.Lessons.Operations/Concurrency.cs",
     "test": "Pix.Lessons.Operations.Tests.ConcurrencyTests.Next_export_cannot_read_previous_receipt_bytes",
-    "capability": "Concorrência e processamento de extrato",
-    "modality": "Experimento isolado",
-    "scenario": "Emprestar buffers para exportar extratos e limpar o conteúdo ao devolver.",
-    "counterexample": "Entregar dados do extrato anterior ao próximo consumidor."
+    "capability": "Concurrency and statement processing",
+    "modality": "Isolated experiment",
+    "scenario": "Lend buffers for statement export and clear the contents on return.",
+    "counterexample": "Give the next consumer data from the previous statement."
   },
   {
     "pattern": "Producer-Consumer",
@@ -231,13 +231,13 @@
     "source": "https://java-design-patterns.com/patterns/producer-consumer/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/ConcurrencyTests.cs",
     "scope": "modelo-local",
-    "limits": "Caso de estudo isolado em memória.",
+    "limits": "Isolated in-memory case study.",
     "implementation": "lessons/Pix.Lessons.Operations/Concurrency.cs",
     "test": "Pix.Lessons.Operations.Tests.ConcurrencyTests.Producer_must_wait_for_consumer_capacity",
-    "capability": "Concorrência e processamento de extrato",
-    "modality": "Variante do caso de uso",
-    "scenario": "Produzir divergências de conciliação mais rápido do que a gravação e limitar o canal.",
-    "counterexample": "Usar fila em memória sem limite para o arquivo inteiro."
+    "capability": "Concurrency and statement processing",
+    "modality": "Use case variant",
+    "scenario": "Produce reconciliation discrepancies faster than they can be written and bound the channel.",
+    "counterexample": "Use an unbounded in-memory queue for the entire file."
   },
   {
     "pattern": "Promise",
@@ -247,13 +247,13 @@
     "source": "https://java-design-patterns.com/patterns/promise/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/ConcurrencyTests.cs",
     "scope": "modelo-local",
-    "limits": "Caso de estudo isolado em memória.",
+    "limits": "Isolated in-memory case study.",
     "implementation": "lessons/Pix.Lessons.Operations/Concurrency.cs",
     "test": "Pix.Lessons.Operations.Tests.ConcurrencyTests.Timeout_and_cancellation_are_not_payment_success",
-    "capability": "Concorrência e processamento de extrato",
-    "modality": "Variante do caso de uso",
-    "scenario": "Representar em Task uma consulta externa e propagar falha, cancelamento e resultado.",
-    "counterexample": "Completar a mesma promessa como sucesso em todo timeout."
+    "capability": "Concurrency and statement processing",
+    "modality": "Use case variant",
+    "scenario": "Represent an external lookup as a Task and propagate failure, cancellation, and result.",
+    "counterexample": "Complete the same promise successfully on every timeout."
   },
   {
     "pattern": "Reactor",
@@ -263,13 +263,13 @@
     "source": "https://java-design-patterns.com/patterns/reactor/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/ConcurrencyTests.cs",
     "scope": "runtime-local",
-    "limits": "Callbacks de I/O pendente controlados por tarefas. Não mede sockets ou p95.",
+    "limits": "Pending I/O callbacks are controlled by tasks. This does not measure sockets or p95.",
     "implementation": "lessons/Pix.Lessons.Operations/Concurrency.cs",
     "test": "Pix.Lessons.Operations.Tests.ConcurrencyTests.Dispatching_a_slow_connection_does_not_hold_up_a_ready_connection",
-    "capability": "Concorrência e processamento de extrato",
-    "modality": "Experimento isolado",
-    "scenario": "Multiplexar conexões do simulador e medir o efeito de uma operação bloqueante no loop.",
-    "counterexample": "Executar I/O síncrono demorado dentro do tratador de eventos."
+    "capability": "Concurrency and statement processing",
+    "modality": "Isolated experiment",
+    "scenario": "Multiplex simulator connections and measure the effect of a blocking operation on the loop.",
+    "counterexample": "Run slow synchronous I/O inside the event handler."
   },
   {
     "pattern": "Thread-Pool Executor",
@@ -279,13 +279,13 @@
     "source": "https://java-design-patterns.com/patterns/thread-pool-executor/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/ConcurrencyTests.cs",
     "scope": "runtime-local",
-    "limits": "Executor de tarefas com semáforo limita admissões; não mede o escalonador da máquina.",
+    "limits": "A task executor with a semaphore limits admissions; it does not measure the machine scheduler.",
     "implementation": "lessons/Pix.Lessons.Operations/Concurrency.cs",
     "test": "Pix.Lessons.Operations.Tests.ConcurrencyTests.Queued_exports_do_not_acquire_every_slot",
-    "capability": "Concorrência e processamento de extrato",
-    "modality": "Experimento isolado",
-    "scenario": "Limitar workers para exportar comprovantes e medir saturação e tempo de fila.",
-    "counterexample": "Enfileirar trabalho sem limite no pool compartilhado da API."
+    "capability": "Concurrency and statement processing",
+    "modality": "Isolated experiment",
+    "scenario": "Limit workers exporting receipts and measure saturation and queue time.",
+    "counterexample": "Queue unlimited work in the API's shared pool."
   },
   {
     "pattern": "Thread-Specific Storage",
@@ -295,13 +295,13 @@
     "source": "https://java-design-patterns.com/patterns/thread-specific-storage/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/ConcurrencyTests.cs",
     "scope": "threads",
-    "limits": "Transfere ExecutionContext entre dois threads reais.",
+    "limits": "Transfers ExecutionContext between two actual threads.",
     "implementation": "lessons/Pix.Lessons.Operations/Concurrency.cs",
     "test": "Pix.Lessons.Operations.Tests.ConcurrencyTests.Logical_context_can_be_carried_to_another_thread",
-    "capability": "Concorrência e processamento de extrato",
-    "modality": "Experimento isolado",
-    "scenario": "Comparar dado por thread com contexto por operação em consultas assíncronas concorrentes.",
-    "counterexample": "Usar a thread atual para identificar o pagamento após um await."
+    "capability": "Concurrency and statement processing",
+    "modality": "Isolated experiment",
+    "scenario": "Compare per-thread data with per-operation context in concurrent asynchronous lookups.",
+    "counterexample": "Use the current thread to identify the payment after an await."
   },
   {
     "pattern": "Backpressure",
@@ -311,13 +311,13 @@
     "source": "https://java-design-patterns.com/patterns/backpressure/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/CapacityTests.cs",
     "scope": "runtime-local",
-    "limits": "Capacidade e retomada de canal reais; alocação máxima do processo não foi caracterizada.",
+    "limits": "Actual channel capacity and resumption; peak process allocation has not been characterized.",
     "implementation": "lessons/Pix.Lessons.Operations/Capacity.cs",
     "test": "Pix.Lessons.Operations.Tests.CapacityTests.Blocked_writer_resumes_only_when_a_slot_opens",
-    "capability": "Capacidade e dependências lentas",
-    "modality": "Variante do caso de uso",
-    "scenario": "Pausar a entrada de um importador quando seu canal encher e medir a memória máxima.",
-    "counterexample": "Continuar lendo todo o extrato com o consumidor parado."
+    "capability": "Capacity and slow dependencies",
+    "modality": "Use case variant",
+    "scenario": "Pause importer input when its channel fills and measure peak memory.",
+    "counterexample": "Continue reading the entire statement while the consumer is stopped."
   },
   {
     "pattern": "Bulkhead",
@@ -327,13 +327,13 @@
     "source": "https://java-design-patterns.com/patterns/microservices-bulkhead/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/CapacityTests.cs",
     "scope": "carga-em-processo",
-    "limits": "Dois workers concorrentes reais, seis posições de fila e barreira que mantém exportações ocupadas. O relatório registra backlog, admissões, recusas e p95 de fila e ponta a ponta. As taxas observadas descrevem o processo de estudo e a carga sintética; rede e banco não participam.",
+    "limits": "Two actual concurrent workers, six queue slots, and a barrier keeping exports busy. The report records backlog, admissions, rejections, queue p95, and end-to-end p95. Observed rates describe the study process and synthetic load; network and database are excluded.",
     "implementation": "lessons/Pix.Lessons.Operations/BulkheadLoad.cs",
     "test": "Pix.Lessons.Operations.Tests.CapacityTests.Exports_cannot_take_payment_capacity",
-    "capability": "Capacidade e dependências lentas",
-    "modality": "Variante do caso de uso",
-    "scenario": "Reservar capacidade independente para liquidação e exportação e saturar o exportador.",
-    "counterexample": "Fazer relatórios pesados esgotarem todas as conexões do caminho de pagamento."
+    "capability": "Capacity and slow dependencies",
+    "modality": "Use case variant",
+    "scenario": "Reserve independent capacity for settlement and export and saturate the exporter.",
+    "counterexample": "Let heavy reports exhaust all connections on the payment path."
   },
   {
     "pattern": "Circuit Breaker",
@@ -343,13 +343,13 @@
     "source": "https://java-design-patterns.com/patterns/circuit-breaker/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/CapacityTests.cs",
     "scope": "modelo-local",
-    "limits": "Caso de estudo isolado em memória.",
+    "limits": "Isolated in-memory case study.",
     "implementation": "lessons/Pix.Lessons.Operations/Capacity.cs",
     "test": "Pix.Lessons.Operations.Tests.CapacityTests.Open_circuit_suppresses_traffic_and_probes_after_cooldown",
-    "capability": "Capacidade e dependências lentas",
-    "modality": "Candidata à referência",
-    "scenario": "Abrir o circuito de consulta do parceiro, avançar relógio e testar a sondagem de recuperação.",
-    "counterexample": "Continuar chamando um parceiro indisponível a cada leitura."
+    "capability": "Capacity and slow dependencies",
+    "modality": "Reference candidate",
+    "scenario": "Open the partner lookup circuit, advance the clock, and test recovery probing.",
+    "counterexample": "Keep calling an unavailable partner on every read."
   },
   {
     "pattern": "Fallback",
@@ -359,13 +359,13 @@
     "source": "https://java-design-patterns.com/patterns/fallback/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/CapacityTests.cs",
     "scope": "modelo-local",
-    "limits": "Caso de estudo isolado em memória.",
+    "limits": "Isolated in-memory case study.",
     "implementation": "lessons/Pix.Lessons.Operations/Capacity.cs",
     "test": "Pix.Lessons.Operations.Tests.CapacityTests.Fallback_exposes_age_and_source_instead_of_assuming_success",
-    "capability": "Capacidade e dependências lentas",
-    "modality": "Candidata à referência",
-    "scenario": "Mostrar no portal o último estado conhecido com horário e origem.",
-    "counterexample": "Exibir liquidado como resposta padrão quando o parceiro está fora."
+    "capability": "Capacity and slow dependencies",
+    "modality": "Reference candidate",
+    "scenario": "Show the last known status in the portal with time and source.",
+    "counterexample": "Show settled as the default response when the partner is down."
   },
   {
     "pattern": "Fan-Out/Fan-In",
@@ -375,13 +375,13 @@
     "source": "https://java-design-patterns.com/patterns/fanout-fanin/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/CapacityTests.cs",
     "scope": "runtime-local",
-    "limits": "Fontes independentes são funções assíncronas, sem HTTP.",
+    "limits": "Independent sources are asynchronous functions without HTTP.",
     "implementation": "lessons/Pix.Lessons.Operations/Capacity.cs",
     "test": "Pix.Lessons.Operations.Tests.CapacityTests.Partial_close_identifies_missing_source",
-    "capability": "Capacidade e dependências lentas",
-    "modality": "Variante do caso de uso",
-    "scenario": "Consultar fontes independentes de divergências em paralelo e identificar respostas ausentes.",
-    "counterexample": "Somar resposta incompleta como se representasse o fechamento inteiro."
+    "capability": "Capacity and slow dependencies",
+    "modality": "Use case variant",
+    "scenario": "Query independent discrepancy sources in parallel and identify missing responses.",
+    "counterexample": "Sum an incomplete response as if it represented the entire closing."
   },
   {
     "pattern": "Load Shedding",
@@ -391,13 +391,13 @@
     "source": "https://java-design-patterns.com/patterns/microservices-load-shedding/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/CapacityTests.cs",
     "scope": "runtime-local",
-    "limits": "Controla admissão de um backlog pequeno; throughput e p95 dependem de medição de carga.",
+    "limits": "Controls admission of a small backlog; throughput and p95 require load measurement.",
     "implementation": "lessons/Pix.Lessons.Operations/Capacity.cs",
     "test": "Pix.Lessons.Operations.Tests.CapacityTests.Shed_new_optional_work_before_acknowledging_it",
-    "capability": "Capacidade e dependências lentas",
-    "modality": "Experimento isolado",
-    "scenario": "Recusar trabalho opcional de exportação sob carga antes de aceitá-lo e medir a recuperação.",
-    "counterexample": "Descartar pagamentos já aceitos para aliviar a fila."
+    "capability": "Capacity and slow dependencies",
+    "modality": "Isolated experiment",
+    "scenario": "Reject optional export work under load before acceptance and measure recovery.",
+    "counterexample": "Discard already accepted payments to relieve the queue."
   },
   {
     "pattern": "Queue-Based Load Leveling",
@@ -407,13 +407,13 @@
     "source": "https://java-design-patterns.com/patterns/queue-based-load-leveling/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/CapacityTests.cs",
     "scope": "arquivo-local",
-    "limits": "Spool em diretório real, escritor único. Não simula perda de energia nem disponibilidade do filesystem.",
+    "limits": "Spool in a real directory, single writer. Does not simulate power loss or filesystem availability.",
     "implementation": "lessons/Pix.Lessons.Operations/Capacity.cs",
     "test": "Pix.Lessons.Operations.Tests.CapacityTests.Restart_preserves_unacknowledged_receipt_jobs",
-    "capability": "Capacidade e dependências lentas",
-    "modality": "Variante do caso de uso",
-    "scenario": "Acumular pedidos de comprovante em fila durável e acompanhar o tempo para drenar um pico.",
-    "counterexample": "Absorver o pico em memória e perder os pedidos no reinício."
+    "capability": "Capacity and slow dependencies",
+    "modality": "Use case variant",
+    "scenario": "Accumulate receipt requests in a durable queue and track the time to drain a spike.",
+    "counterexample": "Absorb the spike in memory and lose requests on restart."
   },
   {
     "pattern": "Rate Limiting",
@@ -423,13 +423,13 @@
     "source": "https://java-design-patterns.com/patterns/rate-limiting-pattern/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/CapacityTests.cs",
     "scope": "modelo-local",
-    "limits": "Caso de estudo isolado em memória.",
+    "limits": "Isolated in-memory case study.",
     "implementation": "lessons/Pix.Lessons.Operations/Capacity.cs",
     "test": "Pix.Lessons.Operations.Tests.CapacityTests.Clients_have_independent_windows",
-    "capability": "Capacidade e dependências lentas",
-    "modality": "Variante do caso de uso",
-    "scenario": "Limitar consultas de comprovantes por cliente e testar a fronteira de janela.",
-    "counterexample": "Usar limite compartilhado que um cliente consome em nome de todos."
+    "capability": "Capacity and slow dependencies",
+    "modality": "Use case variant",
+    "scenario": "Limit receipt lookups per client and test the window boundary.",
+    "counterexample": "Use a shared limit that one client consumes on behalf of all."
   },
   {
     "pattern": "Retry",
@@ -439,13 +439,13 @@
     "source": "https://java-design-patterns.com/patterns/retry/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/CapacityTests.cs",
     "scope": "modelo-local",
-    "limits": "Caso de estudo isolado em memória.",
+    "limits": "Isolated in-memory case study.",
     "implementation": "lessons/Pix.Lessons.Operations/Capacity.cs",
     "test": "Pix.Lessons.Operations.Tests.CapacityTests.Retry_keeps_identity_across_loss_after_commit",
-    "capability": "Capacidade e dependências lentas",
-    "modality": "Candidata à referência",
-    "scenario": "Repetir consulta transitória com teto e prazo, mantendo identidade e consultando o resultado do envio incerto.",
-    "counterexample": "Repetir débito em camadas com nova identidade a cada tentativa."
+    "capability": "Capacity and slow dependencies",
+    "modality": "Reference candidate",
+    "scenario": "Retry a transient lookup with a ceiling and deadline, retaining identity and querying the outcome of an uncertain submission.",
+    "counterexample": "Retry a debit across layers with a new identity on each attempt."
   },
   {
     "pattern": "Throttling",
@@ -455,13 +455,13 @@
     "source": "https://java-design-patterns.com/patterns/throttling/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/CapacityTests.cs",
     "scope": "relogio-logico",
-    "limits": "Cadência por ticks determinísticos. Não é um benchmark de CPU, threads ou latência.",
+    "limits": "Pacing uses deterministic ticks. This is not a CPU, thread, or latency benchmark.",
     "implementation": "lessons/Pix.Lessons.Operations/Capacity.cs",
     "test": "Pix.Lessons.Operations.Tests.CapacityTests.Export_pacing_keeps_interactive_work_available_between_ticks",
-    "capability": "Capacidade e dependências lentas",
-    "modality": "Variante do caso de uso",
-    "scenario": "Cadenciar exportações para preservar capacidade de processamento de Pix e medir os dois fluxos.",
-    "counterexample": "Atrasar o thread da API com espera bloqueante."
+    "capability": "Capacity and slow dependencies",
+    "modality": "Use case variant",
+    "scenario": "Pace exports to preserve Pix processing capacity and measure both flows.",
+    "counterexample": "Delay the API thread with a blocking wait."
   },
   {
     "pattern": "Acyclic Visitor",
@@ -471,13 +471,13 @@
     "source": "https://java-design-patterns.com/patterns/acyclic-visitor/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/ClosingTests.cs",
     "scope": "design-em-csharp",
-    "limits": "Reflexão mostra os contratos que precisariam mudar; o teste não edita nem recompila um segundo programa.",
+    "limits": "Reflection shows the contracts that would need to change; the test does not edit or recompile a second program.",
     "implementation": "lessons/Pix.Lessons.Operations/Closing.cs",
     "test": "Pix.Lessons.Operations.Tests.ClosingTests.Refund_audit_only_accepts_its_optional_movement_interface",
-    "capability": "Fechamento e simulação em memória",
-    "modality": "Experimento isolado",
-    "scenario": "Acrescentar análise de divergência para um subtipo de movimento e testar tipos sem esse visitante.",
-    "counterexample": "Exigir alteração de todos os visitadores a cada nova análise opcional."
+    "capability": "Closing and in-memory simulation",
+    "modality": "Isolated experiment",
+    "scenario": "Add discrepancy analysis for a transaction subtype and test types without that visitor.",
+    "counterexample": "Require changes to all visitors for every new optional analysis."
   },
   {
     "pattern": "Collection Pipeline",
@@ -487,13 +487,13 @@
     "source": "https://java-design-patterns.com/patterns/collection-pipeline/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/ClosingTests.cs",
     "scope": "modelo-local",
-    "limits": "Caso de estudo isolado em memória.",
+    "limits": "Isolated in-memory case study.",
     "implementation": "lessons/Pix.Lessons.Operations/Closing.cs",
     "test": "Pix.Lessons.Operations.Tests.ClosingTests.Distinct_identity_preserves_independent_equal_amounts",
-    "capability": "Fechamento e simulação em memória",
-    "modality": "Experimento isolado",
-    "scenario": "Filtrar, agrupar e somar movimentos por conta e participante com dataset determinístico.",
-    "counterexample": "Eliminar pagamentos legítimos de mesmo valor ao deduplicar."
+    "capability": "Closing and in-memory simulation",
+    "modality": "Isolated experiment",
+    "scenario": "Filter, group, and sum transactions by account and participant with a deterministic dataset.",
+    "counterexample": "Eliminate legitimate payments of the same amount during deduplication."
   },
   {
     "pattern": "Composite",
@@ -503,13 +503,13 @@
     "source": "https://java-design-patterns.com/patterns/composite/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/ClosingTests.cs",
     "scope": "modelo-local",
-    "limits": "Caso de estudo isolado em memória.",
+    "limits": "Isolated in-memory case study.",
     "implementation": "lessons/Pix.Lessons.Operations/Closing.cs",
     "test": "Pix.Lessons.Operations.Tests.ClosingTests.Nested_batch_cannot_charge_same_payment_twice",
-    "capability": "Fechamento e simulação em memória",
-    "modality": "Variante do caso de uso",
-    "scenario": "Somar lotes e sublotes de conciliação em centavos e conferir igualdade com o dataset plano.",
-    "counterexample": "Incluir o mesmo sublote duas vezes na árvore."
+    "capability": "Closing and in-memory simulation",
+    "modality": "Use case variant",
+    "scenario": "Sum reconciliation batches and sub-batches in cents and check equality with the flat dataset.",
+    "counterexample": "Include the same sub-batch twice in the tree."
   },
   {
     "pattern": "Data Locality",
@@ -519,13 +519,13 @@
     "source": "https://java-design-patterns.com/patterns/data-locality/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/ClosingTests.cs",
     "scope": "estrutura-de-dados",
-    "limits": "Escopo da asserção é a correção com inputs equivalentes. Não afirma ganho de desempenho.",
+    "limits": "The assertion covers correctness with equivalent inputs. It does not claim a performance gain.",
     "implementation": "lessons/Pix.Lessons.Operations/Closing.cs",
     "test": "Pix.Lessons.Operations.Tests.ClosingTests.Contiguous_and_linked_scans_must_consume_identical_inputs",
-    "capability": "Fechamento e simulação em memória",
-    "modality": "Experimento isolado",
-    "scenario": "Comparar disposição contígua e objetos dispersos na soma de milhões de movimentos sintéticos.",
-    "counterexample": "Atribuir ganho de desempenho a uma versão que leu menos registros."
+    "capability": "Closing and in-memory simulation",
+    "modality": "Isolated experiment",
+    "scenario": "Compare contiguous layout and scattered objects when summing millions of synthetic transactions.",
+    "counterexample": "Attribute a performance gain to a version that read fewer records."
   },
   {
     "pattern": "Dirty Flag",
@@ -535,13 +535,13 @@
     "source": "https://java-design-patterns.com/patterns/dirty-flag/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/ClosingTests.cs",
     "scope": "modelo-local",
-    "limits": "Caso de estudo isolado em memória.",
+    "limits": "Isolated in-memory case study.",
     "implementation": "lessons/Pix.Lessons.Operations/Closing.cs",
     "test": "Pix.Lessons.Operations.Tests.ClosingTests.Refund_invalidates_a_previously_materialized_total",
-    "capability": "Fechamento e simulação em memória",
-    "modality": "Variante do caso de uso",
-    "scenario": "Recalcular totais do extrato quando o conjunto de movimentos muda.",
-    "counterexample": "Esquecer de invalidar o total ao incorporar devolução."
+    "capability": "Closing and in-memory simulation",
+    "modality": "Use case variant",
+    "scenario": "Recalculate statement totals when the transaction set changes.",
+    "counterexample": "Forget to invalidate the total when incorporating a refund."
   },
   {
     "pattern": "Double Buffer",
@@ -551,13 +551,13 @@
     "source": "https://java-design-patterns.com/patterns/double-buffer/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/ClosingTests.cs",
     "scope": "intercalacao-controlada",
-    "limits": "O ponto entre construir e publicar é observado por callback. A troca da referência usa Interlocked.",
+    "limits": "A callback observes the point between construction and publication. Interlocked swaps the reference.",
     "implementation": "lessons/Pix.Lessons.Operations/Closing.cs",
     "test": "Pix.Lessons.Operations.Tests.ClosingTests.Concurrent_reader_sees_previous_snapshot_while_next_is_built",
-    "capability": "Fechamento e simulação em memória",
-    "modality": "Experimento isolado",
-    "scenario": "Construir a próxima imagem do painel e trocá-la de uma vez com leitores ativos.",
-    "counterexample": "Exibir contagens de dois instantes como um mesmo fechamento."
+    "capability": "Closing and in-memory simulation",
+    "modality": "Isolated experiment",
+    "scenario": "Build the next dashboard image and swap it in one operation while readers are active.",
+    "counterexample": "Display counts from two moments as a single closing."
   },
   {
     "pattern": "Double Dispatch",
@@ -567,13 +567,13 @@
     "source": "https://java-design-patterns.com/patterns/double-dispatch/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/ClosingTests.cs",
     "scope": "modelo-local",
-    "limits": "Caso de estudo isolado em memória.",
+    "limits": "Isolated in-memory case study.",
     "implementation": "lessons/Pix.Lessons.Operations/Closing.cs",
     "test": "Pix.Lessons.Operations.Tests.ClosingTests.Movement_and_analysis_types_change_the_computed_value",
-    "capability": "Fechamento e simulação em memória",
-    "modality": "Experimento isolado",
-    "scenario": "Cruzar tipo de movimento e tipo de análise e verificar o tratador selecionado.",
-    "counterexample": "Despachar todo subtipo pelo comportamento genérico incorreto."
+    "capability": "Closing and in-memory simulation",
+    "modality": "Isolated experiment",
+    "scenario": "Combine transaction type and analysis type and verify the selected handler.",
+    "counterexample": "Dispatch every subtype through incorrect generic behavior."
   },
   {
     "pattern": "Flyweight",
@@ -583,13 +583,13 @@
     "source": "https://java-design-patterns.com/patterns/flyweight/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/ClosingTests.cs",
     "scope": "estrutura-de-dados",
-    "limits": "Verifica identidade do metadado compartilhado e independência dos valores. Não é benchmark de alocações.",
+    "limits": "Verifies shared metadata identity and value independence. This is not an allocation benchmark.",
     "implementation": "lessons/Pix.Lessons.Operations/Closing.cs",
     "test": "Pix.Lessons.Operations.Tests.ClosingTests.Amount_is_extrinsic_while_immutable_institution_is_shared",
-    "capability": "Fechamento e simulação em memória",
-    "modality": "Experimento isolado",
-    "scenario": "Compartilhar metadados imutáveis de participante entre movimentos e medir alocações.",
-    "counterexample": "Compartilhar também o valor individual do Pix."
+    "capability": "Closing and in-memory simulation",
+    "modality": "Isolated experiment",
+    "scenario": "Share immutable participant metadata among transactions and measure allocations.",
+    "counterexample": "Also share the individual Pix amount."
   },
   {
     "pattern": "Game Loop",
@@ -599,13 +599,13 @@
     "source": "https://java-design-patterns.com/patterns/game-loop/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/ClosingTests.cs",
     "scope": "relogio-logico",
-    "limits": "O teste compara sequência de ticks e relógio externo explicitamente controlado.",
+    "limits": "The test compares a tick sequence and an explicitly controlled external clock.",
     "implementation": "lessons/Pix.Lessons.Operations/Closing.cs",
     "test": "Pix.Lessons.Operations.Tests.ClosingTests.Three_virtual_ticks_do_not_depend_on_wall_time",
-    "capability": "Fechamento e simulação em memória",
-    "modality": "Experimento isolado",
-    "scenario": "Avançar relógio virtual do simulador em ticks e reproduzir a mesma sequência de atrasos.",
-    "counterexample": "Usar o relógio da máquina para decidir quando a fixture liquida."
+    "capability": "Closing and in-memory simulation",
+    "modality": "Isolated experiment",
+    "scenario": "Advance the simulator's virtual clock in ticks and reproduce the same sequence of delays.",
+    "counterexample": "Use the machine clock to decide when the fixture settles."
   },
   {
     "pattern": "Iterator",
@@ -615,13 +615,13 @@
     "source": "https://java-design-patterns.com/patterns/iterator/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/ClosingTests.cs",
     "scope": "modelo-local",
-    "limits": "Caso de estudo isolado em memória.",
+    "limits": "Isolated in-memory case study.",
     "implementation": "lessons/Pix.Lessons.Operations/Closing.cs",
     "test": "Pix.Lessons.Operations.Tests.ClosingTests.Watermark_and_cursor_preserve_page_membership_after_insert",
-    "capability": "Fechamento e simulação em memória",
-    "modality": "Variante do caso de uso",
-    "scenario": "Percorrer extrato paginado sob inserções simultâneas e conferir IDs de uma janela definida.",
-    "counterexample": "Paginar com ordem instável e perder ou repetir linhas."
+    "capability": "Closing and in-memory simulation",
+    "modality": "Use case variant",
+    "scenario": "Traverse a paginated statement under concurrent inserts and check IDs in a defined window.",
+    "counterexample": "Paginate in an unstable order and lose or repeat rows."
   },
   {
     "pattern": "MapReduce",
@@ -631,13 +631,13 @@
     "source": "https://java-design-patterns.com/patterns/map-reduce/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/ClosingTests.cs",
     "scope": "modelo-local",
-    "limits": "Caso de estudo isolado em memória.",
+    "limits": "Isolated in-memory case study.",
     "implementation": "lessons/Pix.Lessons.Operations/Closing.cs",
     "test": "Pix.Lessons.Operations.Tests.ClosingTests.Cross_partition_retries_count_as_one_payment",
-    "capability": "Fechamento e simulação em memória",
-    "modality": "Experimento isolado",
-    "scenario": "Reduzir somas parciais por participante e comparar centavo a centavo com redução serial.",
-    "counterexample": "Somar tentativas de entrega como pagamentos distintos."
+    "capability": "Closing and in-memory simulation",
+    "modality": "Isolated experiment",
+    "scenario": "Reduce partial sums by participant and compare cent by cent with serial reduction.",
+    "counterexample": "Count delivery attempts as distinct payments."
   },
   {
     "pattern": "Pipeline",
@@ -647,13 +647,13 @@
     "source": "https://java-design-patterns.com/patterns/pipeline/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/ClosingTests.cs",
     "scope": "modelo-local",
-    "limits": "Caso de estudo isolado em memória.",
+    "limits": "Isolated in-memory case study.",
     "implementation": "lessons/Pix.Lessons.Operations/Closing.cs",
     "test": "Pix.Lessons.Operations.Tests.ClosingTests.Malformed_last_row_cannot_publish_an_incomplete_close",
-    "capability": "Fechamento e simulação em memória",
-    "modality": "Variante do caso de uso",
-    "scenario": "Ler, validar, agrupar e confrontar o arquivo do parceiro com o razão local.",
-    "counterexample": "Publicar um fechamento antes de saber se o arquivo terminou."
+    "capability": "Closing and in-memory simulation",
+    "modality": "Use case variant",
+    "scenario": "Read, validate, group, and compare the partner file with the local ledger.",
+    "counterexample": "Publish a closing before knowing whether the file is complete."
   },
   {
     "pattern": "Spatial Partition",
@@ -663,13 +663,13 @@
     "source": "https://java-design-patterns.com/patterns/spatial-partition/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/ClosingTests.cs",
     "scope": "estrutura-de-dados",
-    "limits": "Pontos fictícios em duas dimensões e vizinhança de borda.",
+    "limits": "Fictional two-dimensional points and neighbors at a boundary.",
     "implementation": "lessons/Pix.Lessons.Operations/Closing.cs",
     "test": "Pix.Lessons.Operations.Tests.ClosingTests.Near_point_in_adjacent_cell_is_included",
-    "capability": "Fechamento e simulação em memória",
-    "modality": "Experimento isolado",
-    "scenario": "Indexar pontos fictícios de atendimento Pix num mapa de suporte e conferir vizinhos na borda de uma célula.",
-    "counterexample": "Buscar apenas na célula atual e omitir o ponto mais próximo."
+    "capability": "Closing and in-memory simulation",
+    "modality": "Isolated experiment",
+    "scenario": "Index fictional Pix service points on a support map and check neighbors at a cell boundary.",
+    "counterexample": "Search only the current cell and omit the nearest point."
   },
   {
     "pattern": "Update Method",
@@ -679,13 +679,13 @@
     "source": "https://java-design-patterns.com/patterns/update-method/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/ClosingTests.cs",
     "scope": "modelo-local",
-    "limits": "Caso de estudo isolado em memória.",
+    "limits": "Isolated in-memory case study.",
     "implementation": "lessons/Pix.Lessons.Operations/Closing.cs",
     "test": "Pix.Lessons.Operations.Tests.ClosingTests.Reordering_entities_preserves_due_payments",
-    "capability": "Fechamento e simulação em memória",
-    "modality": "Experimento isolado",
-    "scenario": "Atualizar entidades simuladas uma vez por tick e verificar independência da ordem das entidades.",
-    "counterexample": "Usar a posição na lista para definir a ordem da liquidação real."
+    "capability": "Closing and in-memory simulation",
+    "modality": "Isolated experiment",
+    "scenario": "Update simulated entities once per tick and verify independence from entity order.",
+    "counterexample": "Use list position to define actual settlement order."
   },
   {
     "pattern": "Visitor",
@@ -695,13 +695,13 @@
     "source": "https://java-design-patterns.com/patterns/visitor/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/ClosingTests.cs",
     "scope": "modelo-local",
-    "limits": "Caso de estudo isolado em memória.",
+    "limits": "Isolated in-memory case study.",
     "implementation": "lessons/Pix.Lessons.Operations/Closing.cs",
     "test": "Pix.Lessons.Operations.Tests.ClosingTests.Financial_audit_accounts_for_every_movement_type",
-    "capability": "Fechamento e simulação em memória",
-    "modality": "Variante do caso de uso",
-    "scenario": "Adicionar auditoria de pagamentos, devoluções e reservas e verificar cobertura por tipo.",
-    "counterexample": "Ignorar um novo tipo e publicar total incorreto sem aviso."
+    "capability": "Closing and in-memory simulation",
+    "modality": "Use case variant",
+    "scenario": "Add auditing for payments, refunds, and reservations and verify coverage by type.",
+    "counterexample": "Ignore a new type and publish an incorrect total without warning."
   },
   {
     "pattern": "Ambassador",
@@ -711,13 +711,13 @@
     "source": "https://java-design-patterns.com/patterns/ambassador/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/TopologyTests.cs",
     "scope": "componente-http",
-    "limits": "Pedidos HttpRequestMessage e contagem de transporte delegado. O proxy não roda num contêiner.",
+    "limits": "HttpRequestMessage requests and delegated transport counts. The proxy does not run in a container.",
     "implementation": "lessons/Pix.Lessons.Operations/Topology.cs",
     "test": "Pix.Lessons.Operations.Tests.TopologyTests.Client_and_egress_proxy_share_attempt_budget",
-    "capability": "Operação e topologia",
-    "modality": "Experimento isolado",
-    "scenario": "Acoplar à aplicação um proxy dedicado de saída e medir conexões e tentativas reais.",
-    "counterexample": "Configurar repetição no proxy e no cliente sem orçamento conjunto."
+    "capability": "Operations and topology",
+    "modality": "Isolated experiment",
+    "scenario": "Attach a dedicated outbound proxy to the application and measure actual connections and attempts.",
+    "counterexample": "Configure retries in the proxy and client without a shared budget."
   },
   {
     "pattern": "Caching",
@@ -727,13 +727,13 @@
     "source": "https://java-design-patterns.com/patterns/caching/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/TopologyTests.cs",
     "scope": "relogio-logico",
-    "limits": "O armazenamento da lição é em memória. Não executa Redis.",
+    "limits": "Lesson storage is in memory. Redis is not run.",
     "implementation": "lessons/Pix.Lessons.Operations/Topology.cs",
     "test": "Pix.Lessons.Operations.Tests.TopologyTests.Cached_read_expires_and_cannot_authorize_a_second_payment",
-    "capability": "Operação e topologia",
-    "modality": "Candidata à referência",
-    "scenario": "Aquecer o cache apenas da consulta de comprovante e testar TTL, expiração e recomposição.",
-    "counterexample": "Autorizar gasto com o saldo obtido de um cache atrasado."
+    "capability": "Operations and topology",
+    "modality": "Reference candidate",
+    "scenario": "Warm only the receipt lookup cache and test TTL, expiration, and rebuilding.",
+    "counterexample": "Authorize spending using a balance from a stale cache."
   },
   {
     "pattern": "Feature Toggle",
@@ -743,13 +743,13 @@
     "source": "https://java-design-patterns.com/patterns/feature-toggle/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/TopologyTests.cs",
     "scope": "modelo-local",
-    "limits": "Caso de estudo isolado em memória.",
+    "limits": "Isolated in-memory case study.",
     "implementation": "lessons/Pix.Lessons.Operations/Topology.cs",
     "test": "Pix.Lessons.Operations.Tests.TopologyTests.Pin_assignment_for_a_payment_across_percentage_changes",
-    "capability": "Operação e topologia",
-    "modality": "Candidata à referência",
-    "scenario": "Ativar uma projeção de extrato por coorte estável e comparar respostas antes da promoção.",
-    "counterexample": "Alternar a implementação no meio de uma mesma operação financeira."
+    "capability": "Operations and topology",
+    "modality": "Reference candidate",
+    "scenario": "Enable a statement projection by stable cohort and compare responses before promotion.",
+    "counterexample": "Switch implementations midway through the same financial operation."
   },
   {
     "pattern": "Health Check",
@@ -759,13 +759,13 @@
     "source": "https://java-design-patterns.com/patterns/health-check/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/TopologyTests.cs",
     "scope": "modelo-local",
-    "limits": "Caso de estudo isolado em memória.",
+    "limits": "Isolated in-memory case study.",
     "implementation": "lessons/Pix.Lessons.Operations/Topology.cs",
     "test": "Pix.Lessons.Operations.Tests.TopologyTests.Outbox_can_accept_writes_during_an_isolated_broker_outage",
-    "capability": "Operação e topologia",
-    "modality": "Candidata à referência",
-    "scenario": "Distinguir prontidão e vivacidade da API e observar o efeito da indisponibilidade do broker.",
-    "counterexample": "Derrubar a API em loop mesmo quando a outbox aceita novas gravações."
+    "capability": "Operations and topology",
+    "modality": "Reference candidate",
+    "scenario": "Distinguish API readiness from liveness and observe the effect of broker unavailability.",
+    "counterexample": "Restart the API in a loop even while the outbox accepts new writes."
   },
   {
     "pattern": "Leader Election",
@@ -775,13 +775,13 @@
     "source": "https://java-design-patterns.com/patterns/leader-election/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/TopologyTests.cs",
     "scope": "relogio-logico",
-    "limits": "Lease e escrita com fencing em armazenamento em memória e relógio controlado.",
+    "limits": "Lease and fenced writes in memory with a controlled clock.",
     "implementation": "lessons/Pix.Lessons.Operations/Topology.cs",
     "test": "Pix.Lessons.Operations.Tests.TopologyTests.Former_leader_cannot_overwrite_the_new_cursor",
-    "capability": "Operação e topologia",
-    "modality": "Experimento isolado",
-    "scenario": "Tomar a liderança de um conciliador após pausa e impedir escritas do líder antigo com token validado no armazenamento.",
-    "counterexample": "Aceitar a escrita de quem já perdeu a concessão."
+    "capability": "Operations and topology",
+    "modality": "Isolated experiment",
+    "scenario": "Take over reconciliation leadership after a pause and block the old leader's writes with a token validated in storage.",
+    "counterexample": "Accept a write from someone who has lost the lease."
   },
   {
     "pattern": "Microservices API Gateway",
@@ -791,13 +791,13 @@
     "source": "https://java-design-patterns.com/patterns/microservices-api-gateway/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/TopologyTests.cs",
     "scope": "componente-http",
-    "limits": "Encaminhamento em memória de requisições HTTP e seus headers.",
+    "limits": "In-memory forwarding of HTTP requests and headers.",
     "implementation": "lessons/Pix.Lessons.Operations/Topology.cs",
     "test": "Pix.Lessons.Operations.Tests.TopologyTests.Gateway_preserves_identity_when_routing_an_initiation",
-    "capability": "Operação e topologia",
-    "modality": "Variante do caso de uso",
-    "scenario": "Rotear pagamentos e comprovantes no gateway preservando correlação e chave de idempotência.",
-    "counterexample": "Gerar outra chave ao encaminhar uma mesma iniciação."
+    "capability": "Operations and topology",
+    "modality": "Use case variant",
+    "scenario": "Route payments and receipts through the gateway while preserving correlation and the idempotency key.",
+    "counterexample": "Generate another key when forwarding the same initiation."
   },
   {
     "pattern": "Microservices Distributed Tracing",
@@ -807,13 +807,13 @@
     "source": "https://java-design-patterns.com/patterns/microservices-distributed-tracing/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/TopologyTests.cs",
     "scope": "runtime-local",
-    "limits": "Usa Activity W3C real. Não depende de coletor, broker ou transporte de rede.",
+    "limits": "Uses real W3C Activity. It does not depend on a collector, broker, or network transport.",
     "implementation": "lessons/Pix.Lessons.Operations/Topology.cs",
     "test": "Pix.Lessons.Operations.Tests.TopologyTests.Two_broker_deliveries_link_back_to_the_publication",
-    "capability": "Operação e topologia",
-    "modality": "Candidata à referência",
-    "scenario": "Propagar contexto entre API, relay e worker com vínculos entre publicação e consumo.",
-    "counterexample": "Criar traces desconexos que impedem localizar o evento reentregue."
+    "capability": "Operations and topology",
+    "modality": "Reference candidate",
+    "scenario": "Propagate context between API, relay, and worker with links between publication and consumption.",
+    "counterexample": "Create disconnected traces that prevent locating the redelivered event."
   },
   {
     "pattern": "Microservices Log Aggregation",
@@ -823,13 +823,13 @@
     "source": "https://java-design-patterns.com/patterns/microservices-log-aggregation/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/TopologyTests.cs",
     "scope": "modelo-local",
-    "limits": "Filtra eventos sintéticos correlacionados. Não sobe agregador de logs.",
+    "limits": "Filters correlated synthetic events. It does not start a log aggregator.",
     "implementation": "lessons/Pix.Lessons.Operations/Topology.cs",
     "test": "Pix.Lessons.Operations.Tests.TopologyTests.Concurrent_payments_with_identical_times_have_separate_histories",
-    "capability": "Operação e topologia",
-    "modality": "Candidata à referência",
-    "scenario": "Reconstruir uma linha do tempo por identidade de pagamento sem registrar dados pessoais.",
-    "counterexample": "Usar só timestamp para unir logs de pagamentos concorrentes."
+    "capability": "Operations and topology",
+    "modality": "Reference candidate",
+    "scenario": "Reconstruct a timeline by payment identity without logging personal data.",
+    "counterexample": "Use only timestamps to join logs of concurrent payments."
   },
   {
     "pattern": "Microservices Pattern - Self-Registration",
@@ -839,13 +839,13 @@
     "source": "https://java-design-patterns.com/patterns/microservices-self-registration/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/TopologyTests.cs",
     "scope": "relogio-logico",
-    "limits": "Cadastro e descoberta de workers com vencimento em memória.",
+    "limits": "In-memory registration and discovery of expiring workers.",
     "implementation": "lessons/Pix.Lessons.Operations/Topology.cs",
     "test": "Pix.Lessons.Operations.Tests.TopologyTests.Only_workers_that_renewed_their_lease_remain_discoverable",
-    "capability": "Operação e topologia",
-    "modality": "Experimento isolado",
-    "scenario": "Registrar workers temporários de consulta e retirar registros expirados.",
-    "counterexample": "Continuar enviando consultas a instâncias que já terminaram."
+    "capability": "Operations and topology",
+    "modality": "Isolated experiment",
+    "scenario": "Register temporary lookup workers and remove expired registrations.",
+    "counterexample": "Continue sending lookups to instances that have already stopped."
   },
   {
     "pattern": "Registry",
@@ -855,13 +855,13 @@
     "source": "https://java-design-patterns.com/patterns/registry/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/TopologyTests.cs",
     "scope": "modelo-local",
-    "limits": "Caso de estudo isolado em memória.",
+    "limits": "Isolated in-memory case study.",
     "implementation": "lessons/Pix.Lessons.Operations/Topology.cs",
     "test": "Pix.Lessons.Operations.Tests.TopologyTests.Adapter_collision_and_missing_key_are_observable",
-    "capability": "Operação e topologia",
-    "modality": "Variante do caso de uso",
-    "scenario": "Registrar adaptadores de participante por chave e testar colisão e ausência.",
-    "counterexample": "Escolher o último registro duplicado silenciosamente."
+    "capability": "Operations and topology",
+    "modality": "Use case variant",
+    "scenario": "Register participant adapters by key and test collisions and missing entries.",
+    "counterexample": "Silently choose the last duplicate registration."
   },
   {
     "pattern": "Sharding",
@@ -871,13 +871,13 @@
     "source": "https://java-design-patterns.com/patterns/sharding/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/TopologyTests.cs",
     "scope": "modelo-local",
-    "limits": "Partições são estruturas em memória. Não exercita bancos distribuídos nem migração online.",
+    "limits": "Partitions are in-memory structures. Distributed databases and online migration are not exercised.",
     "implementation": "lessons/Pix.Lessons.Operations/Topology.cs",
     "test": "Pix.Lessons.Operations.Tests.TopologyTests.Repeated_amounts_spread_across_account_partitions",
-    "capability": "Operação e topologia",
-    "modality": "Experimento isolado",
-    "scenario": "Particionar extratos por conta e demonstrar o custo de conciliar dois participantes ou reparticionar.",
-    "counterexample": "Escolher uma partição por valor e concentrar transferências populares."
+    "capability": "Operations and topology",
+    "modality": "Isolated experiment",
+    "scenario": "Partition statements by account and demonstrate the cost of reconciling two participants or repartitioning.",
+    "counterexample": "Choose a partition by amount and concentrate popular transfers."
   },
   {
     "pattern": "Strangler",
@@ -887,13 +887,13 @@
     "source": "https://java-design-patterns.com/patterns/strangler/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/TopologyTests.cs",
     "scope": "modelo-local",
-    "limits": "Leituras em sombra em memória; as escritas duplicadas são o contraste.",
+    "limits": "In-memory shadow reads; duplicate writes provide the contrast.",
     "implementation": "lessons/Pix.Lessons.Operations/Topology.cs",
     "test": "Pix.Lessons.Operations.Tests.TopologyTests.Shadow_reads_detect_disagreement_without_replaying_money_movement",
-    "capability": "Operação e topologia",
-    "modality": "Variante do caso de uso",
-    "scenario": "Substituir gradualmente a consulta de comprovantes comparando as duas leituras.",
-    "counterexample": "Duplicar a escrita de pagamentos para validar a migração."
+    "capability": "Operations and topology",
+    "modality": "Use case variant",
+    "scenario": "Gradually replace receipt lookup while comparing both reads.",
+    "counterexample": "Duplicate payment writes to validate the migration."
   },
   {
     "pattern": "Arrange/Act/Assert",
@@ -903,13 +903,13 @@
     "source": "https://java-design-patterns.com/patterns/arrange-act-assert/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/CompositionTests.cs",
     "scope": "modelo-local",
-    "limits": "Caso de estudo isolado em memória.",
+    "limits": "Isolated in-memory case study.",
     "implementation": "lessons/Pix.Lessons.Operations/Composition.cs",
     "test": "Pix.Lessons.Operations.Tests.CompositionTests.Isolate_duplicate_input_from_an_unrelated_network_failure",
-    "capability": "Princípios e composição em C#",
-    "modality": "Candidata à referência",
-    "scenario": "Nomear preparo, falha injetada e asserção de um Pix duplicado numa fixture de xUnit.",
-    "counterexample": "Misturar várias falhas de transporte e inferir uma causa única."
+    "capability": "Principles and composition in C#",
+    "modality": "Reference candidate",
+    "scenario": "Name setup, injected failure, and assertion for a duplicate Pix in an xUnit fixture.",
+    "counterexample": "Mix several transport failures and infer a single cause."
   },
   {
     "pattern": "Clean Architecture",
@@ -919,13 +919,13 @@
     "source": "https://java-design-patterns.com/patterns/clean-architecture/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/CompositionTests.cs",
     "scope": "design-em-csharp",
-    "limits": "Testa assinatura do núcleo e regra isolada; não equivale a analisar todas as dependências do PSP.",
+    "limits": "Tests the core signature and an isolated rule; it does not analyze all PSP dependencies.",
     "implementation": "lessons/Pix.Lessons.Operations/Composition.cs",
     "test": "Pix.Lessons.Operations.Tests.CompositionTests.Monetary_rule_has_no_http_or_persistence_parameter",
-    "capability": "Princípios e composição em C#",
-    "modality": "Experimento isolado",
-    "scenario": "Impedir em teste de arquitetura que regras de saldo dependam de ASP.NET ou do ORM.",
-    "counterexample": "Passar entidades HTTP ao núcleo financeiro."
+    "capability": "Principles and composition in C#",
+    "modality": "Isolated experiment",
+    "scenario": "Enforce in an architecture test that balance rules do not depend on ASP.NET or the ORM.",
+    "counterexample": "Pass HTTP entities into the financial core."
   },
   {
     "pattern": "Delegation",
@@ -935,13 +935,13 @@
     "source": "https://java-design-patterns.com/patterns/delegation/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/CompositionTests.cs",
     "scope": "modelo-local",
-    "limits": "Caso de estudo isolado em memória.",
+    "limits": "Isolated in-memory case study.",
     "implementation": "lessons/Pix.Lessons.Operations/Composition.cs",
     "test": "Pix.Lessons.Operations.Tests.CompositionTests.Channels_delegate_key_normalization_to_one_type",
-    "capability": "Princípios e composição em C#",
-    "modality": "Experimento isolado",
-    "scenario": "Delegar a normalização ao tipo de chave e testar todos os pontos de entrada.",
-    "counterexample": "Copiar a normalização em cada adaptador."
+    "capability": "Principles and composition in C#",
+    "modality": "Isolated experiment",
+    "scenario": "Delegate normalization to the key type and test every entry point.",
+    "counterexample": "Copy normalization into every adapter."
   },
   {
     "pattern": "Dependency Injection",
@@ -951,13 +951,13 @@
     "source": "https://java-design-patterns.com/patterns/dependency-injection/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/CompositionTests.cs",
     "scope": "modelo-local",
-    "limits": "Caso de estudo isolado em memória.",
+    "limits": "Isolated in-memory case study.",
     "implementation": "lessons/Pix.Lessons.Operations/Composition.cs",
     "test": "Pix.Lessons.Operations.Tests.CompositionTests.Clock_and_balance_source_are_configurable_for_replay",
-    "capability": "Princípios e composição em C#",
-    "modality": "Candidata à referência",
-    "scenario": "Injetar relógio, repositório e transporte na composição e repetir a mesma janela de falha.",
-    "counterexample": "Criar dependências reais dentro da regra de reserva."
+    "capability": "Principles and composition in C#",
+    "modality": "Reference candidate",
+    "scenario": "Inject clock, repository, and transport during composition and repeat the same failure window.",
+    "counterexample": "Create real dependencies inside the reservation rule."
   },
   {
     "pattern": "Execute Around",
@@ -967,13 +967,13 @@
     "source": "https://java-design-patterns.com/patterns/execute-around/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/CompositionTests.cs",
     "scope": "modelo-local",
-    "limits": "Caso de estudo isolado em memória.",
+    "limits": "Isolated in-memory case study.",
     "implementation": "lessons/Pix.Lessons.Operations/Composition.cs",
     "test": "Pix.Lessons.Operations.Tests.CompositionTests.Scope_releases_reader_on_parse_error",
-    "capability": "Princípios e composição em C#",
-    "modality": "Experimento isolado",
-    "scenario": "Envolver aquisição e liberação de recursos numa execução e lançar erro no meio da conciliação.",
-    "counterexample": "Manter conexão aberta depois de exceção."
+    "capability": "Principles and composition in C#",
+    "modality": "Isolated experiment",
+    "scenario": "Wrap resource acquisition and release around execution and throw an error midway through reconciliation.",
+    "counterexample": "Leave a connection open after an exception."
   },
   {
     "pattern": "Hexagonal Architecture",
@@ -983,13 +983,13 @@
     "source": "https://java-design-patterns.com/patterns/hexagonal-architecture/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/CompositionTests.cs",
     "scope": "componente-http",
-    "limits": "HttpClient real com HttpMessageHandler controlado; o transporte externo é dispensado para testar o contrato da porta.",
+    "limits": "Real HttpClient with a controlled HttpMessageHandler; external transport is omitted to test the port contract.",
     "implementation": "lessons/Pix.Lessons.Operations/Composition.cs",
     "test": "Pix.Lessons.Operations.Tests.CompositionTests.Both_lookup_adapters_pass_the_same_status_contract",
-    "capability": "Princípios e composição em C#",
-    "modality": "Candidata à referência",
-    "scenario": "Rodar a mesma porta de consulta por fixture em memória e adaptador HTTP do simulador.",
-    "counterexample": "Modelar o núcleo a partir do JSON do parceiro."
+    "capability": "Principles and composition in C#",
+    "modality": "Reference candidate",
+    "scenario": "Run the same lookup port through an in-memory fixture and the simulator's HTTP adapter.",
+    "counterexample": "Model the core after the partner's JSON."
   },
   {
     "pattern": "Layered Architecture",
@@ -999,13 +999,13 @@
     "source": "https://java-design-patterns.com/patterns/layered-architecture/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/CompositionTests.cs",
     "scope": "design-em-csharp",
-    "limits": "Exercita o caminho de consulta em camadas e bypass na renderização.",
+    "limits": "Exercises the layered lookup path and a rendering bypass.",
     "implementation": "lessons/Pix.Lessons.Operations/Composition.cs",
     "test": "Pix.Lessons.Operations.Tests.CompositionTests.Presentation_obtains_available_balance_via_read_only_service",
-    "capability": "Princípios e composição em C#",
-    "modality": "Experimento isolado",
-    "scenario": "Comparar o caminho de consulta simples em camadas e contar dependências e mapeamentos.",
-    "counterexample": "Permitir salto da apresentação para a tabela de reservas."
+    "capability": "Principles and composition in C#",
+    "modality": "Isolated experiment",
+    "scenario": "Compare a simple layered lookup path and count dependencies and mappings.",
+    "counterexample": "Allow presentation to bypass directly to the reservations table."
   },
   {
     "pattern": "Marker Interface",
@@ -1015,13 +1015,13 @@
     "source": "https://java-design-patterns.com/patterns/marker-interface/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/CompositionTests.cs",
     "scope": "modelo-local",
-    "limits": "Caso de estudo isolado em memória.",
+    "limits": "Isolated in-memory case study.",
     "implementation": "lessons/Pix.Lessons.Operations/Composition.cs",
     "test": "Pix.Lessons.Operations.Tests.CompositionTests.New_marked_message_still_requires_effect_deduplication",
-    "capability": "Princípios e composição em C#",
-    "modality": "Experimento isolado",
-    "scenario": "Marcar mensagens que admitem redrive e exercitar o comportamento de uma nova mensagem.",
-    "counterexample": "Interpretar a marca como prova suficiente de idempotência financeira."
+    "capability": "Principles and composition in C#",
+    "modality": "Isolated experiment",
+    "scenario": "Mark messages eligible for redrive and exercise the behavior of a new message.",
+    "counterexample": "Treat the marker as sufficient proof of financial idempotency."
   },
   {
     "pattern": "Monolithic Architecture",
@@ -1031,13 +1031,13 @@
     "source": "https://java-design-patterns.com/patterns/monolithic-architecture/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/CompositionTests.cs",
     "scope": "design-em-csharp",
-    "limits": "Composição no mesmo processo; não mede custo de deploy nem latência.",
+    "limits": "Composition in the same process; does not measure deployment cost or latency.",
     "implementation": "lessons/Pix.Lessons.Operations/Composition.cs",
     "test": "Pix.Lessons.Operations.Tests.CompositionTests.Modules_in_one_host_share_an_authoritative_balance_through_its_owner",
-    "capability": "Princípios e composição em C#",
-    "modality": "Candidata à referência",
-    "scenario": "Hospedar módulos de iniciação, saldo e extrato juntos e verificar suas fronteiras.",
-    "counterexample": "Autorizar cada módulo a escrever diretamente nas tabelas dos demais."
+    "capability": "Principles and composition in C#",
+    "modality": "Reference candidate",
+    "scenario": "Host initiation, balance, and statement modules together and verify their boundaries.",
+    "counterexample": "Allow each module to write directly to the others' tables."
   },
   {
     "pattern": "Monostate",
@@ -1047,13 +1047,13 @@
     "source": "https://java-design-patterns.com/patterns/monostate/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/CompositionTests.cs",
     "scope": "modelo-local",
-    "limits": "Caso de estudo isolado em memória.",
+    "limits": "Isolated in-memory case study.",
     "implementation": "lessons/Pix.Lessons.Operations/Composition.cs",
     "test": "Pix.Lessons.Operations.Tests.CompositionTests.Two_objects_with_static_fields_leak_configuration",
-    "capability": "Princípios e composição em C#",
-    "modality": "Contraste dirigido",
-    "scenario": "Executar dois cenários com configurações de participante distintas no mesmo processo.",
-    "counterexample": "Compartilhar campos estáticos entre objetos aparentemente independentes."
+    "capability": "Principles and composition in C#",
+    "modality": "Directed contrast",
+    "scenario": "Run two scenarios with different participant configurations in the same process.",
+    "counterexample": "Share static fields among apparently independent objects."
   },
   {
     "pattern": "Multiton",
@@ -1063,13 +1063,13 @@
     "source": "https://java-design-patterns.com/patterns/multiton/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/CompositionTests.cs",
     "scope": "modelo-local",
-    "limits": "Caso de estudo isolado em memória.",
+    "limits": "Isolated in-memory case study.",
     "implementation": "lessons/Pix.Lessons.Operations/Composition.cs",
     "test": "Pix.Lessons.Operations.Tests.CompositionTests.Clients_are_reused_per_participant_and_old_keys_evicted",
-    "capability": "Princípios e composição em C#",
-    "modality": "Experimento isolado",
-    "scenario": "Estudar instâncias por participante com expiração e medir cardinalidade do registro.",
-    "counterexample": "Manter uma instância eterna para cada identificador recebido."
+    "capability": "Principles and composition in C#",
+    "modality": "Isolated experiment",
+    "scenario": "Study per-participant instances with expiration and measure registry cardinality.",
+    "counterexample": "Keep an eternal instance for every received identifier."
   },
   {
     "pattern": "Mute Idiom",
@@ -1079,13 +1079,13 @@
     "source": "https://java-design-patterns.com/patterns/mute-idiom/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/CompositionTests.cs",
     "scope": "modelo-local",
-    "limits": "Caso de estudo isolado em memória.",
+    "limits": "Isolated in-memory case study.",
     "implementation": "lessons/Pix.Lessons.Operations/Composition.cs",
     "test": "Pix.Lessons.Operations.Tests.CompositionTests.Optional_delivery_failure_is_observable_and_financial_failure_propagates",
-    "capability": "Princípios e composição em C#",
-    "modality": "Contraste dirigido",
-    "scenario": "Comparar o tratamento de falha num aviso opcional e no lançamento financeiro.",
-    "counterexample": "Suprimir indiscriminadamente as exceções de persistência."
+    "capability": "Principles and composition in C#",
+    "modality": "Directed contrast",
+    "scenario": "Compare failure handling in an optional notification and a financial entry.",
+    "counterexample": "Indiscriminately suppress persistence exceptions."
   },
   {
     "pattern": "Object Mother",
@@ -1095,13 +1095,13 @@
     "source": "https://java-design-patterns.com/patterns/object-mother/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/CompositionTests.cs",
     "scope": "modelo-local",
-    "limits": "Caso de estudo isolado em memória.",
+    "limits": "Isolated in-memory case study.",
     "implementation": "lessons/Pix.Lessons.Operations/Composition.cs",
     "test": "Pix.Lessons.Operations.Tests.CompositionTests.Two_pending_fixtures_have_independent_balances",
-    "capability": "Princípios e composição em C#",
-    "modality": "Variante do caso de uso",
-    "scenario": "Criar fixtures legíveis para Pix aceito, rejeitado e em conciliação e verificar independência.",
-    "counterexample": "Reutilizar a mesma conta mutável em testes paralelos."
+    "capability": "Principles and composition in C#",
+    "modality": "Use case variant",
+    "scenario": "Create readable fixtures for accepted, rejected, and reconciling Pix payments and verify independence.",
+    "counterexample": "Reuse the same mutable account in parallel tests."
   },
   {
     "pattern": "Onion Architecture",
@@ -1111,13 +1111,13 @@
     "source": "https://java-design-patterns.com/patterns/onion-architecture/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/CompositionTests.cs",
     "scope": "design-em-csharp",
-    "limits": "Inspeciona o contrato do repositório e executa o caso de uso com adaptador em memória.",
+    "limits": "Inspects the repository contract and runs the use case with an in-memory adapter.",
     "implementation": "lessons/Pix.Lessons.Operations/Composition.cs",
     "test": "Pix.Lessons.Operations.Tests.CompositionTests.Reservation_runs_with_an_in_memory_adapter_and_domain_types",
-    "capability": "Princípios e composição em C#",
-    "modality": "Experimento isolado",
-    "scenario": "Testar se o caso de uso de reserva continua executável ao substituir toda a camada externa por doubles.",
-    "counterexample": "Colocar tipos do ORM no contrato mais interno e exigir banco no teste da regra."
+    "capability": "Principles and composition in C#",
+    "modality": "Isolated experiment",
+    "scenario": "Test whether the reservation use case remains executable when the entire outer layer is replaced by doubles.",
+    "counterexample": "Put ORM types in the innermost contract and require a database in the rule test."
   },
   {
     "pattern": "Resource Acquisition Is Initialization (RAII)",
@@ -1127,13 +1127,13 @@
     "source": "https://java-design-patterns.com/patterns/resource-acquisition-is-initialization/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/CompositionTests.cs",
     "scope": "runtime-local",
-    "limits": "Recurso IAsyncDisposable instrumentado; teste injeta cancelamento.",
+    "limits": "Instrumented IAsyncDisposable resource; the test injects cancellation.",
     "implementation": "lessons/Pix.Lessons.Operations/Composition.cs",
     "test": "Pix.Lessons.Operations.Tests.CompositionTests.Cancellation_disposes_the_owned_stream",
-    "capability": "Princípios e composição em C#",
-    "modality": "Experimento isolado",
-    "scenario": "Usar using/await using para fechar recursos de streaming do extrato após cancelamento.",
-    "counterexample": "Deixar leitores abertos quando o operador cancela."
+    "capability": "Principles and composition in C#",
+    "modality": "Isolated experiment",
+    "scenario": "Use using/await using to close statement streaming resources after cancellation.",
+    "counterexample": "Leave readers open when the operator cancels."
   },
   {
     "pattern": "Servant",
@@ -1143,13 +1143,13 @@
     "source": "https://java-design-patterns.com/patterns/servant/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/CompositionTests.cs",
     "scope": "modelo-local",
-    "limits": "Caso de estudo isolado em memória.",
+    "limits": "Isolated in-memory case study.",
     "implementation": "lessons/Pix.Lessons.Operations/Composition.cs",
     "test": "Pix.Lessons.Operations.Tests.CompositionTests.One_masking_servant_formats_two_receipt_types_without_modifying_finances",
-    "capability": "Princípios e composição em C#",
-    "modality": "Experimento isolado",
-    "scenario": "Reutilizar um formatador de identificação mascarada em recibos de tipos distintos.",
-    "counterexample": "Empurrar mutação de saldo para um utilitário sem dono."
+    "capability": "Principles and composition in C#",
+    "modality": "Isolated experiment",
+    "scenario": "Reuse a masked identifier formatter across different receipt types.",
+    "counterexample": "Push balance mutation into an ownerless utility."
   },
   {
     "pattern": "Service Layer",
@@ -1159,13 +1159,13 @@
     "source": "https://java-design-patterns.com/patterns/service-layer/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/CompositionTests.cs",
     "scope": "modelo-local",
-    "limits": "Caso de estudo isolado em memória.",
+    "limits": "Isolated in-memory case study.",
     "implementation": "lessons/Pix.Lessons.Operations/Composition.cs",
     "test": "Pix.Lessons.Operations.Tests.CompositionTests.Initiation_enforces_immutable_intent_and_lookup_has_no_money_effect",
-    "capability": "Princípios e composição em C#",
-    "modality": "Candidata à referência",
-    "scenario": "Coordenar iniciação com transação local e porta externa através de casos de uso explícitos.",
-    "counterexample": "Acumular consulta, apresentação e persistência numa classe universal."
+    "capability": "Principles and composition in C#",
+    "modality": "Reference candidate",
+    "scenario": "Coordinate initiation with a local transaction and external port through explicit use cases.",
+    "counterexample": "Accumulate lookup, presentation, and persistence in one universal class."
   },
   {
     "pattern": "Service Locator",
@@ -1175,13 +1175,13 @@
     "source": "https://java-design-patterns.com/patterns/service-locator/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/CompositionTests.cs",
     "scope": "modelo-local",
-    "limits": "Caso de estudo isolado em memória.",
+    "limits": "Isolated in-memory case study.",
     "implementation": "lessons/Pix.Lessons.Operations/Composition.cs",
     "test": "Pix.Lessons.Operations.Tests.CompositionTests.Missing_runtime_registration_surfaces_during_resolution",
-    "capability": "Princípios e composição em C#",
-    "modality": "Contraste dirigido",
-    "scenario": "Comparar resolução por localizador e por construtor ao trocar o repositório num teste.",
-    "counterexample": "Descobrir a dependência de saldo só em tempo de execução."
+    "capability": "Principles and composition in C#",
+    "modality": "Directed contrast",
+    "scenario": "Compare service locator and constructor resolution when replacing the repository in a test.",
+    "counterexample": "Discover the balance dependency only at runtime."
   },
   {
     "pattern": "Singleton",
@@ -1191,13 +1191,13 @@
     "source": "https://java-design-patterns.com/patterns/singleton/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/CompositionTests.cs",
     "scope": "modelo-local",
-    "limits": "A nova coleção representa uma nova instância de host após reinício.",
+    "limits": "The new collection represents a new host instance after restart.",
     "implementation": "lessons/Pix.Lessons.Operations/Composition.cs",
     "test": "Pix.Lessons.Operations.Tests.CompositionTests.Shared_codebook_is_immutable_but_process_dedup_disappears_on_restart",
-    "capability": "Princípios e composição em C#",
-    "modality": "Experimento isolado",
-    "scenario": "Comparar um catálogo imutável de códigos com estado global na deduplicação e reiniciar o host.",
-    "counterexample": "Usar singleton em memória como histórico durável de efeitos."
+    "capability": "Principles and composition in C#",
+    "modality": "Isolated experiment",
+    "scenario": "Compare an immutable code catalog with global deduplication state and restart the host.",
+    "counterexample": "Use an in-memory singleton as durable effect history."
   },
   {
     "pattern": "Subclass Sandbox",
@@ -1207,13 +1207,13 @@
     "source": "https://java-design-patterns.com/patterns/subclass-sandbox/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/CompositionTests.cs",
     "scope": "modelo-local",
-    "limits": "Caso de estudo isolado em memória.",
+    "limits": "Isolated in-memory case study.",
     "implementation": "lessons/Pix.Lessons.Operations/Composition.cs",
     "test": "Pix.Lessons.Operations.Tests.CompositionTests.Simulated_partner_can_emit_outcomes_without_access_to_psp_ledger",
-    "capability": "Princípios e composição em C#",
-    "modality": "Experimento isolado",
-    "scenario": "Oferecer primitivas limitadas para variações do comportamento do participante simulado.",
-    "counterexample": "Permitir que a subclasse altere diretamente o razão do PSP."
+    "capability": "Principles and composition in C#",
+    "modality": "Isolated experiment",
+    "scenario": "Offer limited primitives for variations in simulated participant behavior.",
+    "counterexample": "Let the subclass modify the PSP ledger directly."
   },
   {
     "pattern": "Trampoline",
@@ -1223,13 +1223,13 @@
     "source": "https://java-design-patterns.com/patterns/trampoline/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/CompositionTests.cs",
     "scope": "estrutura-de-dados",
-    "limits": "O contador limitado evita provocar stack overflow no processo da suíte.",
+    "limits": "The bounded counter avoids causing a stack overflow in the test suite process.",
     "implementation": "lessons/Pix.Lessons.Operations/Composition.cs",
     "test": "Pix.Lessons.Operations.Tests.CompositionTests.Long_reference_chain_finishes_with_constant_call_stack_and_detects_cycle",
-    "capability": "Princípios e composição em C#",
-    "modality": "Experimento isolado",
-    "scenario": "Percorrer uma longa cadeia sintética de referências de conciliação sem estourar a pilha.",
-    "counterexample": "Usar recursão sem limite nem detecção de ciclos."
+    "capability": "Principles and composition in C#",
+    "modality": "Isolated experiment",
+    "scenario": "Traverse a long synthetic chain of reconciliation references without overflowing the stack.",
+    "counterexample": "Use unbounded recursion without cycle detection."
   },
   {
     "pattern": "Twin",
@@ -1239,13 +1239,13 @@
     "source": "https://java-design-patterns.com/patterns/twin/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/CompositionTests.cs",
     "scope": "modelo-local",
-    "limits": "Caso de estudo isolado em memória.",
+    "limits": "Isolated in-memory case study.",
     "implementation": "lessons/Pix.Lessons.Operations/Composition.cs",
     "test": "Pix.Lessons.Operations.Tests.CompositionTests.Reader_and_exporter_share_one_source_of_receipt_status",
-    "capability": "Princípios e composição em C#",
-    "modality": "Experimento isolado",
-    "scenario": "Dividir por composição um adaptador experimental de comprovante com duas capacidades e comparar a alternativa simples.",
-    "counterexample": "Manter dois objetos gêmeos com estado de pagamento divergente."
+    "capability": "Principles and composition in C#",
+    "modality": "Isolated experiment",
+    "scenario": "Split an experimental receipt adapter with two capabilities through composition and compare the simple alternative.",
+    "counterexample": "Keep two twin objects with divergent payment state."
   },
   {
     "pattern": "Backends For Frontends",
@@ -1255,13 +1255,13 @@
     "source": "https://java-design-patterns.com/patterns/backends-for-frontends/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/PortalTests.cs",
     "scope": "apresentacao",
-    "limits": "Componente de apresentação executado em memória. Sem E2E de navegador.",
+    "limits": "In-memory presentation component. No browser E2E.",
     "implementation": "lessons/Pix.Lessons.Operations/Portal.cs",
     "test": "Pix.Lessons.Operations.Tests.PortalTests.Payer_and_operator_share_the_same_authoritative_payment_status",
-    "capability": "Portal do pagador e da conciliação",
-    "modality": "Experimento isolado",
-    "scenario": "Oferecer ao app a visão resumida e ao operador a visão de conciliação com os mesmos estados financeiros.",
-    "counterexample": "Reimplementar a decisão de liquidação em cada backend."
+    "capability": "Payer and reconciliation portal",
+    "modality": "Isolated experiment",
+    "scenario": "Offer the app a summary view and the operator a reconciliation view with the same financial states.",
+    "counterexample": "Reimplement the settlement decision in each backend."
   },
   {
     "pattern": "Bloc",
@@ -1271,13 +1271,13 @@
     "source": "https://java-design-patterns.com/patterns/bloc/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/PortalTests.cs",
     "scope": "apresentacao",
-    "limits": "Componente de apresentação executado em memória. Sem E2E de navegador.",
+    "limits": "In-memory presentation component. No browser E2E.",
     "implementation": "lessons/Pix.Lessons.Operations/Portal.cs",
     "test": "Pix.Lessons.Operations.Tests.PortalTests.Double_click_keeps_intent_until_confirmation",
-    "capability": "Portal do pagador e da conciliação",
-    "modality": "Experimento isolado",
-    "scenario": "Reduzir eventos da tela de Pix a estados de edição, envio e acompanhamento com sequência reproduzível.",
-    "counterexample": "Permitir que um clique repetido regenere a intenção em voo."
+    "capability": "Payer and reconciliation portal",
+    "modality": "Isolated experiment",
+    "scenario": "Reduce Pix screen events to editing, submission, and tracking states with a reproducible sequence.",
+    "counterexample": "Let a repeated click regenerate the in-flight intent."
   },
   {
     "pattern": "Client Session",
@@ -1287,13 +1287,13 @@
     "source": "https://java-design-patterns.com/patterns/client-session/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/PortalTests.cs",
     "scope": "apresentacao",
-    "limits": "Componente de apresentação executado em memória. Sem E2E de navegador.",
+    "limits": "In-memory presentation component. No browser E2E.",
     "implementation": "lessons/Pix.Lessons.Operations/Portal.cs",
     "test": "Pix.Lessons.Operations.Tests.PortalTests.Browser_draft_must_be_revalidated_against_server_balance",
-    "capability": "Portal do pagador e da conciliação",
-    "modality": "Experimento isolado",
-    "scenario": "Persistir no cliente um rascunho sintético e revalidar os campos no servidor.",
-    "counterexample": "Aceitar saldo ou autorização fornecidos pelo navegador."
+    "capability": "Payer and reconciliation portal",
+    "modality": "Isolated experiment",
+    "scenario": "Persist a synthetic draft on the client and revalidate fields on the server.",
+    "counterexample": "Accept balance or authorization supplied by the browser."
   },
   {
     "pattern": "Composite View",
@@ -1303,13 +1303,13 @@
     "source": "https://java-design-patterns.com/patterns/composite-view/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/PortalTests.cs",
     "scope": "apresentacao",
-    "limits": "Componente de apresentação executado em memória. Sem E2E de navegador.",
+    "limits": "In-memory presentation component. No browser E2E.",
     "implementation": "lessons/Pix.Lessons.Operations/Portal.cs",
     "test": "Pix.Lessons.Operations.Tests.PortalTests.Receipt_survives_timeline_failure_as_a_distinct_section",
-    "capability": "Portal do pagador e da conciliação",
-    "modality": "Experimento isolado",
-    "scenario": "Compor comprovante e linha do tempo e indicar seção ainda indisponível.",
-    "counterexample": "Ocultar a confirmação já existente quando falhar uma seção secundária."
+    "capability": "Payer and reconciliation portal",
+    "modality": "Isolated experiment",
+    "scenario": "Compose receipt and timeline and indicate a section that is still unavailable.",
+    "counterexample": "Hide an existing confirmation when a secondary section fails."
   },
   {
     "pattern": "Flux",
@@ -1319,13 +1319,13 @@
     "source": "https://java-design-patterns.com/patterns/flux/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/PortalTests.cs",
     "scope": "apresentacao",
-    "limits": "Componente de apresentação executado em memória. Sem E2E de navegador.",
+    "limits": "In-memory presentation component. No browser E2E.",
     "implementation": "lessons/Pix.Lessons.Operations/Portal.cs",
     "test": "Pix.Lessons.Operations.Tests.PortalTests.Logged_actions_replay_the_same_state_after_late_arrival",
-    "capability": "Portal do pagador e da conciliação",
-    "modality": "Experimento isolado",
-    "scenario": "Registrar ações do painel e reconstruir a sequência visual de um retorno tardio.",
-    "counterexample": "Permitir mutações diretas no estado vistas apenas por um componente."
+    "capability": "Payer and reconciliation portal",
+    "modality": "Isolated experiment",
+    "scenario": "Record dashboard actions and reconstruct the visual sequence of a late response.",
+    "counterexample": "Allow direct state mutations visible to only one component."
   },
   {
     "pattern": "Front Controller",
@@ -1335,13 +1335,13 @@
     "source": "https://java-design-patterns.com/patterns/front-controller/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/PortalTests.cs",
     "scope": "apresentacao",
-    "limits": "Componente de apresentação executado em memória. Sem E2E de navegador.",
+    "limits": "In-memory presentation component. No browser E2E.",
     "implementation": "lessons/Pix.Lessons.Operations/Portal.cs",
     "test": "Pix.Lessons.Operations.Tests.PortalTests.Unmapped_routes_are_explicit_and_domain_rules_are_delegated",
-    "capability": "Portal do pagador e da conciliação",
-    "modality": "Variante do caso de uso",
-    "scenario": "Centralizar o despacho das rotas do portal e testar recurso inexistente.",
-    "counterexample": "Encerrar no controle central as regras de devolução."
+    "capability": "Payer and reconciliation portal",
+    "modality": "Use case variant",
+    "scenario": "Centralize portal route dispatch and test a nonexistent resource.",
+    "counterexample": "Put refund rules in the central controller."
   },
   {
     "pattern": "Intercepting Filter",
@@ -1351,13 +1351,13 @@
     "source": "https://java-design-patterns.com/patterns/intercepting-filter/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/PortalTests.cs",
     "scope": "apresentacao",
-    "limits": "Componente de apresentação executado em memória. Sem E2E de navegador.",
+    "limits": "In-memory presentation component. No browser E2E.",
     "implementation": "lessons/Pix.Lessons.Operations/Portal.cs",
     "test": "Pix.Lessons.Operations.Tests.PortalTests.Log_receives_redacted_data_even_when_handler_fails",
-    "capability": "Portal do pagador e da conciliação",
-    "modality": "Candidata à referência",
-    "scenario": "Encadear correlação e mascaramento e verificar a ordem em respostas de erro.",
-    "counterexample": "Registrar o payload original antes de aplicar o mascaramento."
+    "capability": "Payer and reconciliation portal",
+    "modality": "Reference candidate",
+    "scenario": "Chain correlation and masking and check their order in error responses.",
+    "counterexample": "Log the original payload before applying masking."
   },
   {
     "pattern": "Microservices Aggregator",
@@ -1367,13 +1367,13 @@
     "source": "https://java-design-patterns.com/patterns/microservices-aggregrator/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/PortalTests.cs",
     "scope": "apresentacao",
-    "limits": "Componente de apresentação executado em memória. Sem E2E de navegador.",
+    "limits": "In-memory presentation component. No browser E2E.",
     "implementation": "lessons/Pix.Lessons.Operations/Portal.cs",
     "test": "Pix.Lessons.Operations.Tests.PortalTests.Aggregating_a_failed_notice_does_not_reclassify_the_payment",
-    "capability": "Portal do pagador e da conciliação",
-    "modality": "Variante do caso de uso",
-    "scenario": "Compor pagamento, comprovante e aviso preservando a origem de cada estado.",
-    "counterexample": "Tratar a falha do serviço de avisos como pagamento recusado."
+    "capability": "Payer and reconciliation portal",
+    "modality": "Use case variant",
+    "scenario": "Compose payment, receipt, and notification while preserving the source of each status.",
+    "counterexample": "Treat notification service failure as a rejected payment."
   },
   {
     "pattern": "Microservices Client-Side UI Composition",
@@ -1383,13 +1383,13 @@
     "source": "https://java-design-patterns.com/patterns/microservices-client-side-ui-composition/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/PortalTests.cs",
     "scope": "apresentacao",
-    "limits": "Renderização dos módulos em C# com possível indisponibilidade; sem browser ou JavaScript.",
+    "limits": "C# rendering of modules that may be unavailable, without a browser or JavaScript.",
     "implementation": "lessons/Pix.Lessons.Operations/Portal.cs",
     "test": "Pix.Lessons.Operations.Tests.PortalTests.Independent_portal_modules_mount_when_neighbour_is_unavailable",
-    "capability": "Portal do pagador e da conciliação",
-    "modality": "Experimento isolado",
-    "scenario": "Montar módulos de extrato e suporte no cliente e parar um módulo durante a consulta.",
-    "counterexample": "Fazer o extrato depender do carregamento de todo o painel de suporte."
+    "capability": "Payer and reconciliation portal",
+    "modality": "Isolated experiment",
+    "scenario": "Assemble statement and support modules on the client and stop one module during lookup.",
+    "counterexample": "Make the statement depend on loading the entire support dashboard."
   },
   {
     "pattern": "Model-View-Controller (MVC)",
@@ -1399,13 +1399,13 @@
     "source": "https://java-design-patterns.com/patterns/model-view-controller/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/PortalTests.cs",
     "scope": "apresentacao",
-    "limits": "Componente de apresentação executado em memória. Sem E2E de navegador.",
+    "limits": "In-memory presentation component. No browser E2E.",
     "implementation": "lessons/Pix.Lessons.Operations/Portal.cs",
     "test": "Pix.Lessons.Operations.Tests.PortalTests.Both_receipt_formats_preserve_controller_model_status",
-    "capability": "Portal do pagador e da conciliação",
-    "modality": "Experimento isolado",
-    "scenario": "Apresentar o comprovante em dois formatos sem duplicar a regra de estado do pagamento.",
-    "counterexample": "Calcular o estado terminal na view."
+    "capability": "Payer and reconciliation portal",
+    "modality": "Isolated experiment",
+    "scenario": "Present the receipt in two formats without duplicating the payment status rule.",
+    "counterexample": "Calculate terminal status in the view."
   },
   {
     "pattern": "Model-View-Intent (MVI)",
@@ -1415,13 +1415,13 @@
     "source": "https://java-design-patterns.com/patterns/model-view-intent/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/PortalTests.cs",
     "scope": "apresentacao",
-    "limits": "Componente de apresentação executado em memória. Sem E2E de navegador.",
+    "limits": "In-memory presentation component. No browser E2E.",
     "implementation": "lessons/Pix.Lessons.Operations/Portal.cs",
     "test": "Pix.Lessons.Operations.Tests.PortalTests.Older_reload_cannot_replace_newer_confirmation",
-    "capability": "Portal do pagador e da conciliação",
-    "modality": "Experimento isolado",
-    "scenario": "Reproduzir intenções de atualizar a tela e ignorar respostas antigas fora de ordem.",
-    "counterexample": "Sobrescrever o resultado confirmado com a resposta de uma consulta anterior."
+    "capability": "Payer and reconciliation portal",
+    "modality": "Isolated experiment",
+    "scenario": "Replay screen refresh intents and ignore stale out-of-order responses.",
+    "counterexample": "Overwrite a confirmed result with the response to an earlier lookup."
   },
   {
     "pattern": "Model-View-Presenter (MVP)",
@@ -1431,13 +1431,13 @@
     "source": "https://java-design-patterns.com/patterns/model-view-presenter/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/PortalTests.cs",
     "scope": "apresentacao",
-    "limits": "View fake, sem navegador.",
+    "limits": "Fake view without a browser.",
     "implementation": "lessons/Pix.Lessons.Operations/Portal.cs",
     "test": "Pix.Lessons.Operations.Tests.PortalTests.Presenter_handles_missing_data_without_a_browser",
-    "capability": "Portal do pagador e da conciliação",
-    "modality": "Experimento isolado",
-    "scenario": "Testar o apresentador da conciliação com uma view falsa e casos de ausência de dados.",
-    "counterexample": "Exigir navegador para verificar cada regra de apresentação."
+    "capability": "Payer and reconciliation portal",
+    "modality": "Isolated experiment",
+    "scenario": "Test the reconciliation presenter with a fake view and missing-data cases.",
+    "counterexample": "Require a browser to verify every presentation rule."
   },
   {
     "pattern": "Model-View-ViewModel",
@@ -1447,13 +1447,13 @@
     "source": "https://java-design-patterns.com/patterns/model-view-viewmodel/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/PortalTests.cs",
     "scope": "apresentacao",
-    "limits": "Componente de apresentação executado em memória. Sem E2E de navegador.",
+    "limits": "In-memory presentation component. No browser E2E.",
     "implementation": "lessons/Pix.Lessons.Operations/Portal.cs",
     "test": "Pix.Lessons.Operations.Tests.PortalTests.Binding_updates_disabled_state_while_server_revalidates_amount",
-    "capability": "Portal do pagador e da conciliação",
-    "modality": "Experimento isolado",
-    "scenario": "Testar binding e habilitação de ações do rascunho e do Pix liquidado.",
-    "counterexample": "Usar somente o estado de um botão como regra de autorização."
+    "capability": "Payer and reconciliation portal",
+    "modality": "Isolated experiment",
+    "scenario": "Test binding and action enablement for the draft and settled Pix.",
+    "counterexample": "Use only a button's state as the authorization rule."
   },
   {
     "pattern": "Naked Objects",
@@ -1463,13 +1463,13 @@
     "source": "https://java-design-patterns.com/patterns/naked-objects/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/PortalTests.cs",
     "scope": "apresentacao",
-    "limits": "Componente de apresentação executado em memória. Sem E2E de navegador.",
+    "limits": "In-memory presentation component. No browser E2E.",
     "implementation": "lessons/Pix.Lessons.Operations/Portal.cs",
     "test": "Pix.Lessons.Operations.Tests.PortalTests.Only_explicit_operator_actions_appear_on_administrative_screen",
-    "capability": "Portal do pagador e da conciliação",
-    "modality": "Experimento isolado",
-    "scenario": "Gerar uma tela administrativa a partir do objeto e comparar quais comandos ficam expostos.",
-    "counterexample": "Expor setters de saldo e estado como ações de atendimento."
+    "capability": "Payer and reconciliation portal",
+    "modality": "Isolated experiment",
+    "scenario": "Generate an administrative screen from the object and compare exposed commands.",
+    "counterexample": "Expose balance and status setters as support actions."
   },
   {
     "pattern": "Page Controller",
@@ -1479,13 +1479,13 @@
     "source": "https://java-design-patterns.com/patterns/page-controller/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/PortalTests.cs",
     "scope": "apresentacao",
-    "limits": "Componente de apresentação executado em memória. Sem E2E de navegador.",
+    "limits": "In-memory presentation component. No browser E2E.",
     "implementation": "lessons/Pix.Lessons.Operations/Portal.cs",
     "test": "Pix.Lessons.Operations.Tests.PortalTests.Divergence_page_validates_identity_before_delegating",
-    "capability": "Portal do pagador e da conciliação",
-    "modality": "Experimento isolado",
-    "scenario": "Isolar o fluxo da página de divergências e testar rotas e validação.",
-    "counterexample": "Copiar a regra de resolução de divergências para cada página."
+    "capability": "Payer and reconciliation portal",
+    "modality": "Isolated experiment",
+    "scenario": "Isolate the discrepancy page flow and test routes and validation.",
+    "counterexample": "Copy discrepancy resolution rules to each page."
   },
   {
     "pattern": "Page Object",
@@ -1495,13 +1495,13 @@
     "source": "https://java-design-patterns.com/patterns/page-object/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/PortalTests.cs",
     "scope": "apresentacao",
-    "limits": "Driver controlado em memória para provar a abstração dos seletores. Um E2E de navegador é uma fronteira diferente.",
+    "limits": "Controlled in-memory driver proves the selector abstraction. Browser E2E is a separate boundary.",
     "implementation": "lessons/Pix.Lessons.Operations/Portal.cs",
     "test": "Pix.Lessons.Operations.Tests.PortalTests.Semantic_submit_and_read_work_after_selector_rename",
-    "capability": "Portal do pagador e da conciliação",
-    "modality": "Experimento isolado",
-    "scenario": "Modelar em Page Object ações de iniciar Pix e consultar comprovante e trocar seletores internos.",
-    "counterexample": "Colocar asserções financeiras num helper que sempre passa."
+    "capability": "Payer and reconciliation portal",
+    "modality": "Isolated experiment",
+    "scenario": "Model Pix initiation and receipt lookup actions in a Page Object and change internal selectors.",
+    "counterexample": "Put financial assertions in a helper that always passes."
   },
   {
     "pattern": "Partial Response",
@@ -1511,13 +1511,13 @@
     "source": "https://java-design-patterns.com/patterns/partial-response/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/PortalTests.cs",
     "scope": "apresentacao",
-    "limits": "Componente de apresentação executado em memória. Sem E2E de navegador.",
+    "limits": "In-memory presentation component. No browser E2E.",
     "implementation": "lessons/Pix.Lessons.Operations/Portal.cs",
     "test": "Pix.Lessons.Operations.Tests.PortalTests.Unrequested_document_is_never_loaded_and_identity_is_mandatory",
-    "capability": "Portal do pagador e da conciliação",
-    "modality": "Variante do caso de uso",
-    "scenario": "Permitir selecionar campos do extrato e testar a presença de campos obrigatórios e o custo da consulta.",
-    "counterexample": "Carregar todos os documentos para depois descartar os campos."
+    "capability": "Payer and reconciliation portal",
+    "modality": "Use case variant",
+    "scenario": "Allow selecting statement fields and test required field presence and query cost.",
+    "counterexample": "Load all documents and discard fields afterward."
   },
   {
     "pattern": "Presentation Model",
@@ -1527,13 +1527,13 @@
     "source": "https://java-design-patterns.com/patterns/presentation-model/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/PortalTests.cs",
     "scope": "apresentacao",
-    "limits": "Componente de apresentação executado em memória. Sem E2E de navegador.",
+    "limits": "In-memory presentation component. No browser E2E.",
     "implementation": "lessons/Pix.Lessons.Operations/Portal.cs",
     "test": "Pix.Lessons.Operations.Tests.PortalTests.Local_acceptance_and_confirmation_have_different_customer_text",
-    "capability": "Portal do pagador e da conciliação",
-    "modality": "Experimento isolado",
-    "scenario": "Derivar um texto de acompanhamento a partir de resultado conhecido e horário da consulta.",
-    "counterexample": "Apresentar sucesso financeiro quando só houve aceite local."
+    "capability": "Payer and reconciliation portal",
+    "modality": "Isolated experiment",
+    "scenario": "Derive tracking text from a known result and lookup time.",
+    "counterexample": "Show financial success when only local acceptance occurred."
   },
   {
     "pattern": "Server Session",
@@ -1543,13 +1543,13 @@
     "source": "https://java-design-patterns.com/patterns/server-session/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/PortalTests.cs",
     "scope": "apresentacao",
-    "limits": "Componente de apresentação executado em memória. Sem E2E de navegador.",
+    "limits": "In-memory presentation component. No browser E2E.",
     "implementation": "lessons/Pix.Lessons.Operations/Portal.cs",
     "test": "Pix.Lessons.Operations.Tests.PortalTests.Resuming_same_intent_on_two_devices_preserves_single_submission",
-    "capability": "Portal do pagador e da conciliação",
-    "modality": "Experimento isolado",
-    "scenario": "Recuperar o rascunho por sessão e iniciar o mesmo Pix em dois dispositivos com a mesma chave lógica.",
-    "counterexample": "Usar o ID de sessão como identidade do pagamento."
+    "capability": "Payer and reconciliation portal",
+    "modality": "Isolated experiment",
+    "scenario": "Recover the draft by session and initiate the same Pix on two devices with the same logical key.",
+    "counterexample": "Use the session ID as the payment identity."
   },
   {
     "pattern": "Service to Worker",
@@ -1559,13 +1559,13 @@
     "source": "https://java-design-patterns.com/patterns/service-to-worker/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/PortalTests.cs",
     "scope": "apresentacao",
-    "limits": "Componente de apresentação executado em memória. Sem E2E de navegador.",
+    "limits": "In-memory presentation component. No browser E2E.",
     "implementation": "lessons/Pix.Lessons.Operations/Portal.cs",
     "test": "Pix.Lessons.Operations.Tests.PortalTests.Rendering_again_cannot_reissue_payment",
-    "capability": "Portal do pagador e da conciliação",
-    "modality": "Experimento isolado",
-    "scenario": "Separar despacho, execução de consulta e renderização do portal.",
-    "counterexample": "Executar uma nova movimentação durante a renderização."
+    "capability": "Payer and reconciliation portal",
+    "modality": "Isolated experiment",
+    "scenario": "Separate dispatch, lookup execution, and portal rendering.",
+    "counterexample": "Execute a new transaction during rendering."
   },
   {
     "pattern": "Session Facade",
@@ -1575,13 +1575,13 @@
     "source": "https://java-design-patterns.com/patterns/session-facade/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/PortalTests.cs",
     "scope": "apresentacao",
-    "limits": "Bundle em memória e teste de contenção de um recurso; não mede round-trips TCP.",
+    "limits": "In-memory bundle and resource contention test; does not measure TCP round trips.",
     "implementation": "lessons/Pix.Lessons.Operations/Portal.cs",
     "test": "Pix.Lessons.Operations.Tests.PortalTests.Support_read_returns_a_detached_bundle_to_the_operator",
-    "capability": "Portal do pagador e da conciliação",
-    "modality": "Experimento isolado",
-    "scenario": "Agrupar operações de leitura de uma sessão de atendimento e medir chamadas de rede.",
-    "counterexample": "Manter transação financeira aberta durante a sessão do operador."
+    "capability": "Payer and reconciliation portal",
+    "modality": "Isolated experiment",
+    "scenario": "Group read operations in a support session and measure network calls.",
+    "counterexample": "Keep a financial transaction open throughout the operator's session."
   },
   {
     "pattern": "Template View",
@@ -1591,13 +1591,13 @@
     "source": "https://java-design-patterns.com/patterns/templateview/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/PortalTests.cs",
     "scope": "apresentacao",
-    "limits": "Formata HTML com cultura pt-BR; sem mecanismo de templates externo.",
+    "limits": "Formats HTML using pt-BR culture, without an external template engine.",
     "implementation": "lessons/Pix.Lessons.Operations/Portal.cs",
     "test": "Pix.Lessons.Operations.Tests.PortalTests.Receipt_template_handles_brazilian_cents_without_reading_rendered_money",
-    "capability": "Portal do pagador e da conciliação",
-    "modality": "Experimento isolado",
-    "scenario": "Renderizar comprovantes de valores pequenos e grandes com cultura pt-BR.",
-    "counterexample": "Converter valor formatado em texto de volta para contabilização."
+    "capability": "Payer and reconciliation portal",
+    "modality": "Isolated experiment",
+    "scenario": "Render receipts for small and large amounts using the pt-BR culture.",
+    "counterexample": "Convert a formatted amount back from text for accounting."
   },
   {
     "pattern": "View Helper",
@@ -1607,12 +1607,12 @@
     "source": "https://java-design-patterns.com/patterns/view-helper/",
     "testFile": "tests/Pix.Lessons.Operations.Tests/PortalTests.cs",
     "scope": "apresentacao",
-    "limits": "Componente de apresentação executado em memória. Sem E2E de navegador.",
+    "limits": "In-memory presentation component. No browser E2E.",
     "implementation": "lessons/Pix.Lessons.Operations/Portal.cs",
     "test": "Pix.Lessons.Operations.Tests.PortalTests.Formatting_changes_neither_instant_nor_financial_state",
-    "capability": "Portal do pagador e da conciliação",
-    "modality": "Experimento isolado",
-    "scenario": "Extrair formatação de horário e BRL sem modificar os dados originais.",
-    "counterexample": "Colocar regras de transição financeira no helper da view."
+    "capability": "Payer and reconciliation portal",
+    "modality": "Isolated experiment",
+    "scenario": "Extract time and BRL formatting without modifying the original data.",
+    "counterexample": "Put financial transition rules in the view helper."
   }
 ]

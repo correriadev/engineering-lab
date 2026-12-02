@@ -1,5 +1,5 @@
 {
-  "name": "Pix · integração no tronco",
+  "name": "Pix · trunk integration",
   "target": "branch",
   "enforcement": "active",
   "conditions": {

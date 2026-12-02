@@ -14,7 +14,7 @@ namespace Pix.Integration.Tests;
 public sealed class BrokerRedriveTests(IsolatedPixDatabase db) : IClassFixture<IsolatedPixDatabase>
 {
     [Fact]
-    public async Task Evento_vai_a_DLQ_redrive_repara_pela_outbox_e_reentrega_preserva_um_debito()
+    public async Task Event_goes_to_DLQ_redrive_repairs_outbox_and_redelivery_preserves_one_debit()
     {
         var ct = CancellationToken.None;
         var payer = await db.SeedAsync();
@@ -47,9 +47,9 @@ public sealed class BrokerRedriveTests(IsolatedPixDatabase db) : IClassFixture<I
             channel.BasicPublish("", broker.Queue, true, props, JsonSerializer.SerializeToUtf8Bytes(invalid, PaymentEvent.Json));
             channel.WaitForConfirmsOrDie(TimeSpan.FromSeconds(5));
             await WaitForAsync(() => channel.MessageCount(broker.DeadLetters) == 1);
-            Assert.Equal("aceito", (await db.Store.GetPaymentAsync(payment.PaymentId, ct))!.Status);
-            Assert.Equal(8000L, (await db.Store.GetAccountAsync(payer, ct))!.ReservadoCentavos);
-            Assert.Equal(System.Net.HttpStatusCode.NotFound, (await http.GetAsync("/liquidacoes/" + payment.EndToEndId)).StatusCode);
+            Assert.Equal("accepted", (await db.Store.GetPaymentAsync(payment.PaymentId, ct))!.Status);
+            Assert.Equal(8000L, (await db.Store.GetAccountAsync(payer, ct))!.ReservedCents);
+            Assert.Equal(System.Net.HttpStatusCode.NotFound, (await http.GetAsync("/settlements/" + payment.EndToEndId)).StatusCode);
 
             Assert.Equal(2, await DeadLetterRedrive.RunAsync(Guid.NewGuid(), db.Store, broker, NullLogger.Instance));
             Assert.Equal(1u, channel.MessageCount(broker.DeadLetters));
@@ -60,11 +60,11 @@ public sealed class BrokerRedriveTests(IsolatedPixDatabase db) : IClassFixture<I
             Assert.Equal(3, await DeadLetterRedrive.RunAsync(entry.EventId, db.Store, broker, NullLogger.Instance));
 
             var account = (await db.Store.GetAccountAsync(payer, ct))!;
-            Assert.Equal(0, account.ReservadoCentavos);
-            Assert.Equal(8000, account.DebitadoCentavos);
-            Assert.Equal(2000, account.DisponivelCentavos);
+            Assert.Equal(0, account.ReservedCents);
+            Assert.Equal(8000, account.DebitedCents);
+            Assert.Equal(2000, account.AvailableCents);
             Assert.Equal(1, await db.CountAsync("SELECT COUNT(*) FROM dbo.Ledger WHERE PaymentId=@id AND Kind='debito'", payment.PaymentId));
-            var external = await http.GetFromJsonAsync<JsonElement[]>("/extrato");
+            var external = await http.GetFromJsonAsync<JsonElement[]>("/statement");
             Assert.Single(external!, row => row.GetProperty("endToEndId").GetString() == payment.EndToEndId);
         }
         finally

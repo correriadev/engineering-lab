@@ -1,0 +1,29 @@
+meta {
+  name: Request a refund from another account
+  type: http
+  seq: 20
+}
+
+post {
+  url: {{pspUrl}}/pix/payments/{{paymentId}}/refunds
+  body: json
+  auth: none
+}
+
+headers {
+  X-Client-Id: bruno-lab-pix
+  Idempotency-Key: unauthorized-refund
+  Authorization: Bearer {{labPayerToken}}
+  X-Receiver-Account: bruno-destination
+}
+
+body:json {
+  {"amountCents": 1}
+}
+
+tests {
+  test("The original payer cannot request a refund on behalf of the receiver", function () {
+    expect(res.getStatus()).to.equal(403);
+    expect(res.getBody().code).to.equal("receiver_not_authorized");
+  });
+}

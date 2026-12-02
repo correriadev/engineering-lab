@@ -4,8 +4,8 @@ using Pix.Domain;
 
 namespace Pix.Psp;
 
-public sealed record HistoryItem(Guid PaymentId, int Version, string Status, string AccountId, string Tipo,
-    long ValorCentavos, DateTimeOffset RegistradoEm);
+public sealed record HistoryItem(Guid PaymentId, int Version, string Status, string AccountId, string Kind,
+    long AmountCents, DateTimeOffset RecordedAt);
 
 public sealed partial class PixStore
 {
@@ -50,8 +50,8 @@ public sealed partial class PixStore
         var entries = new List<HistoryItem>();
         await using var reader = await command.ExecuteReaderAsync(token);
         while (await reader.ReadAsync(token))
-            entries.Add(new HistoryItem(reader.GetGuid(0), reader.GetInt32(1), reader.GetString(2),
-                reader.GetString(3), reader.GetString(4), reader.GetInt64(5), DateTime.SpecifyKind(reader.GetDateTime(6), DateTimeKind.Utc)));
+            entries.Add(new HistoryItem(reader.GetGuid(0), reader.GetInt32(1), PixRules.FromStoredStatus(reader.GetString(2)),
+                reader.GetString(3), reader.GetString(4) switch { "pagamento" => "payment", "devolucao" => "refund", var kind => kind }, reader.GetInt64(5), DateTime.SpecifyKind(reader.GetDateTime(6), DateTimeKind.Utc)));
         return entries;
     }
 }

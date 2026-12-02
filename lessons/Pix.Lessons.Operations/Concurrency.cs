@@ -25,7 +25,7 @@ public sealed class JournalAccount(string path, long initial)
         ? File.ReadLines(path).Select(long.Parse).Sum() : 0);
     public void Reserve(long amount)
     {
-        if (amount <= 0 || amount > Available) throw new InvalidOperationException("saldo");
+        if (amount <= 0 || amount > Available) throw new InvalidOperationException("balance");
         using var stream = new FileStream(path, FileMode.Append, FileAccess.Write);
         using var writer = new StreamWriter(stream);
         writer.WriteLine(amount); writer.Flush(); stream.Flush(true);

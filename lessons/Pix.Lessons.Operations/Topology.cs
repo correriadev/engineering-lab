@@ -70,7 +70,7 @@ public static class PixGateway
     public static async Task<HttpRequestMessage> ForwardAsync(HttpRequestMessage incoming, Uri upstream, CancellationToken token = default)
     {
         var route = incoming.RequestUri!.AbsolutePath switch {
-            "/pix" => "/payments", "/comprovante" => "/receipts",
+            "/pix" => "/payments", "/receipt" => "/receipts",
             _ => throw new KeyNotFoundException()
         };
         var target = new Uri(upstream, route + incoming.RequestUri.Query);

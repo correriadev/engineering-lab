@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Instrução para processar uma operação Pix do laboratório",
+  "title": "Instruction to process a lab Pix operation",
   "type": "object",
   "required": ["version", "eventId", "paymentId"],
   "properties": {

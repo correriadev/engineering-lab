@@ -1,36 +1,36 @@
-# Exercícios Pix de operação e apresentação
+# Pix operations and presentation exercises
 
-Os módulos 06 a 11 contêm 101 lições. Cada método xUnit tem o nome oficial do verbete em um trait `Pattern`. A variante de referência está no componente C# ou na biblioteca padrão; o método reproduz o contraste na mesma fixture. Os testes podem ser selecionados no Test Explorer por classe ou trait. O projeto é `tests/Pix.Lessons.Operations.Tests/Pix.Lessons.Operations.Tests.csproj`.
+Modules 06 to 11 contain 101 lessons. Each xUnit method has the official entry name in a `Pattern` trait. The reference variant is in the C# component or standard library; the method reproduces the contrast in the same fixture. Tests can be selected by class or trait in Test Explorer. The project is `tests/Pix.Lessons.Operations.Tests/Pix.Lessons.Operations.Tests.csproj`.
 
-| Módulo | Exercícios | O que observar |
+| Module | Exercises | What to observe |
 |---|---:|---|
-| 06 | 19 | Ordem dos comandos, quantidade de admissões, perda de estado após reconstruir o ator, cancelamento e recursos por thread. |
-| 07 | 10 | Chamadas ao participante em falha, capacidade protegida, momento em que um produtor pode continuar e trabalho pendente após reabrir o spool. |
-| 08 | 15 | Total em centavos, composição dos lotes, duplicação entre partições e coerência da imagem publicada para leitura. |
-| 09 | 12 | Orçamento de tentativas, rejeição de token obsoleto, expiração de estado e continuidade de identidade e rastreamento entre componentes. |
-| 10 | 22 | Limites das dependências, isolamento das fixtures, contratos dos adaptadores, mutações fora do dono do estado e recursos liberados em falha. |
-| 11 | 23 | Estado de pagamento mostrado ao pagador, intenções em voo, mascaramento, ordenação de respostas e comandos que a apresentação pode disparar. |
+| 06 | 19 | Command order, admission counts, state loss after rebuilding the actor, cancellation and per-thread resources. |
+| 07 | 10 | Calls to the failing participant, protected capacity, when a producer can continue and pending work after reopening the spool. |
+| 08 | 15 | Total in cents, batch composition, duplication between partitions and consistency of the image published for reading. |
+| 09 | 12 | Retry budget, rejection of stale tokens, state expiry and continuity of identity and tracing across components. |
+| 10 | 22 | Dependency boundaries, fixture isolation, adapter contracts, mutations outside the state owner and resources released on failure. |
+| 11 | 23 | Payment state shown to the payer, in-flight intents, masking, response ordering and commands presentation can trigger. |
 
-## Como ler o índice
+## Reading the index
 
-`catalog.json` é um array de objetos.
+`catalog.json` is an array of objects.
 
-| Campo | Significado |
+| Field | Meaning |
 |---|---|
-| `pattern` | Nome do verbete no roteiro. Coincide com o trait xUnit. |
-| `module` | Número inteiro do módulo. |
-| `testClass`, `testMethod` | Classe totalmente qualificada e método xUnit. As linhas de uma teoria apontam para o mesmo método. |
-| `implementation`, `testFile` | Caminhos a partir da raiz do repositório. A variante defeituosa está próxima às asserções no arquivo de teste. |
-| `source`, `capability`, `modality`, `scenario`, `counterexample` | Endereço do verbete, título do módulo e proposta original de estudo. Os limites abaixo qualificam a parte efetivamente exercitada. |
-| `test` | Identificador completo classe.método para integração com o relatório. |
-| `scope`, `limits` | Fronteira realmente exercitada e limite de interpretação da lição. |
+| `pattern` | Entry name in the roadmap. Matches the xUnit trait. |
+| `module` | Integer module number. |
+| `testClass`, `testMethod` | Fully qualified class and xUnit method. Theory rows point to the same method. |
+| `implementation`, `testFile` | Paths from the repository root. The defective variant is near assertions in the test file. |
+| `source`, `capability`, `modality`, `scenario`, `counterexample` | Entry address, module title and original study proposal. The limits below qualify the part actually exercised. |
+| `test` | Full class.method identifier for report integration. |
+| `scope`, `limits` | Boundary actually exercised and limits on interpreting the lesson. |
 
-O participante em rede, o broker, o banco e o portal pelo navegador precisam de suas próprias suítes para comprovar propriedades da implantação. Aqui a reprodutibilidade vem de tarefas suspensas por sinais, fontes de tempo controladas e atores e buffers pequenos. O journal e o spool usam diretórios temporários reais. Os experimentos de custo mantêm um resultado de referência conhecido. Uma comprovação de throughput, p95 ou ganho de alocações exige um ensaio de carga específico.
+The network participant, broker, database and browser portal need their own suites to prove deployment properties. Here reproducibility comes from tasks suspended by signals, controlled time sources, and small actors and buffers. The journal and spool use real temporary directories. Cost experiments maintain a known reference result. Proof of throughput, p95 or allocation improvements requires a dedicated load test.
 
-Por exemplo, em **MapReduce** há dois Pix de R$ 80 com identidades diferentes, uma devolução de R$ 20 e uma reentrega do primeiro Pix. O gabarito é R$ 140. A redução que agrupa pela identidade antes de deduplicar devolve esse total. O contraexemplo deduplica em cada bloco de entrada e contabiliza R$ 220 quando as duas entregas ficam em blocos distintos.
+For example, **MapReduce** has two R$80 Pix payments with different identities, an R$20 return and a redelivery of the first Pix. The expected total is R$140. The reduction that groups by identity before deduplication returns that total. The counterexample deduplicates within each input block and counts R$220 when the two deliveries land in different blocks.
 
-## Perfil de carga do Bulkhead
+## Bulkhead load profile
 
-O mesmo caso xUnit `Exports_cannot_take_payment_capacity` executa duas topologias de um serviço em processo. Ambas dispõem de dois workers e seis posições de fila. Uma divide o orçamento em duas filas com um worker e três posições cada. A outra atende todos os pedidos em uma fila com dois workers. Cada execução recebe cinco exportações e oito consultas rápidas de pagamento.
+The same xUnit case `Exports_cannot_take_payment_capacity` runs two topologies of an in-process service. Both have two workers and six queue slots. One divides the budget into two queues with one worker and three slots each. The other serves all requests in one queue with two workers. Each run receives five exports and eight fast payment queries.
 
-Uma barreira retém as exportações durante a rajada. A prova exige que uma consulta conclua nessa janela na configuração isolada e que a configuração compartilhada tenha consultas pendentes e recusadas. Depois de liberar a barreira, todos os trabalhos admitidos devem concluir. O método registra em sua saída xUnit duas linhas JSON com o estado durante a saturação e após a drenagem. Cada operação informa entradas, aceites, recusas, pendências, execução, conclusões, falhas, backlog atual e máximo. Os p95 de espera em fila e tempo de ponta a ponta usam relógio monotônico e a regra de posto mais próximo; as latências de ponta a ponta consideram somente pedidos concluídos. Não há limite de tempo de desempenho para aprovar o teste.
+A barrier holds exports during the burst. The proof requires one query to complete within that window in the isolated configuration and queries to be pending and rejected in the shared configuration. After releasing the barrier, all admitted work must complete. The method records two JSON lines in xUnit output with the state during saturation and after draining. Each operation reports arrivals, accepts, rejections, pending, running, completions, failures, current and maximum backlog. Queue wait and end-to-end p95 use a monotonic clock and nearest-rank rule; end-to-end latencies consider completed requests only. The test has no performance time limit for passing.

@@ -27,7 +27,7 @@ def verify(results, report, include_sidecar):
     for file in results.glob("*-result.json"):
         case = json.loads(file.read_text(encoding="utf-8"))
         suite = next(label["value"] for label in case["labels"] if label["name"] == "suite")
-        if suite == "Pix.Sample.Tests" and "Pagador_inicia_pix_no_navegador" in case["name"]:
+        if suite == "Pix.Sample.Tests" and "Payer_initiates_pix_in_browser" in case["name"]:
             group, kind = "browser", "image/png"
         elif suite in needs and suite != "browser":
             group, kind = suite, "application/json"

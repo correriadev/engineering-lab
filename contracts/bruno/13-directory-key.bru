@@ -1,0 +1,19 @@
+meta {
+  name: Resolve a synthetic key in the directory
+  type: http
+  seq: 13
+}
+
+get {
+  url: {{participantUrl}}/directory/lab-key-b
+  body: none
+  auth: none
+}
+
+tests {
+  test("The directory returns the receiver and the corresponding key", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().key).to.equal("lab-key-b");
+    expect(res.getBody().receiver).to.equal("account-b");
+  });
+}

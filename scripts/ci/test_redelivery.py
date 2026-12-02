@@ -37,11 +37,11 @@ def test_post_commit_nack_redelivers_same_event_with_one_debit():
              'SQLCMDPASSWORD="$MSSQL_SA_PASSWORD" exec /opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -d Pix -b -h -1 -W -w 3000 -Q "$1"',
              "sh", sql], text=True))
         assert row["entries"] == 1
-        account = get("PIX_PSP_URL", "/contas/" + row["payer"])
-        assert account["disponivelCentavos"] == 2000
-        assert account["reservadoCentavos"] == 0
-        assert account["debitadoCentavos"] == 8000
-        entries = [item for item in get("PIX_PARTICIPANT_URL", "/extrato") if item["endToEndId"] == row["endToEndId"]]
-        assert len(entries) == 1 and entries[0]["valorCentavos"] == 8000
+        account = get("PIX_PSP_URL", "/accounts/" + row["payer"])
+        assert account["availableCents"] == 2000
+        assert account["reservedCents"] == 0
+        assert account["debitedCents"] == 8000
+        entries = [item for item in get("PIX_PARTICIPANT_URL", "/statement") if item["endToEndId"] == row["endToEndId"]]
+        assert len(entries) == 1 and entries[0]["amountCents"] == 8000
         print(json.dumps({"eventId": str(event), "paymentId": row["paymentId"], "endToEndId": row["endToEndId"],
                           "externalEntries": len(entries), "localDebits": row["entries"], "account": account}))

@@ -20,7 +20,7 @@ public class CompositionTests
     private sealed class Handler : HttpMessageHandler
     {
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken token) =>
-            Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent("{\"status\":\"liquidado\",\"novidade\":true}") });
+            Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent("{\"status\":\"settled\",\"newField\":true}") });
     }
 
     [Fact, Trait("Pattern", "Arrange/Act/Assert")]
@@ -91,10 +91,10 @@ public class CompositionTests
     public async Task Both_lookup_adapters_pass_the_same_status_contract()
     {
         using var http = new HttpClient(new Handler()) { BaseAddress = new("https://participant.test/") };
-        IPartnerStatus[] adapters = [new MemoryPartner(new Dictionary<string,string>{{"p","liquidado"}}), new HttpPartner(http)];
-        foreach (var adapter in adapters) Assert.Equal("liquidado", await adapter.Get("p"));
-        var exactShapeConsumer = "{\"status\":\"liquidado\"}";
-        Assert.NotEqual(exactShapeConsumer, await http.GetStringAsync("liquidacoes/p"));
+        IPartnerStatus[] adapters = [new MemoryPartner(new Dictionary<string,string>{{"p","settled"}}), new HttpPartner(http)];
+        foreach (var adapter in adapters) Assert.Equal("settled", await adapter.Get("p"));
+        var exactShapeConsumer = "{\"status\":\"settled\"}";
+        Assert.NotEqual(exactShapeConsumer, await http.GetStringAsync("settlements/p"));
     }
 
     [Fact, Trait("Pattern", "Layered Architecture")]
@@ -166,7 +166,7 @@ public class CompositionTests
         var a = PaymentFixture.Pending(); var b = PaymentFixture.Pending();
         a.Account.Reserve(8000); Assert.Equal(10000, b.Account.Available);
         var shared = a; Assert.Equal(2000, shared.Account.Available);
-        Assert.Equal("em_conciliacao", b.Status);
+        Assert.Equal("reconciling", b.Status);
     }
 
     [Fact, Trait("Pattern", "Onion Architecture")]
@@ -175,7 +175,7 @@ public class CompositionTests
         var store = Seed(); var core = new ReserveFunds(store, () => 0);
         Assert.Equal(2000, core.For("A", 8000).Left);
         Assert.Equal(typeof(Balance), typeof(IBalances).GetMethod("For")!.ReturnType);
-        Func<System.Data.DataRow,long> coupled = row => row.Field<long>("Disponivel");
+        Func<System.Data.DataRow,long> coupled = row => row.Field<long>("Available");
         Assert.NotEqual(typeof(Balance), coupled.Method.GetParameters().Last().ParameterType);
     }
 
@@ -224,7 +224,7 @@ public class CompositionTests
     [Fact, Trait("Pattern", "Singleton")]
     public void Shared_codebook_is_immutable_but_process_dedup_disappears_on_restart()
     {
-        Assert.Same(StatusCatalog.Instance, StatusCatalog.Instance); Assert.Equal("rejeitado", StatusCatalog.Instance.Decode(1));
+        Assert.Same(StatusCatalog.Instance, StatusCatalog.Instance); Assert.Equal("rejected", StatusCatalog.Instance.Decode(1));
         var firstHost = new HashSet<string>(); Assert.True(firstHost.Add("p")); Assert.False(firstHost.Add("p"));
         var restarted = new HashSet<string>(); Assert.True(restarted.Add("p"));
     }
@@ -233,7 +233,7 @@ public class CompositionTests
     public void Simulated_partner_can_emit_outcomes_without_access_to_psp_ledger()
     {
         var account = new Balance(10000); var partner = new ThresholdBehavior(8000);
-        partner.Process(8000); partner.Process(8001); Assert.Equal(new[] { "liquidado","rejeitado" },partner.Responses);
+        partner.Process(8000); partner.Process(8001); Assert.Equal(new[] { "settled","rejected" },partner.Responses);
         Assert.Equal(10000,account.Available);
         void LeakyBehavior(Balance remote) => remote.Reserve(8000);
         LeakyBehavior(account); Assert.Equal(2000,account.Available);
@@ -254,9 +254,9 @@ public class CompositionTests
     [Fact, Trait("Pattern", "Twin")]
     public void Reader_and_exporter_share_one_source_of_receipt_status()
     {
-        string current = "aceito"; var reader = new ReceiptReader(_ => current);
-        var exporter = new ReceiptExporter(reader); var disconnected = new ReceiptExporter(new(_ => "aceito"));
-        current = "liquidado"; Assert.Equal("p,liquidado", exporter.Export("p"));
-        Assert.Equal("p,aceito",disconnected.Export("p"));
+        string current = "accepted"; var reader = new ReceiptReader(_ => current);
+        var exporter = new ReceiptExporter(reader); var disconnected = new ReceiptExporter(new(_ => "accepted"));
+        current = "settled"; Assert.Equal("p,settled", exporter.Export("p"));
+        Assert.Equal("p,accepted",disconnected.Export("p"));
     }
 }

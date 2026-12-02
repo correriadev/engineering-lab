@@ -10,7 +10,7 @@ public sealed class SqlFencingTests(IsolatedPixDatabase db, ITestOutputHelper ev
     : IClassFixture<IsolatedPixDatabase>
 {
     [Fact]
-    public async Task Lider_obsoleto_nao_sobrescreve_o_checkpoint_mesmo_quando_volta_a_ser_o_dono()
+    public async Task Stale_leader_cannot_overwrite_checkpoint_even_after_becoming_owner_again()
     {
         await using var a = new SqlConnection(db.ConnectionString);
         await using var b = new SqlConnection(db.ConnectionString);
@@ -52,7 +52,7 @@ public sealed class SqlFencingTests(IsolatedPixDatabase db, ITestOutputHelper ev
         Assert.True(await StoreCheckpoint(a, "A", third, 301));
         Assert.Equal((301, 102), await ReadCheckpoint(b));
         evidence.WriteLine($"epochA={first}; epochB={second}; epochA2={third}; staleEpochRejected=true");
-        evidence.WriteLine("Após takeover: valor protegido=201; valor sem fencing=102. Após reaquisição por A: protegido=301.");
+        evidence.WriteLine("After takeover: protected value=201; unfenced value=102. After reacquisition by A: protected=301.");
     }
 
     private static async Task<long?> Acquire(SqlConnection connection, string owner)

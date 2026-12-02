@@ -24,7 +24,7 @@ public sealed class DistributedTraceTests
         {
             var store = new ParticipantStore(Path.Combine(directory.FullName, "participant.db"));
             store.Initialize();
-            store.SetRule("B", new ReceiverRule("perder_resposta"));
+            store.SetRule("B", new ReceiverRule("lose_response"));
 
             var builder = WebApplication.CreateBuilder();
             builder.WebHost.ConfigureKestrel(options => options.Listen(IPAddress.Loopback, 0));
@@ -37,7 +37,7 @@ public sealed class DistributedTraceTests
                     .Features.Get<IServerAddressesFeature>()!.Addresses.Single();
                 using var http = new HttpClient { BaseAddress = new Uri(address) };
                 var client = new ParticipantClient(http, NullLogger<ParticipantClient>.Instance);
-                var payment = new Payment(Guid.NewGuid(), "E1", "A", "B", 8000, "aceito");
+                var payment = new Payment(Guid.NewGuid(), "E1", "A", "B", 8000, "accepted");
                 var traceId = ActivityTraceId.CreateRandom().ToHexString();
                 var psp = $"00-{traceId}-{ActivitySpanId.CreateRandom()}-01";
                 IDictionary<string, object> headers;
@@ -52,15 +52,15 @@ public sealed class DistributedTraceTests
                 using (var delivery = SettlementTrace.Start("pix.consume", ActivityKind.Consumer, parent, NullLogger.Instance))
                 {
                     Assert.Equal(producerId, delivery.ParentSpanId);
-                    Assert.Equal("em_conciliacao", await client.ResolveAsync(payment, false, default));
+                    Assert.Equal("reconciling", await client.ResolveAsync(payment, false, default));
                 }
                 using (var retry = SettlementTrace.Start("pix.consume", ActivityKind.Consumer, parent, NullLogger.Instance, true))
                 {
                     Assert.Equal(producerId, retry.ParentSpanId);
-                    Assert.Equal("liquidado", await client.ResolveAsync(payment, true, default));
+                    Assert.Equal("settled", await client.ResolveAsync(payment, true, default));
                 }
                 using (var probe = SettlementTrace.Start("pix.reconcile", ActivityKind.Internal, psp, NullLogger.Instance))
-                    Assert.Equal("liquidado", await client.ResolveAsync(payment, true, default));
+                    Assert.Equal("settled", await client.ResolveAsync(payment, true, default));
 
                 var wire = await http.GetFromJsonAsync<TraceObservation[]>($"/lab/traces/{traceId}");
                 Assert.NotNull(wire);

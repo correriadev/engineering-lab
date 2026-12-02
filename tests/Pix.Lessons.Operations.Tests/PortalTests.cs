@@ -7,8 +7,8 @@ namespace Pix.Lessons.Operations.Tests;
 
 public class PortalTests
 {
-    private static readonly PaymentView Pending = new("p1","aceito",8000,1);
-    private static readonly PaymentView Settled = Pending with { Status = "liquidado",Version = 2 };
+    private static readonly PaymentView Pending = new("p1","accepted",8000,1);
+    private static readonly PaymentView Settled = Pending with { Status = "settled",Version = 2 };
     private static string Offline() => throw new IOException();
     private sealed class View : IReconciliationView
     {
@@ -23,7 +23,7 @@ public class PortalTests
     {
         private bool submitted;
         public void Click(string selector) { if (selector != button) throw new KeyNotFoundException(); submitted = true; }
-        public string Read(string selector) => selector == result && submitted ? "aceito" : throw new KeyNotFoundException();
+        public string Read(string selector) => selector == result && submitted ? "accepted" : throw new KeyNotFoundException();
     }
 
     [Fact, Trait("Pattern", "Backends For Frontends")]
@@ -31,7 +31,7 @@ public class PortalTests
     {
         Assert.Equal(PixBffs.Payer(Pending).Status,PixBffs.Operations(Pending).Status);
         Assert.Equal(1,PixBffs.Operations(Pending).Revision);
-        var recomputed = Pending.Cents > 0 ? "liquidado" : "rejeitado";
+        var recomputed = Pending.Cents > 0 ? "settled" : "rejected";
         Assert.NotEqual(PixBffs.Payer(Pending).Status,recomputed);
     }
 
@@ -55,8 +55,8 @@ public class PortalTests
     [Fact, Trait("Pattern", "Composite View")]
     public void Receipt_survives_timeline_failure_as_a_distinct_section()
     {
-        var card = Sections.Compose(("recibo",() => Settled.Status),("linha do tempo",Offline));
-        Assert.Equal("liquidado",card[0].Value); Assert.Null(card[1].Value);
+        var card = Sections.Compose(("receipt",() => Settled.Status),("timeline",Offline));
+        Assert.Equal("settled",card[0].Value); Assert.Null(card[1].Value);
         Assert.Throws<IOException>(() => string.Join('/', Settled.Status, Offline()));
     }
 
@@ -94,10 +94,10 @@ public class PortalTests
     [Fact, Trait("Pattern", "Microservices Aggregator")]
     public void Aggregating_a_failed_notice_does_not_reclassify_the_payment()
     {
-        var bundle = Sections.Compose(("pagamento",() => Settled.Status),("aviso",Offline));
-        Assert.Equal("liquidado",bundle.Single(s => s.Name == "pagamento").Value);
-        Assert.Null(bundle.Single(s => s.Name == "aviso").Value);
-        string unsafeState; try { Offline(); unsafeState = Settled.Status; } catch (IOException) { unsafeState = "rejeitado"; }
+        var bundle = Sections.Compose(("payment",() => Settled.Status),("notice",Offline));
+        Assert.Equal("settled",bundle.Single(s => s.Name == "payment").Value);
+        Assert.Null(bundle.Single(s => s.Name == "notice").Value);
+        string unsafeState; try { Offline(); unsafeState = Settled.Status; } catch (IOException) { unsafeState = "rejected"; }
         Assert.NotEqual(Settled.Status,unsafeState);
     }
 
@@ -116,9 +116,9 @@ public class PortalTests
     public void Both_receipt_formats_preserve_controller_model_status()
     {
         var mvc = new ReceiptController(_ => Pending);
-        Assert.Equal("p1/aceito",mvc.Render("p1",p => p.Id+"/"+p.Status));
-        Assert.Equal("aceito",mvc.Render("p1",p => p.Status));
-        Assert.Equal("liquidado",mvc.Render("p1",p => p.Cents > 0 ? "liquidado" : p.Status));
+        Assert.Equal("p1/accepted",mvc.Render("p1",p => p.Id+"/"+p.Status));
+        Assert.Equal("accepted",mvc.Render("p1",p => p.Status));
+        Assert.Equal("settled",mvc.Render("p1",p => p.Cents > 0 ? "settled" : p.Status));
     }
 
     [Fact, Trait("Pattern", "Model-View-Intent (MVI)")]
@@ -135,7 +135,7 @@ public class PortalTests
     {
         var view = new View(); var presenter = new ReconciliationPresenter(view);
         presenter.Present(null); presenter.Present(Settled);
-        Assert.Equal(new[] { "sem dados","liquidado" },view.Seen);
+        Assert.Equal(new[] { "no data","settled" },view.Seen);
         void DomOnly(IPageDriver? browser) => (browser ?? throw new InvalidOperationException("browser")).Read("#status");
         Assert.Throws<InvalidOperationException>(() => DomOnly(null));
     }
@@ -145,7 +145,7 @@ public class PortalTests
     {
         var vm = new DraftViewModel(); var notifications = new List<string?>();
         vm.PropertyChanged += (_,args) => notifications.Add(args.PropertyName);
-        vm.Apply("liquidado"); Assert.False(vm.CanSubmit); Assert.Equal("CanSubmit",notifications.Single());
+        vm.Apply("settled"); Assert.False(vm.CanSubmit); Assert.Equal("CanSubmit",notifications.Single());
         var forged = JsonSerializer.Serialize(new Draft("p",8000));
         Assert.Throws<InvalidOperationException>(() => BrowserDrafts.Restore(forged,2000));
         var accepted = new List<string>();
@@ -177,7 +177,7 @@ public class PortalTests
     {
         foreach (var selectors in new[] { ("#send","#status"), ("#confirm","#receipt-status") }) {
             var screen = new ReceiptPageObject(new Driver(selectors.Item1,selectors.Item2),selectors.Item1,selectors.Item2);
-            screen.Submit(); Assert.Equal("aceito",screen.Status());
+            screen.Submit(); Assert.Equal("accepted",screen.Status());
         }
         var mismatched = new ReceiptPageObject(new Driver("#new","#state"),"#old","#state");
         Assert.Throws<KeyNotFoundException>(mismatched.Submit);
@@ -204,9 +204,9 @@ public class PortalTests
     [Fact, Trait("Pattern", "Presentation Model")]
     public void Local_acceptance_and_confirmation_have_different_customer_text()
     {
-        Assert.Equal(new TrackingText("Aguardando confirmação",5),TrackingText.From(Pending,5));
-        Assert.Equal(new TrackingText("Pagamento confirmado",7),TrackingText.From(Settled,7));
-        var unsafeText = !string.IsNullOrEmpty(Pending.Id) ? "Pagamento confirmado" : "";
+        Assert.Equal(new TrackingText("Awaiting confirmation",5),TrackingText.From(Pending,5));
+        Assert.Equal(new TrackingText("Payment confirmed",7),TrackingText.From(Settled,7));
+        var unsafeText = !string.IsNullOrEmpty(Pending.Id) ? "Payment confirmed" : "";
         Assert.NotEqual(TrackingText.From(Pending,5).Label,unsafeText);
     }
 
@@ -227,7 +227,7 @@ public class PortalTests
     {
         int queries = 0, debits = 0;
         var pipeline = new PortalDispatcher(_ => { queries++; return Settled; },view => view.Status);
-        Assert.Equal("liquidado",pipeline.Receipt("p")); Assert.Equal("liquidado",pipeline.Receipt("p")); Assert.Equal(2,queries);
+        Assert.Equal("settled",pipeline.Receipt("p")); Assert.Equal("settled",pipeline.Receipt("p")); Assert.Equal(2,queries);
         var sideEffectView = new PortalDispatcher(_ => Settled,v => { debits++; return v.Status; });
         sideEffectView.Receipt("p"); sideEffectView.Receipt("p"); Assert.Equal(2,debits);
     }
@@ -236,7 +236,7 @@ public class PortalTests
     public void Support_read_returns_a_detached_bundle_to_the_operator()
     {
         int reads = 0; var facade = new SupportFacade(_ => { reads++; return Settled; },_ => { reads++; return null; });
-        var snapshot = facade.Open("p1"); Assert.Equal(2,reads); Assert.Equal("liquidado",snapshot.Payment.Status); Assert.Null(snapshot.Notice);
+        var snapshot = facade.Open("p1"); Assert.Equal(2,reads); Assert.Equal("settled",snapshot.Payment.Status); Assert.Null(snapshot.Notice);
         using var sharedTransaction = new SemaphoreSlim(1);
         Assert.True(sharedTransaction.Wait(0)); Assert.False(sharedTransaction.Wait(0));
     }
@@ -255,8 +255,8 @@ public class PortalTests
     {
         var instant = new DateTimeOffset(2024,1,1,12,30,0,TimeSpan.Zero);
         Assert.Equal("09:30",ReceiptFormat.Time(instant,TimeSpan.FromHours(-3)));
-        Assert.Contains("80,00",ReceiptFormat.Money(Pending.Cents)); Assert.Equal("aceito",Pending.Status);
-        PaymentView Impure(PaymentView input) => input with { Status = "liquidado" };
+        Assert.Contains("80,00",ReceiptFormat.Money(Pending.Cents)); Assert.Equal("accepted",Pending.Status);
+        PaymentView Impure(PaymentView input) => input with { Status = "settled" };
         Assert.NotEqual(Pending.Status,Impure(Pending).Status);
     }
 }
