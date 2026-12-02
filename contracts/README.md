@@ -1,13 +1,13 @@
-# Contratos HTTP do laboratório Pix
+# Pix lab HTTP contracts
 
-Abra a coleção `bruno/` no Bruno, selecione o ambiente **Local** e execute em ordem. As requisições exercitam a fronteira pública do PSP e os contratos externos do participante e do diretório fictícios. O ambiente local aponta para o PSP em `localhost:5100` e o participante em `localhost:5101`.
+Open the `bruno/` collection in Bruno, select the **Local** environment and run it in order. Requests exercise the PSP's public boundary and the external contracts of the fictional participant and directory. The local environment points to the PSP at `localhost:5100` and the participant at `localhost:5101`.
 
-A iniciação usa um centavo da conta sintética `conta-b` e a mesma chave de idempotência em cada execução. Os IDs retornados passam para as requisições de repetição e consulta. O pagamento utilizado nos testes diretos do participante tem identidade exclusiva da coleção. A coleção pode ser repetida na mesma instalação.
+Initiation uses one cent from the synthetic `account-b` account and the same idempotency key on each run. Returned IDs are passed to repeat and query requests. The payment used in direct participant tests has an identity unique to the collection. The collection can be rerun on the same installation.
 
-Na CI, a partir de `contracts/bruno`, execute `bru run --env Local --reporter-junit /caminho/contratos.xml`. A suíte xUnit cobre concorrência, falhas após commit e efeitos nos saldos. Inicialização e configuração da infraestrutura estão no README do repositório.
+In CI, from `contracts/bruno`, run `bru run --env Local --reporter-junit /path/contracts.xml`. The xUnit suite covers concurrency, post-commit failures and effects on balances. Infrastructure setup and configuration are in the repository README.
 
-Na devolução voluntária, `X-Client-Id` identifica o cliente técnico e `X-Receiver-Account` declara, apenas na simulação, a conta recebedora original. A coleção cobre devolução parcial, repetição da mesma operação, valor acumulado acima da liquidação e tentativa por outro titular. A liquidação original conserva sua identidade.
+For voluntary returns, `X-Client-Id` identifies the technical client and `X-Receiver-Account` declares the original receiving account only in the simulation. The collection covers partial return, repetition of the same operation, cumulative amount above settlement and an attempt by another account holder. The original settlement retains its identity.
 
-## Entrega assíncrona
+## Asynchronous delivery
 
-O contrato do envelope `pix.liquidacoes` está em [pix-liquidacao.v1.schema.json](events/pix-liquidacao.v1.schema.json). `eventId` identifica uma publicação lógica e deve sobreviver à reentrega. `paymentId` identifica a instrução no PSP. O worker busca no armazenamento o valor, o destino e a identidade da operação externa. O recebimento de uma versão maior desconhecida deve levar à fila de mensagens mortas. As fixtures em [events/fixtures](events/fixtures) representam uma versão histórica, um campo opcional e uma quebra de versão.
+The `pix.liquidacoes` envelope contract is in [pix-settlement.v1.schema.json](events/pix-settlement.v1.schema.json). `eventId` identifies a logical publication and must survive redelivery. `paymentId` identifies the PSP instruction. The worker retrieves the amount, destination and external operation identity from storage. An unknown higher version should go to the dead-letter queue. Fixtures in [events/fixtures](events/fixtures) represent a historical version, an optional field and a breaking version change.

@@ -11,7 +11,7 @@ namespace Pix.Integration.Tests;
 public sealed class OutboxTraceTests(IsolatedPixDatabase db) : IClassFixture<IsolatedPixDatabase>
 {
     [Fact]
-    public async Task Repeticao_preserva_trace_da_outbox_e_reentrega_preserva_header_do_publicador()
+    public async Task Retry_preserves_outbox_trace_and_redelivery_preserves_publisher_header()
     {
         using var limit = new CancellationTokenSource(TimeSpan.FromSeconds(45));
         var stop = limit.Token;

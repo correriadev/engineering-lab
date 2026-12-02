@@ -27,7 +27,7 @@ public static class BrowserDrafts
     public static Draft Restore(string json, long authoritativeBalance)
     {
         var draft = JsonSerializer.Deserialize<Draft>(json) ?? throw new FormatException();
-        if (draft.Amount <= 0 || draft.Amount > authoritativeBalance) throw new InvalidOperationException("saldo");
+        if (draft.Amount <= 0 || draft.Amount > authoritativeBalance) throw new InvalidOperationException("balance");
         return draft;
     }
 }
@@ -84,7 +84,7 @@ public sealed class ReloadIntent
 public interface IReconciliationView { void Show(string text); }
 public sealed class ReconciliationPresenter(IReconciliationView view)
 {
-    public void Present(PaymentView? value) => view.Show(value?.Status ?? "sem dados");
+    public void Present(PaymentView? value) => view.Show(value?.Status ?? "no data");
 }
 public sealed class DraftViewModel : INotifyPropertyChanged
 {
@@ -92,7 +92,7 @@ public sealed class DraftViewModel : INotifyPropertyChanged
     public bool CanSubmit { get; private set; } = true;
     public void Apply(string status)
     {
-        CanSubmit = status == "rascunho";
+        CanSubmit = status == "draft";
         PropertyChanged?.Invoke(this, new(nameof(CanSubmit)));
     }
 }
@@ -129,8 +129,8 @@ public static class PartialReceipt
 public sealed record TrackingText(string Label, long AsOf)
 {
     public static TrackingText From(PaymentView p, long asOf) =>
-        new(p.Status switch { "liquidado" => "Pagamento confirmado", "rejeitado" => "Pagamento recusado",
-            _ => "Aguardando confirmação" }, asOf);
+        new(p.Status switch { "settled" => "Payment confirmed", "rejected" => "Payment rejected",
+            _ => "Awaiting confirmation" }, asOf);
 }
 public sealed class DraftSessions
 {

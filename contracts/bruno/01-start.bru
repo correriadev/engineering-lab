@@ -1,35 +1,35 @@
 meta {
-  name: Iniciar Pix e guardar identidades
+  name: Start Pix and save identities
   type: http
   seq: 1
 }
 
 post {
-  url: {{pspUrl}}/pix/pagamentos
+  url: {{pspUrl}}/pix/payments
   body: json
   auth: none
 }
 
 headers {
   X-Client-Id: bruno-lab-pix
-  Idempotency-Key: contrato-estavel-01
+  Idempotency-Key: stable-contract-01
 }
 
 body:json {
   {
-    "pagador": "conta-b",
-    "recebedor": "bruno-destino",
-    "valorCentavos": 1
+    "payer": "account-b",
+    "receiver": "bruno-destination",
+    "amountCents": 1
   }
 }
 
 tests {
-  test("Aceite carrega as identidades que acompanham o Pix", function () {
+  test("Acceptance carries the identities associated with the Pix", function () {
     expect(res.getStatus()).to.equal(202);
     const body = res.getBody();
     expect(body.paymentId).to.be.a("string").and.not.empty;
     expect(body.endToEndId).to.be.a("string").and.not.empty;
-    expect(body.status).to.be.oneOf(["aceito", "em_conciliacao", "liquidado"]);
+    expect(body.status).to.be.oneOf(["accepted", "reconciling", "settled"]);
     bru.setVar("paymentId", body.paymentId);
     bru.setVar("endToEndId", body.endToEndId);
   });

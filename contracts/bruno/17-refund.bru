@@ -1,31 +1,31 @@
 meta {
-  name: Repetir a mesma devolução
+  name: Refund part of the settled amount
   type: http
-  seq: 18
+  seq: 17
 }
 
 put {
-  url: {{participantUrl}}/liquidacoes/EBRUNOR01
+  url: {{participantUrl}}/settlements/EBRUNOR01
   body: json
   auth: none
 }
 
 body:json {
   {
-    "pagador": "destino-bruno",
-    "recebedor": "origem-bruno",
-    "valorCentavos": 419,
+    "payer": "bruno-destination",
+    "receiver": "bruno-origin",
+    "amountCents": 419,
     "originalEndToEndId": "EBRUNO00000000000000000000000001"
   }
 }
 
 tests {
-  test("Repetir a mesma devolução", function () {
+  test("Refund part of the settled amount", function () {
     expect(res.getStatus()).to.equal(200);
     const item = res.getBody();
-    expect(item.status).to.equal("liquidado");
+    expect(item.status).to.equal("settled");
     expect(item.endToEndId).to.equal("EBRUNOR01");
     expect(item.originalEndToEndId).to.equal("EBRUNO00000000000000000000000001");
-    expect(item.valorCentavos).to.equal(419);
+    expect(item.amountCents).to.equal(419);
   });
 }

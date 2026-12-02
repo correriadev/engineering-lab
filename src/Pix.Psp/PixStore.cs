@@ -5,12 +5,12 @@ using Pix.Domain;
 
 namespace Pix.Psp;
 
-public sealed record OutboxEntry(Guid EventId, Guid PaymentId, string EndToEndId, string Pagador, string Recebedor, long ValorCentavos)
+public sealed record OutboxEntry(Guid EventId, Guid PaymentId, string EndToEndId, string Payer, string Receiver, long AmountCents)
 {
     public string? OriginalEndToEndId { get; init; }
     public string? TraceParent { get; init; }
 }
-public sealed record Account(string AccountId, long DisponivelCentavos, long ReservadoCentavos, long DebitadoCentavos, long DevolvidoCentavos);
+public sealed record Account(string AccountId, long AvailableCents, long ReservedCents, long DebitedCents, long RefundedCents);
 
 public sealed partial class PixStore(string connectionString)
 {
@@ -72,7 +72,7 @@ public sealed partial class PixStore(string connectionString)
     public Task<Payment> CreatePaymentAsync(string clientId, string idempotencyKey, PaymentRequest request, CancellationToken token)
     {
         request.Validate();
-        return CreateAsync(clientId, idempotencyKey, request.Pagador, request.Recebedor, request.ValorCentavos, null, request.PixKey, null, token);
+        return CreateAsync(clientId, idempotencyKey, request.Payer, request.Receiver, request.AmountCents, null, request.PixKey, null, token);
     }
 
     public Task<Payment> CreateRefundAsync(string clientId, string idempotencyKey, Guid originalPaymentId, long amountCents, string receiverAccount, CancellationToken token)
@@ -136,7 +136,7 @@ public sealed partial class PixStore(string connectionString)
     }
 
     private static Payment ReadPayment(SqlDataReader reader) =>
-        new Payment(reader.GetGuid(0), reader.GetString(1), reader.GetString(2), reader.GetString(3), reader.GetInt64(4), reader.GetString(5))
+        new Payment(reader.GetGuid(0), reader.GetString(1), reader.GetString(2), reader.GetString(3), reader.GetInt64(4), PixRules.FromStoredStatus(reader.GetString(5)))
         {
             OriginalEndToEndId = reader.IsDBNull(6) ? null : reader.GetString(6),
             PixKey = reader.IsDBNull(7) ? null : reader.GetString(7)
@@ -264,7 +264,7 @@ public sealed partial class PixStore(string connectionString)
         using var command = new SqlCommand(ApplySql, connection);
         command.Parameters.Add("@eventId", SqlDbType.UniqueIdentifier).Value = eventId;
         command.Parameters.Add("@paymentId", SqlDbType.UniqueIdentifier).Value = paymentId;
-        command.Parameters.Add("@status", SqlDbType.VarChar, 20).Value = status;
+        command.Parameters.Add("@status", SqlDbType.VarChar, 20).Value = PixRules.ToStoredStatus(status);
         return (bool)(await ExecuteScalarAsync(command, token))!;
     }
 

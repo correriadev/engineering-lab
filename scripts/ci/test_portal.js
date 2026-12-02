@@ -7,7 +7,7 @@ function portal(fetch) {
   const storage = new Map();
   const handlers = {};
   let nextId = 0;
-  let fields = {pagador: 'conta-a', recebedor: 'conta-b', valor: '80,00'};
+  let fields = {payer: 'account-a', receiver: 'account-b', amount: '80,00'};
   const transfer = {
     addEventListener: (_, handler) => { handlers.submit = handler; },
     querySelector: () => ({disabled: false})
@@ -29,7 +29,7 @@ function portal(fetch) {
   };
   vm.runInNewContext(fs.readFileSync('src/Pix.Psp/wwwroot/portal.js', 'utf8'), context);
   return {context, sessionStorage, submit: () => handlers.submit({preventDefault() {}}),
-    setAmount: value => { fields = {...fields, valor: value}; }};
+    setAmount: value => { fields = {...fields, amount: value}; }};
 }
 
 test('an unresolved payment keeps its key across another attempted payment', async () => {
@@ -67,4 +67,17 @@ test('an unresolved intent saved by the previous portal version keeps its key', 
   assert.equal(app.context.loadIntent('old'), 'old-key');
   app.context.completeIntent('old', 'old-key');
   assert.equal(JSON.parse(app.sessionStorage.getItem('pix-open-intent')).length, 1);
+});
+
+test('a payment pending under the previous request signature reuses its key', async () => {
+  let usedKey;
+  const app = portal(async (_url, request) => {
+    usedKey = request.headers['Idempotency-Key'];
+    return {ok: true, json: async () => ({paymentId: 'payment'})};
+  });
+  const signature = JSON.stringify({pagador: 'account-a', recebedor: 'account-b', valorCentavos: 8000});
+  app.sessionStorage.setItem('pix-open-intent', JSON.stringify({signature, key: 'legacy-key'}));
+  await app.submit();
+  assert.equal(usedKey, 'legacy-key');
+  assert.equal(app.sessionStorage.getItem('pix-open-intent'), null);
 });

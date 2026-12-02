@@ -117,7 +117,7 @@ public sealed class VirtualReceipt(string id, Func<string, string> load)
 
 public sealed record SettlementWire(
     [property: JsonPropertyName("endToEndId"), JsonRequired] string Id,
-    [property: JsonPropertyName("valorCentavos"), JsonRequired] long Cents,
+    [property: JsonPropertyName("amountCents"), JsonRequired] long Cents,
     [property: JsonPropertyName("status"), JsonRequired] string Status);
 
 public static class SettlementReader
@@ -129,8 +129,8 @@ public static class SettlementReader
             throw new JsonException("Invalid settlement");
         return new(wire.Id, wire.Cents, wire.Status switch
         {
-            "liquidado" => Outcome.Settled,
-            "rejeitado" => Outcome.Rejected,
+            "settled" => Outcome.Settled,
+            "rejected" => Outcome.Rejected,
             _ => Outcome.Unknown
         });
     }

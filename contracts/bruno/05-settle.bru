@@ -1,0 +1,31 @@
+meta {
+  name: Settle at the participant
+  type: http
+  seq: 5
+}
+
+put {
+  url: {{participantUrl}}/settlements/EBRUNO00000000000000000000000001
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "payer": "bruno-origin",
+    "receiver": "bruno-destination",
+    "amountCents": 819
+  }
+}
+
+tests {
+  test("The external contract records the agreed data and stable identity", function () {
+    expect(res.getStatus()).to.equal(200);
+    const item = res.getBody();
+    expect(item.endToEndId).to.equal("EBRUNO00000000000000000000000001");
+    expect(item.payer).to.equal("bruno-origin");
+    expect(item.receiver).to.equal("bruno-destination");
+    expect(item.amountCents).to.equal(819);
+    expect(item.status).to.equal("settled");
+  });
+}

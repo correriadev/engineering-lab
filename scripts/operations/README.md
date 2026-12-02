@@ -1,15 +1,15 @@
-# Exercício operacional do Pix
+# Pix operations exercise
 
-O workflow executa o perfil `prolonged` em agendamento e por `workflow_dispatch`: o worker fica parado por pelo menos 120 segundos enquanto 120 pagamentos sintéticos são enviados a aproximadamente um por segundo. No PR que altera este workflow ou os arquivos nesta pasta, o perfil `smoke` usa 12 segundos e 12 pagamentos para validar o próprio exercício antes do merge. O PR usa apenas token de leitura e nenhuma credencial de ambiente ou segredo.
+The workflow runs the `prolonged` profile on a schedule and via `workflow_dispatch`: the worker is stopped for at least 120 seconds while 120 synthetic payments are submitted at approximately one per second. For a PR that changes this workflow or files in this directory, the `smoke` profile uses 12 seconds and 12 payments to validate the exercise before merging. The PR uses only a read-only token and no environment credentials or secrets.
 
-A execução usa um projeto Compose, portas, senhas, contas e volumes exclusivos e descartáveis. O worker interrompido inclui o relay e o consumidor; a indisponibilidade medida é **do worker inteiro**, não da contraparte ou do broker. A idade e o backlog referem-se a eventos ainda não publicados na Outbox. O tempo de recuperação é medido a partir da tentativa de iniciar o worker até a Outbox esvaziar e todos os pagamentos terem sido liquidados, limitado a 180 segundos. A taxa de aceitação e o p95 são medidos no cliente HTTP durante a indisponibilidade; a taxa de liquidação é a quantidade dividida pelo tempo de recuperação. Não são metas de produção nem benchmark de capacidade.
+Each run uses a separate, disposable Compose project, ports, passwords, accounts, and volumes. The stopped worker includes the relay and consumer; the measured downtime applies to the **entire worker**, not the counterparty or broker. Age and backlog refer to unpublished Outbox events. Recovery time is measured from the attempt to start the worker until the Outbox is empty and all payments are settled, with a 180-second limit. Acceptance rate and p95 are measured by the HTTP client during downtime; settlement rate is the number settled divided by recovery time. These are not production targets or capacity benchmarks.
 
-O artefato `evidence.json` contém as amostras, contagens, tempos e uma linha de conciliação para cada pagamento, incluindo débito e saldo no PSP e efeito no extrato independente. As identidades são sintéticas e exclusivas da execução. Erros são registrados pelo tipo, sem logs ou corpos de resposta. Se o exercício falhar antes de criar o arquivo de evidência, o workflow poderá não gerar artefato.
+The `evidence.json` artifact contains samples, counts, timings, and a reconciliation row for each payment, including the PSP debit and balance and the effect on the independent statement. Identities are synthetic and unique to each run. Errors are recorded by type, without logs or response bodies. If the exercise fails before creating the evidence file, the workflow may not produce an artifact.
 
-Para ensaiar localmente, com Docker Compose recente e acesso às imagens necessárias:
+To rehearse locally with a recent Docker Compose and access to the required images:
 
-```bash
-OPS_PROFILE=smoke scripts/operations/run.sh
+```sh
+OPS_PROFILE=smoke bash scripts/operations/run.sh
 ```
 
-Sem `OPS_PROFILE`, é executado o perfil prolongado. O encerramento normal, erro ou interrupção aciona a remoção dos containers, volumes e imagens específicas do projeto. O arquivo de evidência fica em `artifacts/operations/evidence.json`.
+Without `OPS_PROFILE`, the prolonged profile runs. Normal completion, error, or interruption triggers removal of the project's containers, volumes, and images. The evidence file remains at `artifacts/operations/evidence.json`.

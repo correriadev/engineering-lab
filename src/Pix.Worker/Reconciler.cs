@@ -28,7 +28,7 @@ internal sealed class Reconciler(PixStore store, ParticipantClient participant, 
                     var parent = await store.GetPaymentTraceAsync(payment.PaymentId, stop);
                     using var span = SettlementTrace.Start("pix.reconcile", ActivityKind.Internal, parent, logger);
                     var outcome = await participant.ResolveAsync(payment, consultFirst: true, stop);
-                    if (outcome != "em_conciliacao")
+                    if (outcome != "reconciling")
                     {
                         // A reconciliation result has its own stable identity, separate from the submitted command.
                         var digest = SHA256.HashData(Encoding.UTF8.GetBytes($"reconciliation/{payment.PaymentId:D}/{outcome}"));

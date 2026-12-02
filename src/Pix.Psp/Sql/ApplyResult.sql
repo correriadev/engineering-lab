@@ -6,13 +6,13 @@ IF @lock < 0 THROW 51020, 'event_lock_failed', 1;
 DECLARE @state varchar(20),@payer nvarchar(100),@receiver nvarchar(100),@amount bigint,@originalId uniqueidentifier;
 SELECT @state = Status,@payer = Pagador,@receiver = Recebedor,@amount = ValorCentavos,@originalId = OriginalPaymentId
 FROM dbo.Payments WITH (UPDLOCK) WHERE PaymentId = @paymentId;
-IF @state IS NULL THROW 51004, 'pagamento_inexistente', 1;
+IF @state IS NULL THROW 51004, 'payment_not_found', 1;
 
 DECLARE @seen uniqueidentifier;
 SELECT @seen = PaymentId FROM dbo.Inbox WHERE EventId = @eventId;
-IF @seen IS NOT NULL AND @seen <> @paymentId THROW 51012, 'evento_conflitante', 1;
+IF @seen IS NOT NULL AND @seen <> @paymentId THROW 51012, 'conflicting_event', 1;
 IF @state IN ('liquidado','rejeitado') AND @status IN ('liquidado','rejeitado') AND @state <> @status
-    THROW 51007, 'resultado_conflitante', 1;
+    THROW 51007, 'conflicting_result', 1;
 IF @seen IS NULL
     INSERT INTO dbo.Inbox(EventId, Status, PaymentId) VALUES (@eventId, @status, @paymentId);
 ELSE IF @status IN ('liquidado','rejeitado')

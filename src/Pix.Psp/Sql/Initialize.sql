@@ -55,8 +55,11 @@ BEGIN
         CreatedAt datetime2(3) NOT NULL DEFAULT SYSUTCDATETIME()
     );
     CREATE INDEX IX_Ledger_Account ON dbo.Ledger(AccountId,Kind) INCLUDE(AmountCents);
-    INSERT INTO dbo.Accounts(AccountId, AvailableCents) VALUES (N'conta-a', 10000),(N'conta-b',10000);
+    INSERT INTO dbo.Accounts(AccountId, AvailableCents) VALUES (N'conta-a', 10000),(N'conta-b',10000),(N'account-a',10000),(N'account-b',10000);
 END;
+-- Make the English demo accounts available after upgrading an existing database.
+IF NOT EXISTS (SELECT 1 FROM dbo.Accounts WHERE AccountId=N'account-a') INSERT INTO dbo.Accounts(AccountId, AvailableCents) VALUES (N'account-a', 10000);
+IF NOT EXISTS (SELECT 1 FROM dbo.Accounts WHERE AccountId=N'account-b') INSERT INTO dbo.Accounts(AccountId, AvailableCents) VALUES (N'account-b', 10000);
 IF COL_LENGTH('dbo.Outbox','TraceParent') IS NULL
     ALTER TABLE dbo.Outbox ADD TraceParent varchar(55) NULL;
 
@@ -132,12 +135,12 @@ BEGIN
     IF EXISTS (
         SELECT 1 FROM inserted i JOIN dbo.Inbox b WITH (UPDLOCK,HOLDLOCK) ON b.EventId=i.EventId
         WHERE b.PaymentId <> i.PaymentId
-    ) THROW 51012, ''evento_conflitante'', 1;
+    ) THROW 51012, ''conflicting_event'', 1;
     IF EXISTS (
         SELECT 1 FROM inserted i JOIN dbo.Inbox b WITH (UPDLOCK,HOLDLOCK) ON b.EventId=i.EventId
         WHERE b.Status IN (''liquidado'',''rejeitado'') AND i.Status IN (''liquidado'',''rejeitado'')
           AND b.Status <> i.Status
-    ) THROW 51007, ''resultado_conflitante'', 1;
+    ) THROW 51007, ''conflicting_result'', 1;
 
     UPDATE b SET Status=i.Status
     FROM dbo.Inbox b JOIN inserted i ON b.EventId=i.EventId

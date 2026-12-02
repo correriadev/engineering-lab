@@ -107,7 +107,7 @@ public class CapacityTests(ITestOutputHelper output)
         Assert.Throws<IOException>(() => Fail());
         Assert.Equal(2, calls);
         clock += 5;
-        Assert.Equal("liquidado", circuit.Query(() => "liquidado"));
+        Assert.Equal("settled", circuit.Query(() => "settled"));
         Assert.Equal("ok", circuit.Query(() => "ok"));
     }
 
@@ -115,12 +115,12 @@ public class CapacityTests(ITestOutputHelper output)
     public void Fallback_exposes_age_and_source_instead_of_assuming_success()
     {
         Observation Offline() => throw new IOException();
-        var last = new Observation("pendente", 4, "parceiro");
+        var last = new Observation("pending", 4, "partner");
         var observation = PartnerQueries.WithFallback(Offline, last);
-        Assert.Equal(new Observation("pendente", 4, "cache"), observation);
+        Assert.Equal(new Observation("pending", 4, "cache"), observation);
         Observation unsafeDefault;
         try { unsafeDefault = Offline(); }
-        catch (IOException) { unsafeDefault = new("liquidado", 9, "default"); }
+        catch (IOException) { unsafeDefault = new("settled", 9, "default"); }
         Assert.NotEqual(last.Status, unsafeDefault.Status);
     }
 

@@ -14,11 +14,11 @@ class ReportConversion(unittest.TestCase):
             (raw / "Pix.E2E.Tests.trx").write_text(
                 '<TestRun xmlns="urn:test"><Results><UnitTestResult testName="pix80" testId="p" '
                 'startTime="2025-01-01T10:00:00Z" endTime="2025-01-01T10:00:01Z" outcome="Failed">'
-                '<Output><StdOut>debito=160</StdOut><ErrorInfo><Message>duplicate</Message>'
+                '<Output><StdOut>debit=160</StdOut><ErrorInfo><Message>duplicate</Message>'
                 '</ErrorInfo></Output></UnitTestResult></Results><TestDefinitions>'
                 '<UnitTest id="p"><TestMethod className="Pix.Cases"/></UnitTest>'
                 '</TestDefinitions></TestRun>')
-            (raw / "bruno.xml").write_text('<testsuites><testsuite><testcase classname="participante" '
+            (raw / "bruno.xml").write_text('<testsuites><testsuite><testcase classname="participant" '
                                          'name="status" time=".02"/></testsuite></testsuites>')
             convert(raw, output)
             cases = {c["name"]: c for c in (json.loads(f.read_text()) for f in output.glob("*-result.json"))}
@@ -26,7 +26,7 @@ class ReportConversion(unittest.TestCase):
             failed = cases["pix80"]
             self.assertEqual("failed", failed["status"])
             self.assertEqual("duplicate", failed["statusDetails"]["message"])
-            self.assertEqual("debito=160", (output / failed["attachments"][0]["source"]).read_text())
+            self.assertEqual("debit=160", (output / failed["attachments"][0]["source"]).read_text())
             self.assertEqual("passed", cases["status"]["status"])
 
     def test_empty_suite_fails(self):
@@ -55,14 +55,14 @@ class ReportConversion(unittest.TestCase):
                    '</TestDefinitions></TestRun>')
             (raw / (project + ".trx")).write_text(trx)
             key = project, cls, method
-            record = dict(scenario="R$ 80", counterexample="Double debit", capability="Saldo",
+            record = dict(scenario="R$ 80", counterexample="Double debit", capability="Balance",
                           module=2, testClass=cls, testMethod=method, pattern="Money", source="https://example.org/")
             clean_reports(raw, clean)
             self.assertTrue(convert(clean, out, catalogue={key:record}, coverage=out / "coverage.json"))
             result = json.loads(next(out.glob("*-result.json")).read_text())
             self.assertIn("Double debit", result["description"])
             self.assertIn({"name":"story","value":"Money"}, result["labels"])
-            self.assertIn({"name":"feature","value":"Saldo"}, result["labels"])
+            self.assertIn({"name":"feature","value":"Balance"}, result["labels"])
             files = list(clean.iterdir()) + list(out.iterdir())
             evidence = "\n".join(p.read_text() for p in files)
             for term in ("testpass", "synthetic-secret", "some-token", "sql-secret", "Server=sql"):
@@ -103,4 +103,4 @@ class ReportConversion(unittest.TestCase):
             for suite in ("upgrade", "operations"):
                 [details] = [a for a in cases[suite]["attachments"] if a["type"] == "application/json"]
                 self.assertEqual([{"result": "passed"}], json.loads((out / details["source"]).read_text()))
-                self.assertIn({"name": "parentSuite", "value": "Operação"}, cases[suite]["labels"])
+                self.assertIn({"name": "parentSuite", "value": "Operations"}, cases[suite]["labels"])

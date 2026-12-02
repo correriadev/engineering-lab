@@ -13,8 +13,8 @@ using Xunit.Sdk;
 namespace Pix.E2E.Tests;
 
 internal sealed record Payment(Guid PaymentId, string EndToEndId, string Status);
-internal sealed record Account(long DisponivelCentavos, long ReservadoCentavos, long DebitadoCentavos);
-internal sealed record Entry(string EndToEndId, string Pagador, string Recebedor, long ValorCentavos,
+internal sealed record Account(long AvailableCents, long ReservedCents, long DebitedCents);
+internal sealed record Entry(string EndToEndId, string Payer, string Receiver, long AmountCents,
     string Status, string? OriginalEndToEndId);
 
 internal sealed class PixScenario : IDisposable
@@ -105,17 +105,17 @@ internal sealed class PixScenario : IDisposable
 
     public async Task RuleAsync(string mode, bool blockQueries)
     {
-        using var reply = await participant.PutAsJsonAsync($"/lab/regras/{Recipient}",
-            new { modo = mode, consultasBloqueadas = blockQueries });
+        using var reply = await participant.PutAsJsonAsync($"/lab/rules/{Recipient}",
+            new { mode = mode, queriesBlocked = blockQueries });
         reply.EnsureSuccessStatusCode();
     }
 
     public Task<HttpResponseMessage> SubmitAsync(string key, long cents, string? recipient = null, string? traceParent = null) =>
-        SendAsync("/pix/pagamentos", key, new { pagador = Payer, recebedor = recipient ?? Recipient, valorCentavos = cents }, traceParent: traceParent);
+        SendAsync("/pix/payments", key, new { payer = Payer, receiver = recipient ?? Recipient, amountCents = cents }, traceParent: traceParent);
 
     public Task<HttpResponseMessage> RefundAsync(Guid original, string key, long cents, string? initiatingReceiver = null,
         string? claimedReceiver = null, bool authorize = true, string? tokenOverride = null) =>
-        SendAsync($"/pix/pagamentos/{original}/devolucoes", key, new { valorCentavos = cents },
+        SendAsync($"/pix/payments/{original}/refunds", key, new { amountCents = cents },
             receiverAccount: initiatingReceiver ?? Recipient, claimedReceiver: claimedReceiver, authorize: authorize,
             tokenOverride: tokenOverride);
 
@@ -164,7 +164,7 @@ internal sealed class PixScenario : IDisposable
     {
         var payment = await UntilAsync(async () =>
         {
-            using var reply = await psp.GetAsync($"/pix/pagamentos/{id}");
+            using var reply = await psp.GetAsync($"/pix/payments/{id}");
             return await ReadAsync<Payment>(reply);
         }, current => current.Status == status, $"PSP {id} to reach {status}");
         Assert.Equal(id, payment.PaymentId);
@@ -191,16 +191,16 @@ internal sealed class PixScenario : IDisposable
 
     public async Task<Entry[]> ExternalLedgerAsync()
     {
-        using var reply = await participant.GetAsync("/extrato");
+        using var reply = await participant.GetAsync("/statement");
         var ledger = await ReadAsync<Entry[]>(reply);
-        return ledger.Where(e => e.Pagador == Payer || e.Recebedor == Payer).ToArray();
+        return ledger.Where(e => e.Payer == Payer || e.Receiver == Payer).ToArray();
     }
 
     public async Task AssertAccountAsync(long available, long reserved, long debited)
     {
-        using var reply = await psp.GetAsync($"/contas/{Payer}");
+        using var reply = await psp.GetAsync($"/accounts/{Payer}");
         var account = await ReadAsync<Account>(reply);
-        output.WriteLine($"PSP available={account.DisponivelCentavos}, reserved={account.ReservadoCentavos}, debited={account.DebitadoCentavos}");
+        output.WriteLine($"PSP available={account.AvailableCents}, reserved={account.ReservedCents}, debited={account.DebitedCents}");
         Assert.Equal(new Account(available, reserved, debited), account);
     }
 

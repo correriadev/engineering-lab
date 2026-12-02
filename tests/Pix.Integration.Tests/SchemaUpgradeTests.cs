@@ -8,13 +8,13 @@ namespace Pix.Integration.Tests;
 public sealed class LegacyWorkerSchemaUpgradeTests(IsolatedPixDatabase database) : IClassFixture<IsolatedPixDatabase>
 {
     [Fact]
-    public async Task Worker_anterior_conclui_evento_pendente_apos_a_migracao_da_inbox()
+    public async Task Previous_worker_completes_pending_event_after_inbox_migration()
     {
         var payer = await database.SeedAsync();
         var payment = await database.Store.CreatePaymentAsync("legacy", "pending",
             new PaymentRequest(payer, "receiver", 8000), default);
         var eventId = Guid.NewGuid();
-        await database.Store.ApplyResultAsync(eventId, payment.PaymentId, "em_conciliacao", default);
+        await database.Store.ApplyResultAsync(eventId, payment.PaymentId, "reconciling", default);
 
         // The fixture is the exact SQL from commit 304d9eb, used by the old worker.
         using var stream = typeof(LegacyWorkerSchemaUpgradeTests).Assembly.GetManifestResourceStream(
@@ -30,25 +30,25 @@ public sealed class LegacyWorkerSchemaUpgradeTests(IsolatedPixDatabase database)
 
         Assert.True((bool)(await command.ExecuteScalarAsync())!);
         Assert.False((bool)(await command.ExecuteScalarAsync())!);
-        Assert.Equal("liquidado", (await database.Store.GetPaymentAsync(payment.PaymentId, default))!.Status);
+        Assert.Equal("settled", (await database.Store.GetPaymentAsync(payment.PaymentId, default))!.Status);
         Assert.Equal(1L, await database.CountAsync("SELECT COUNT(*) FROM dbo.Inbox WHERE PaymentId=@id", payment.PaymentId));
         Assert.Equal(1L, await database.CountAsync("SELECT COUNT(*) FROM dbo.Ledger WHERE PaymentId=@id AND Kind='debito'", payment.PaymentId));
         var account = await database.Store.GetAccountAsync(payer, default);
-        Assert.Equal(2000L, account!.DisponivelCentavos);
-        Assert.Equal(0L, account.ReservadoCentavos);
-        Assert.Equal(8000L, account.DebitadoCentavos);
+        Assert.Equal(2000L, account!.AvailableCents);
+        Assert.Equal(0L, account.ReservedCents);
+        Assert.Equal(8000L, account.DebitedCents);
     }
 }
 
 public sealed class SchemaUpgradeTests(IsolatedPixDatabase database) : IClassFixture<IsolatedPixDatabase>
 {
     [Fact]
-    public async Task Volume_anterior_conserva_reserva_lancamento_idempotencia_e_observacoes_do_evento()
+    public async Task Previous_volume_preserves_reservation_ledger_idempotency_and_event_observations()
     {
         var store = database.Store;
         var payer = await database.SeedAsync();
-        var request = new PaymentRequest(payer, "externa", 8000);
-        var payment = await store.CreatePaymentAsync("cliente", "legado", request, default);
+        var request = new PaymentRequest(payer, "external", 8000);
+        var payment = await store.CreatePaymentAsync("client", "legacy", request, default);
         var eventId = Guid.NewGuid();
         await store.ApplyResultAsync(eventId, payment.PaymentId, PixRules.Settled, default);
 
@@ -78,9 +78,9 @@ public sealed class SchemaUpgradeTests(IsolatedPixDatabase database) : IClassFix
         }
 
         await Task.WhenAll(store.InitializeAsync(default), store.InitializeAsync(default));
-        var replay = await store.CreatePaymentAsync("cliente", "legado", request, default);
+        var replay = await store.CreatePaymentAsync("client", "legacy", request, default);
         Assert.Equal(payment.PaymentId, replay.PaymentId);
-        Assert.Equal(8000L, (await store.GetAccountAsync(payer, default))!.DebitadoCentavos);
+        Assert.Equal(8000L, (await store.GetAccountAsync(payer, default))!.DebitedCents);
         Assert.Equal(2, await database.CountAsync("SELECT COUNT(*) FROM dbo.InboxLegacyObservations WHERE PaymentId=@id", payment.PaymentId));
         Assert.Equal(1, await database.CountAsync("SELECT COUNT(*) FROM dbo.Inbox WHERE PaymentId=@id", payment.PaymentId));
         Assert.Single(await store.GetPendingOutboxAsync(10, default));

@@ -62,9 +62,9 @@ public class ConcurrencyTests
         Action<string> Bind(string id) => status => statuses[id] = status;
         var delivered = Bind(selected);
         Action<string> lateBinding = status => statuses[selected] = status;
-        selected = "b"; delivered("liquidado");
-        Assert.Equal("liquidado", statuses["a"]); Assert.False(statuses.ContainsKey("b"));
-        lateBinding("liquidado"); Assert.Equal("liquidado", statuses["b"]);
+        selected = "b"; delivered("settled");
+        Assert.Equal("settled", statuses["a"]); Assert.False(statuses.ContainsKey("b"));
+        lateBinding("settled"); Assert.Equal("settled", statuses["b"]);
     }
 
     [Fact, Trait("Pattern", "Double-Checked Locking")]
@@ -179,13 +179,13 @@ public class ConcurrencyTests
     {
         await Assert.ThrowsAsync<TimeoutException>(() => AsyncStatus.FromCallback((_, fail, _) => fail(new TimeoutException())));
         await Assert.ThrowsAnyAsync<OperationCanceledException>(() => AsyncStatus.FromCallback((_, _, cancel) => cancel()));
-        Assert.Equal("liquidado", await AsyncStatus.FromCallback((ok, _, _) => ok("liquidado")));
+        Assert.Equal("settled", await AsyncStatus.FromCallback((ok, _, _) => ok("settled")));
         async Task<string> TimeoutAsSuccess(Task<string> query)
         {
             try { return await query; }
-            catch (TimeoutException) { return "liquidado"; }
+            catch (TimeoutException) { return "settled"; }
         }
-        Assert.Equal("liquidado", await TimeoutAsSuccess(Task.FromException<string>(new TimeoutException())));
+        Assert.Equal("settled", await TimeoutAsSuccess(Task.FromException<string>(new TimeoutException())));
     }
 
     [Fact, Trait("Pattern", "Reactor")]

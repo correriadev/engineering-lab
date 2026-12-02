@@ -77,8 +77,8 @@ def execute():
             time.sleep(max(0, started + i * DURATION / COUNT - time.monotonic()))
             begin = time.monotonic()
             try:
-                reply = http("PIX_PSP_URL", "/pix/pagamentos",
-                             {"pagador": payer, "recebedor": PREFIX + "-receiver", "valorCentavos": 8000},
+                reply = http("PIX_PSP_URL", "/pix/payments",
+                             {"payer": payer, "receiver": PREFIX + "-receiver", "amountCents": 8000},
                              {"X-Client-Id": payer, "Idempotency-Key": uuid.uuid4().hex})
                 submitted.append({"payer": payer, "paymentId": str(uuid.UUID(reply["paymentId"])),
                                   "endToEndId": reply["endToEndId"]})
@@ -98,7 +98,7 @@ def execute():
         report["request_latency_median_ms"] = round(statistics.median(latencies), 3)
         if errors or len(submitted) != COUNT or before["backlog"] != COUNT or before["oldest_ms"] <= 0:
             raise AssertionError("Submission or outage backlog invariant failed")
-        if http("PIX_PARTICIPANT_URL", "/extrato"):
+        if http("PIX_PARTICIPANT_URL", "/statement"):
             raise AssertionError("External effects appeared during worker outage")
     finally:
         recovery_started = time.monotonic()
@@ -116,13 +116,13 @@ def execute():
     report["recovery_seconds"] = round(time.monotonic() - recovery_started, 3)
     report["recovery_settlement_rate_per_second"] = round(COUNT / max(report["recovery_seconds"], .001), 3)
     rows = query("SELECT CONVERT(varchar(36),p.PaymentId) AS paymentId,p.EndToEndId AS endToEndId, "
-                 "p.Pagador AS payer,p.Status AS status,a.AvailableCents AS availableCents, "
+                 "p.Pagador AS payer,CASE p.Status WHEN 'liquidado' THEN 'settled' ELSE p.Status END AS status,a.AvailableCents AS availableCents, "
                  "a.ReservedCents AS reservedCents, "
                  "(SELECT COUNT(*) FROM dbo.Ledger l WHERE l.PaymentId=p.PaymentId AND l.Kind='debito') AS debitCount, "
                  "(SELECT COALESCE(SUM(l.AmountCents),0) FROM dbo.Ledger l WHERE l.PaymentId=p.PaymentId AND l.Kind='debito') AS debitCents "
                  "FROM dbo.Payments p JOIN dbo.Accounts a ON a.AccountId=p.Pagador "
                  f"WHERE p.Pagador LIKE '{PREFIX}%' FOR JSON PATH")
-    external = http("PIX_PARTICIPANT_URL", "/extrato")
+    external = http("PIX_PARTICIPANT_URL", "/statement")
     counts = Counter(e["endToEndId"] for e in external)
     by_id = {e["endToEndId"]: e for e in external}
     expected = {p["paymentId"].lower(): p for p in submitted}
@@ -132,15 +132,15 @@ def execute():
         original = expected.pop(row["paymentId"].lower(), {})
         entry = by_id.get(row["endToEndId"], {})
         row["externalCount"] = counts[row["endToEndId"]]
-        row["externalCents"] = entry.get("valorCentavos")
+        row["externalCents"] = entry.get("amountCents")
         row["externalStatus"] = entry.get("status")
-        row["externalPayer"] = entry.get("pagador")
-        row["externalReceiver"] = entry.get("recebedor")
+        row["externalPayer"] = entry.get("payer")
+        row["externalReceiver"] = entry.get("receiver")
         row["matched"] = (row["endToEndId"] == original.get("endToEndId") and row["payer"] == original.get("payer")
-                          and row["status"] == "liquidado" and row["availableCents"] == 2000
+                          and row["status"] == "settled" and row["availableCents"] == 2000
                           and row["reservedCents"] == 0 and row["debitCount"] == 1 and row["debitCents"] == 8000
                           and row["externalCount"] == 1 and row["externalCents"] == 8000
-                          and row["externalStatus"] == "liquidado" and row["externalPayer"] == row["payer"]
+                          and row["externalStatus"] == "settled" and row["externalPayer"] == row["payer"]
                           and row["externalReceiver"] == PREFIX + "-receiver")
         report["reconciliation"].append(row)
     report["missing_payments"] = list(expected.values())

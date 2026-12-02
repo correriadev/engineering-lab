@@ -54,7 +54,7 @@ python3 scripts/release/smoke.py
 if [[ "$full" == true ]]; then
   # Run the existing acceptance suites against these exact pulled image digests.
   scripts/ci/test-dotnet.sh all
-  token=$(python3 scripts/ci/lab_token.py conta-b)
+  token=$(python3 scripts/ci/lab_token.py account-b)
   if [[ -n ${GITHUB_ACTIONS:-} ]]; then echo "::add-mask::$token"; fi
   bruno_report="$PWD/artifacts/raw/bruno.xml"
   (cd contracts/bruno && bru run --env Local --env-var "labPayerToken=$token" --reporter-junit "$bruno_report")

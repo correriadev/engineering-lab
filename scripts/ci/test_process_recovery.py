@@ -42,7 +42,7 @@ def initiate():
     key = uuid.uuid4().hex
     payer, receiver = "crash-a-" + key, "crash-b-" + key
     sql(f"INSERT dbo.Accounts(AccountId,AvailableCents) VALUES ('{payer}',10000)")
-    reply = http("PSP", "/pix/pagamentos", {"pagador": payer, "recebedor": receiver, "valorCentavos": 8000},
+    reply = http("PSP", "/pix/payments", {"payer": payer, "receiver": receiver, "amountCents": 8000},
                  {"X-Client-Id": payer, "Idempotency-Key": key})
     return payer, receiver, str(uuid.UUID(reply["paymentId"])), reply["endToEndId"]
 
@@ -50,28 +50,29 @@ def initiate():
 def durable_state(payment):
     return json.loads(sql(
         f"SELECT CAST((SELECT CONVERT(varchar(36),o.EventId) AS eventId, "
-        f"IIF(o.PublishedAt IS NULL,0,1) AS published,p.Status AS status,"
+        f"IIF(o.PublishedAt IS NULL,0,1) AS published,"
+        f"CASE p.Status WHEN 'aceito' THEN 'accepted' WHEN 'liquidado' THEN 'settled' ELSE p.Status END AS status,"
         f"(SELECT COUNT(*) FROM dbo.Ledger l WHERE l.PaymentId=p.PaymentId AND l.Kind='debito') AS localDebits "
         f"FROM dbo.Outbox o JOIN dbo.Payments p ON p.PaymentId=o.PaymentId WHERE p.PaymentId='{payment}' "
         f"FOR JSON PATH,WITHOUT_ARRAY_WRAPPER) AS varchar(2000))"))
 
 
 def statement(external_id):
-    return [row for row in http("PARTICIPANT", "/extrato") if row["endToEndId"] == external_id]
+    return [row for row in http("PARTICIPANT", "/statement") if row["endToEndId"] == external_id]
 
 
 def assert_reserve(payer):
-    account = http("PSP", "/contas/" + payer)
-    assert (account["disponivelCentavos"], account["reservadoCentavos"], account["debitadoCentavos"]) == (2000, 8000, 0)
+    account = http("PSP", "/accounts/" + payer)
+    assert (account["availableCents"], account["reservedCents"], account["debitedCents"]) == (2000, 8000, 0)
 
 
 def assert_converged(payer, payment, external_id):
-    wait_for(lambda: http("PSP", "/pix/pagamentos/" + payment), lambda p: p["status"] == "liquidado", "PSP liquidation")
+    wait_for(lambda: http("PSP", "/pix/payments/" + payment), lambda p: p["status"] == "settled", "PSP liquidation")
     result = wait_for(lambda: durable_state(payment), lambda s: s["published"] == 1 and s["localDebits"] == 1, "outbox and debit")
-    account = http("PSP", "/contas/" + payer)
-    assert (account["disponivelCentavos"], account["reservadoCentavos"], account["debitadoCentavos"]) == (2000, 0, 8000)
+    account = http("PSP", "/accounts/" + payer)
+    assert (account["availableCents"], account["reservedCents"], account["debitedCents"]) == (2000, 0, 8000)
     effects = statement(external_id)
-    assert len(effects) == 1 and effects[0]["valorCentavos"] == 8000
+    assert len(effects) == 1 and effects[0]["amountCents"] == 8000
     print(json.dumps({"paymentId": payment, "endToEndId": external_id, "eventId": result["eventId"],
                       "localDebits": result["localDebits"], "externalEntries": len(effects), "account": account}))
 
@@ -81,7 +82,7 @@ def test_committed_outbox_survives_absent_relay_then_publishes():
     try:
         payer, _, payment, external_id = initiate()
         initial = durable_state(payment)
-        assert initial["published"] == 0 and initial["localDebits"] == 0 and initial["status"] == "aceito"
+        assert initial["published"] == 0 and initial["localDebits"] == 0 and initial["status"] == "accepted"
         assert_reserve(payer)
         assert statement(external_id) == []
         print(json.dumps({"boundary": "commit-before-publish", **initial}))
@@ -103,9 +104,9 @@ def test_worker_killed_after_external_commit_recovers_unacknowledged_delivery():
         wait_for(lambda: subprocess.check_output(["docker", "logs", container], text=True, timeout=10).lower(),
                  lambda log: marker.lower() in log, "worker at post-participant barrier")
         entry = statement(external_id)
-        assert len(entry) == 1 and entry[0]["valorCentavos"] == 8000
+        assert len(entry) == 1 and entry[0]["amountCents"] == 8000
         before_kill = durable_state(payment)
-        assert before_kill["status"] == "aceito" and before_kill["localDebits"] == 0
+        assert before_kill["status"] == "accepted" and before_kill["localDebits"] == 0
         assert_reserve(payer)
         subprocess.run(["docker", "kill", "--signal", "KILL", container], check=True, timeout=20)
         assert subprocess.check_output(["docker", "wait", container], text=True, timeout=20).strip() == "137"

@@ -24,6 +24,7 @@ env.update(PIX_UPGRADE_SQL_PASSWORD='Lab-Upgrade!' + uuid.uuid4().hex,
 compose = ['docker', 'compose', '-p', project, '-f', str(ROOT / 'scripts/upgrade/compose.yml')]
 started = False
 images = []
+legacy_api = True
 
 
 def command(args, *, input=None, quiet=False, timeout=600):
@@ -70,7 +71,8 @@ def http(service, path, payload=None, headers=None):
 def observe(payment):
     payment = str(uuid.UUID(payment))
     return json.loads(sql(f"""SELECT CAST((SELECT CONVERT(varchar(36),o.EventId) AS eventId,
-        IIF(o.PublishedAt IS NULL,0,1) AS published,p.Status AS status,
+        IIF(o.PublishedAt IS NULL,0,1) AS published,
+        CASE p.Status WHEN 'aceito' THEN 'accepted' WHEN 'liquidado' THEN 'settled' ELSE p.Status END AS status,
         (SELECT COUNT(*) FROM dbo.Ledger l WHERE l.PaymentId=p.PaymentId AND l.Kind='debito' AND l.AmountCents=8000) AS localDebits,
         (SELECT COUNT(*) FROM dbo.Ledger l WHERE l.PaymentId=p.PaymentId) AS localEntries
         FROM dbo.Outbox o JOIN dbo.Payments p ON p.PaymentId=o.PaymentId WHERE p.PaymentId='{payment}'
@@ -78,16 +80,29 @@ def observe(payment):
 
 
 def external(end_to_end):
-    return [row for row in http('participant', '/extrato') if row['endToEndId'] == end_to_end]
+    path = '/extrato' if legacy_api else '/statement'
+    rows = [row for row in http('participant', path) if row['endToEndId'] == end_to_end]
+    if legacy_api:
+        # The baseline image predates the English HTTP contract.
+        return [{'endToEndId': row['endToEndId'], 'payer': row['pagador'],
+                 'receiver': row['recebedor'], 'amountCents': row['valorCentavos'],
+                 'status': {'liquidado': 'settled'}.get(row['status'], row['status']),
+                 'originalEndToEndId': row.get('originalEndToEndId')} for row in rows]
+    return rows
 
 
 def account(payer):
-    data = http('psp', '/contas/' + payer)
-    return [data['disponivelCentavos'], data['reservadoCentavos'], data['debitadoCentavos']]
+    data = http('psp', ('/contas/' if legacy_api else '/accounts/') + payer)
+    keys = ('disponivelCentavos', 'reservadoCentavos', 'debitadoCentavos') if legacy_api else (
+        'availableCents', 'reservedCents', 'debitedCents')
+    return [data[key] for key in keys]
 
 
 def submit(payer, receiver, key):
-    return http('psp', '/pix/pagamentos', {'pagador': payer, 'recebedor': receiver, 'valorCentavos': 8000},
+    path = '/pix/pagamentos' if legacy_api else '/pix/payments'
+    payload = ({'pagador': payer, 'recebedor': receiver, 'valorCentavos': 8000} if legacy_api else
+               {'payer': payer, 'receiver': receiver, 'amountCents': 8000})
+    return http('psp', path, payload,
                 {'X-Client-Id': payer, 'Idempotency-Key': key})
 
 
@@ -98,17 +113,19 @@ def seed(payer):
 
 
 def settle(payment, payer, end_to_end):
-    state = wait(lambda: observe(payment), lambda x: x['status'] == 'liquidado' and x['localDebits'] == 1,
+    state = wait(lambda: observe(payment), lambda x: x['status'] == 'settled' and x['localDebits'] == 1,
                  'local liquidation')
     assert state['published'] == 1 and state['localEntries'] == 1, state
     entries = external(end_to_end)
-    assert len(entries) == 1 and entries[0]['valorCentavos'] == 8000 and entries[0]['status'] == 'liquidado', entries
+    assert len(entries) == 1 and entries[0]['amountCents'] == 8000 and entries[0]['status'] == 'settled', entries
     balance = account(payer)
     assert balance == [2000, 0, 8000], balance
     return {'local': state, 'account': balance, 'externalEntries': entries}
 
 
-def set_images(selected):
+def set_images(selected, *, legacy):
+    global legacy_api
+    legacy_api = legacy
     for service, image in selected.items():
         env['PIX_UPGRADE_' + service.upper() + '_IMAGE'] = image
 
@@ -141,7 +158,7 @@ def main():
             raise RuntimeError('git archive failed')
         old = build(Path(temp), 'baseline')
     candidate = dict(zip(('psp', 'worker', 'participant'), supplied)) if all(supplied) else build(ROOT, 'candidate')
-    set_images(old)
+    set_images(old, legacy=True)
     started = True
     dc('up', '-d', 'sql', 'sql-init', 'redis', 'rabbitmq', 'participant', 'psp')
     wait(lambda: http('psp', '/health/ready'), lambda x: x['status'] == 'ready', 'baseline PSP')
@@ -152,7 +169,7 @@ def main():
     original = submit(payer, receiver, key)
     payment, end_to_end = str(uuid.UUID(original['paymentId'])), original['endToEndId']
     pending = observe(payment)
-    assert pending['status'] == 'aceito' and pending['published'] == 0 and pending['localEntries'] == 0, pending
+    assert pending['status'] == 'accepted' and pending['published'] == 0 and pending['localEntries'] == 0, pending
     assert account(payer) == [2000, 8000, 0] and not external(end_to_end)
     env['PIX_UPGRADE_PAUSE_FOR'] = receiver
     dc('up', '-d', '--no-deps', 'worker')
@@ -161,7 +178,7 @@ def main():
     wait(lambda: dc('logs', '--no-color', 'worker', quiet=True).lower(), lambda x: marker in x,
          'old worker before broker ACK')
     before = wait(lambda: observe(payment), lambda x: x['published'] == 1, 'baseline publication marker')
-    assert before['status'] == 'aceito' and before['localEntries'] == 0, before
+    assert before['status'] == 'accepted' and before['localEntries'] == 0, before
     assert account(payer) == [2000, 8000, 0] and len(external(end_to_end)) == 1
     dc('kill', '-s', 'SIGKILL', 'worker')
     migration = (ROOT / 'scripts/upgrade/002_additive.sql').read_text()
@@ -171,7 +188,7 @@ def main():
     assert version.splitlines() == ['1', '256'], version
     assert observe(payment) == before
     env['PIX_UPGRADE_PAUSE_FOR'] = ''
-    set_images(candidate)
+    set_images(candidate, legacy=False)
     dc('up', '-d', '--no-deps', '--force-recreate', 'participant', 'psp')
     wait(lambda: http('psp', '/health/ready'), lambda x: x['status'] == 'ready', 'candidate PSP')
     dc('up', '-d', '--no-deps', '--force-recreate', 'worker')
@@ -189,10 +206,10 @@ def main():
     pending_id = str(uuid.UUID(candidate_payment['paymentId']))
     pending_external_id = candidate_payment['endToEndId']
     candidate_pending = observe(pending_id)
-    assert candidate_pending['status'] == 'aceito' and candidate_pending['published'] == 0 and candidate_pending['localEntries'] == 0, candidate_pending
+    assert candidate_pending['status'] == 'accepted' and candidate_pending['published'] == 0 and candidate_pending['localEntries'] == 0, candidate_pending
     assert account(payer2) == [2000, 8000, 0] and not external(pending_external_id)
 
-    set_images(old)
+    set_images(old, legacy=True)
     dc('up', '-d', '--no-deps', '--force-recreate', 'participant', 'psp')
     wait(lambda: http('psp', '/health/ready'), lambda x: x['status'] == 'ready', 'rolled-back PSP')
     assert submit(payer, receiver, key)['paymentId'].lower() == payment

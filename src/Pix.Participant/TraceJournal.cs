@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Runtime.CompilerServices;
 
 namespace Pix.Participant;
 
@@ -30,11 +31,12 @@ public sealed class TraceJournal(int capacity = 4096)
 
 public static class ParticipantTraceRoutes
 {
-    public static RouteGroupBuilder SettlementRoutesWithTrace(this WebApplication app)
+    private static readonly ConditionalWeakTable<WebApplication, TraceJournal> Journals = new();
+    public static RouteGroupBuilder SettlementRoutesWithTrace(this WebApplication app, string path = "/settlements")
     {
-        var journal = new TraceJournal();
-        app.MapGet("/lab/traces/{traceId}", (string traceId) => Results.Ok(journal.For(traceId)));
-        var group = app.MapGroup("/liquidacoes");
+        var journal = Journals.GetValue(app, _ => new TraceJournal());
+        if (path == "/settlements") app.MapGet("/lab/traces/{traceId}", (string traceId) => Results.Ok(journal.For(traceId)));
+        var group = app.MapGroup(path);
         group.AddEndpointFilter(async (invocation, next) =>
         {
             // Record before a simulated post-commit loss aborts the HTTP response.

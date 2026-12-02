@@ -26,16 +26,16 @@ def milliseconds(value):
 
 def test_layer(suite):
     if suite == "bruno":
-        return "Contrato HTTP"
+        return "HTTP contract"
     if "Integration" in suite:
-        return "Integração"
+        return "Integration"
     if "E2E" in suite or "Sample" in suite:
-        return "Ponta a ponta"
+        return "End to end"
     if suite in {"sidecar", "redelivery", "process-recovery", "upgrade", "operations"}:
-        return "Operação"
+        return "Operations"
     if "Lessons" in suite:
-        return "Padrões e contrapontos"
-    return "Unidade e componente"
+        return "Patterns and counterexamples"
+    return "Unit and component"
 
 
 def parse_trx(root):
@@ -81,7 +81,7 @@ def additional_evidence(output, suite, text, run_id, browser_artifacts):
                     raise ValueError("Chromium attachment is not a PNG")
             target = f"{run_id}-attachment.png"
             shutil.copyfile(path, output / target)
-            return [{"name":"Tela do pagador", "type":"image/png", "source":target}]
+            return [{"name":"Payer screen", "type":"image/png", "source":target}]
     if suite in {"sidecar", "redelivery", "process-recovery", "upgrade", "operations"}:
         events = []
         for line in text.splitlines():
@@ -95,7 +95,7 @@ def additional_evidence(output, suite, text, run_id, browser_artifacts):
         if events:
             target = f"{run_id}-attachment.json"
             (output / target).write_text(json.dumps(events, indent=2, ensure_ascii=False), encoding="utf-8")
-            return [{"name":"Evidência operacional", "type":"application/json", "source":target}]
+            return [{"name":"Operational evidence", "type":"application/json", "source":target}]
     return []
 
 
@@ -115,17 +115,17 @@ def emit(output, suite, case, lesson=None, browser_artifacts=None):
     if lesson:
         if lesson.get("source", "").startswith("https://"):
             result["links"] = [{"type": "tms", "name": lesson["pattern"], "url": lesson["source"]}]
-        result["labels"].extend([{"name": "tag", "value": f"Módulo {int(lesson['module']):02}"},
-                                  {"name": "tag", "value": "Padrão e contraexemplo"}])
-        result["description"] = (f"**Experimento**\n\n{lesson['scenario']}\n\n"
-                                 f"**Contraexemplo**\n\n{lesson['counterexample']}\n\n"
-                                 f"**Prova executada**\n\n`{lesson['testClass']}.{lesson['testMethod']}`")
+        result["labels"].extend([{"name": "tag", "value": f"Module {int(lesson['module']):02}"},
+                                  {"name": "tag", "value": "Pattern and counterexample"}])
+        result["description"] = (f"**Experiment**\n\n{lesson['scenario']}\n\n"
+                                 f"**Counterexample**\n\n{lesson['counterexample']}\n\n"
+                                 f"**Executed test**\n\n`{lesson['testClass']}.{lesson['testMethod']}`")
         if lesson.get("limits"):
-            result["description"] += f"\n\n**Limites da evidência**\n\n{lesson['limits']}"
+            result["description"] += f"\n\n**Evidence limits**\n\n{lesson['limits']}"
     if case["output"].strip():
         attachment = f"{run_id}-attachment.txt"
         (output / attachment).write_text(case["output"], encoding="utf-8")
-        result["attachments"] = [{"name": "Saída do teste", "type": "text/plain", "source": attachment}]
+        result["attachments"] = [{"name": "Test output", "type": "text/plain", "source": attachment}]
     for attachment in additional_evidence(output, suite, case["output"], run_id, browser_artifacts):
         result.setdefault("attachments", []).append(attachment)
     (output / f"{run_id}-result.json").write_text(json.dumps(result, ensure_ascii=False), encoding="utf-8")

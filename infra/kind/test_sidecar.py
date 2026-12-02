@@ -58,11 +58,11 @@ def test_restarting_collector_preserves_financial_effect_and_measures_telemetry_
     collector("touch", "/telemetry/pause", "/telemetry/restart-once")
     until(lambda: (s := pod_state())[2] > before[2] and s[3])
     paused = samples()
-    p = rest("/pix/pagamentos", {"pagador": "conta-a", "recebedor": "kind-sidecar", "valorCentavos": 1})
-    until(lambda: rest(f"/pix/pagamentos/{p['paymentId']}")["status"] == "liquidado", timeout=90)
-    with urllib.request.urlopen(os.environ["PIX_PARTICIPANT_URL"] + "/extrato", timeout=5) as response:
+    p = rest("/pix/payments", {"payer": "account-a", "receiver": "kind-sidecar", "amountCents": 1})
+    until(lambda: rest(f"/pix/payments/{p['paymentId']}")["status"] == "settled", timeout=90)
+    with urllib.request.urlopen(os.environ["PIX_PARTICIPANT_URL"] + "/statement", timeout=5) as response:
         matching = [row for row in json.load(response) if row["endToEndId"] == p["endToEndId"]]
-    assert len(matching) == 1 and matching[0]["valorCentavos"] == 1
+    assert len(matching) == 1 and matching[0]["amountCents"] == 1
     assert len(samples()) == len(paused)
     collector("rm", "/telemetry/pause")
     until(lambda: len(samples()) > len(paused))

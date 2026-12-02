@@ -7,7 +7,7 @@ public static class DirectoryRoutes
     {
         var journal = new MemoryCache(new MemoryCacheOptions { SizeLimit = 2048 });
         app.Lifetime.ApplicationStopped.Register(journal.Dispose);
-        app.MapGet("/diretorio/{chave}", (string chave, HttpRequest request) =>
+        app.MapGet("/directory/{key}", (string key, HttpRequest request) =>
         {
             if (Guid.TryParse(request.Headers["X-Correlation-Id"].ToString(), out var id))
             {
@@ -18,14 +18,22 @@ public static class DirectoryRoutes
                         .SetSize(1).SetAbsoluteExpiration(TimeSpan.FromMinutes(5)));
                 }
             }
-            return chave switch
+            return key switch
             {
-                "lab-chave-b" => Results.Ok(new { chave, recebedor = "conta-b" }),
-                "lab-indisponivel" => Results.StatusCode(503),
+                "lab-key-b" => Results.Ok(new { key, receiver = "account-b" }),
+                "lab-chave-b" => Results.Ok(new { key, receiver = "conta-b" }),
+                "lab-unavailable" or "lab-indisponivel" => Results.StatusCode(503),
                 _ => Results.NotFound()
             };
         });
-        app.MapGet("/lab/diretorio/consultas/{id:guid}", (Guid id) =>
-            Results.Ok(new { consultas = journal.Get<int>(id) }));
+        // Preserve the old directory wire contract for an older PSP during upgrades.
+        app.MapGet("/diretorio/{chave}", (string chave) => chave switch
+        {
+            "lab-chave-b" => Results.Ok(new { chave, recebedor = "conta-b" }),
+            "lab-indisponivel" => Results.StatusCode(503),
+            _ => Results.NotFound()
+        });
+        app.MapGet("/lab/directory/queries/{id:guid}", (Guid id) =>
+            Results.Ok(new { queries = journal.Get<int>(id) }));
     }
 }

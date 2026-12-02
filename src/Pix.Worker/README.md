@@ -1,39 +1,39 @@
-# Entrega, conciliação e redrive
+# Delivery, reconciliation and redrive
 
-O PSP grava a reserva e a outbox na mesma transação SQL. O relay publica um envelope persistente numa fila durável, aguarda confirmação do broker e então marca a linha da outbox. Uma queda entre esses últimos passos pode gerar duas publicações. O consumidor verifica o vínculo entre eventId e paymentId na outbox e confirma o recebimento somente após o commit local. A unicidade do lançamento por pagamento e o registro da Inbox protegem o efeito financeiro local.
+The PSP writes the reservation and outbox in the same SQL transaction. The relay publishes a persistent envelope to a durable queue, waits for broker confirmation, then marks the outbox row. A crash between those last steps can produce two publications. The consumer checks the eventId-to-paymentId link in the outbox and acknowledges receipt only after local commit. Uniqueness of the ledger entry per payment and the Inbox record protect the local financial effect.
 
-O participante mantém o próprio extrato SQLite e exige identidade externa estável. Quando a resposta se perde, a reserva fica em conciliação. O worker consulta o participante pelo mesmo endToEndId. Um 404 permite repetir o PUT com a mesma identidade. Resposta temporariamente indisponível, campos divergentes ou conteúdo inconclusivo mantêm a operação pendente. São pressupostos do simulador a deduplicação durável desse identificador e a consulta ao resultado persistido. A entrega admite duplicatas. Uma indisponibilidade externa duradoura também pode prolongar a pendência.
+The participant maintains its own SQLite statement and requires a stable external identity. When the response is lost, the reservation remains in reconciliation. The worker queries the participant by the same endToEndId. A 404 permits repeating PUT with the same identity. A temporarily unavailable response, mismatched fields or inconclusive content keeps the operation pending. Durable deduplication of that identifier and lookup of the persisted result are simulator assumptions. Delivery permits duplicates. A prolonged external outage can also extend the pending state.
 
-### Orçamento de consultas
+### Query budget
 
-Cada rodada faz um GET. Somente um 404 permite um PUT adicional, com a mesma identidade. As duas chamadas compartilham um prazo de cinco segundos. O conciliador disputa no SQL uma janela por pagamento com intervalos de 1, 2, 4, 8, 16 e depois 30 segundos. O próximo horário persiste após a queda do processo. Registros pendentes permanecem disponíveis para conciliação tardia. O limite de frequência é por pagamento; dimensione o orçamento agregado separadamente ao comparar cargas.
+Each round makes one GET. Only a 404 permits an additional PUT with the same identity. Both calls share a five-second deadline. When the participant runs an older release, the worker can make a second GET and PUT against its legacy route within the same deadline. The reconciler competes in SQL for a per-payment window at intervals of 1, 2, 4, 8, 16 and then 30 seconds. The next time survives process failure. Pending records remain available for late reconciliation. The rate limit is per payment; size the aggregate budget separately when comparing loads.
 
-## Provas de queda de processo
+## Process crash proofs
 
-Após as suítes que compartilham o Compose, `scripts/ci/test_process_recovery.py` para o worker e inicia um Pix. Ele verifica a reserva e a linha de outbox ainda sem publicação e então reinicia o processo. No segundo caso, o teste isola uma instância com `Worker__PauseAfterParticipantFor`, aguarda a confirmação do participante e interrompe a instância com SIGKILL. O worker regular recupera a entrega do broker. O teste compara o eventId, o lançamento do razão e a liquidação no extrato do participante. O escopo de durabilidade do ensaio é o reinício dos processos com os volumes da stack preservados.
+After the suites sharing Compose, `scripts/ci/test_process_recovery.py` stops the worker and starts a Pix. It checks the reservation and unpublished outbox row and then restarts the process. In the second case, the test isolates an instance with `Worker__PauseAfterParticipantFor`, waits for participant confirmation and stops the instance with SIGKILL. The regular worker recovers the broker delivery. The test compares eventId, ledger entry and settlement in the participant's statement. The durability scope is process restart with stack volumes preserved.
 
 ## Redrive
 
-O consumidor envia envelopes malformados, incompatíveis ou com associação de identidade inválida para `pix.liquidacoes.dlq`. O relay origina o identificador AMQP MessageId a partir de eventId. Após diagnosticar a mensagem e restabelecer a condição de consumo, republique o evento do laboratório com sua identidade original.
+The consumer sends malformed, incompatible or invalidly associated envelopes to `pix.liquidacoes.dlq`. The relay derives the AMQP MessageId from eventId. After diagnosing the message and restoring the consumption condition, republish the lab event with its original identity.
 
 ```sh
 docker compose run --rm worker --redrive <eventId>
 ```
 
-O comando recupera o paymentId diretamente da outbox e recompõe o envelope suportado. Só remove a cópia da DLQ após confirmação da nova publicação. Uma queda nesta janela pode produzir outra entrega. Outras mensagens retornam à fila quando a conexão fecha. O processo registra `PIX_LAB_REDRIVE` com eventId e paymentId. Código de saída 2 indica ausência de identificação confiável ou de registro correspondente na outbox; 3 indica que a cópia pesquisada não estava disponível na DLQ. Uma mensagem sem o MessageId original requer investigação. O redrive requer a retenção da outbox.
+The command retrieves paymentId directly from the outbox and rebuilds the supported envelope. It removes the DLQ copy only after confirmation of republication. A crash in this window may produce another delivery. Other messages return to the queue when the connection closes. The process logs `PIX_LAB_REDRIVE` with eventId and paymentId. Exit code 2 indicates lack of reliable identification or a corresponding outbox record; 3 indicates the sought copy was unavailable in the DLQ. A message without the original MessageId requires investigation. Redrive requires outbox retention.
 
-## Ensaio automatizado
+## Automated rehearsal
 
-Em `Pix.Integration.Tests/BrokerRedriveTests`, uma fila exclusiva da fixture recebe um envelope que contradiz a outbox real. O teste confirma a ausência de liquidação, verifica a retenção após um redrive inválido, repara o envelope, observa o ACK de uma reentrega e confronta o débito com o extrato do participante. A conexão usa o RabbitMQ do Compose, a instância SQL de teste e o participante HTTP do laboratório. O teste cria e remove seu banco e suas filas.
+In `Pix.Integration.Tests/BrokerRedriveTests`, a fixture-specific queue receives an envelope contradicting the real outbox. The test confirms no settlement, verifies retention after invalid redrive, repairs the envelope, observes the ACK of a redelivery and compares the debit with the participant statement. The connection uses Compose RabbitMQ, the test SQL instance and the lab HTTP participant. The test creates and removes its database and queues.
 
-## Correlação da iniciação à conciliação
+## Correlation from initiation to reconciliation
 
-O PSP grava o `traceparent` W3C de sua atividade HTTP na outbox dentro do commit do pagamento. A repetição idempotente encontra a linha original e conserva esse contexto. O relay cria o span produtor `pix.publish` e leva seu contexto no header AMQP `traceparent`. O envelope JSON v1 permanece compatível com as mensagens já gravadas.
+The PSP writes the W3C `traceparent` of its HTTP activity to the outbox in the payment commit. An idempotent repeat finds the original row and retains that context. The relay creates the `pix.publish` producer span and carries its context in the AMQP `traceparent` header. The v1 JSON envelope remains compatible with already recorded messages.
 
-Cada entrega abre um span `pix.consume`. A reentrega tem o mesmo span produtor como pai e um novo identificador de span consumidor. O `HttpClient` do .NET propaga esse contexto na chamada real de liquidação. Uma consulta posterior do conciliador cria `pix.reconcile` com o contexto original da outbox. Desse modo, as sondagens continuam no mesmo trace mesmo após o reinício do worker. O redrive cria um novo span produtor a partir da outbox.
+Each delivery opens a `pix.consume` span. Redelivery has the same producer span as parent and a new consumer span ID. .NET `HttpClient` propagates that context in the real settlement call. A later reconciler query creates `pix.reconcile` with the original outbox context. Thus polling stays in the same trace even after worker restart. Redrive creates a new producer span from the outbox.
 
-A causalidade de cada publicação deste fluxo é representada por uma relação pai–filho. O laboratório processa um evento por entrega. As sondagens têm como pai o aceite durável, portanto o trace não afirma uma ligação direta com a última tentativa do consumidor. Linhas antigas e mensagens sem qualquer contexto válido continuam processáveis e podem iniciar traces independentes.
+Causality of each publication in this flow is represented by a parent–child relationship. The lab processes one event per delivery. Polls have the durable acceptance as parent, so the trace does not claim a direct link to the last consumer attempt. Old rows and messages without valid context remain processable and can start independent traces.
 
-Os logs `PIX_TRACE` mostram etapa, trace, span, pai e indicador de reentrega. O simulador expõe `GET /lab/traces/{traceId}` para conferir quais tentativas GET ou PUT recebeu. Esse diário contém apenas método e identificadores W3C, retém as 4.096 observações mais recentes em memória e reinicia com o processo. O extrato financeiro persistido continua disponível como evidência independente.
+`PIX_TRACE` logs show stage, trace, span, parent and redelivery indicator. The simulator exposes `GET /lab/traces/{traceId}` to inspect GET or PUT attempts it received. This journal contains only method and W3C identifiers, retains the latest 4,096 observations in memory and resets on process restart. The persisted financial statement remains available as independent evidence.
 
-O teste de distribuição exercita o cliente do worker contra Kestrel usando o participante real com perda de resposta. O teste de integração inspeciona o header de uma publicação real no RabbitMQ e de sua reentrega. O E2E de R$ 80 conecta a evidência de correlação ao registro único nos dois lados da transferência.
+The distribution test exercises the worker client against Kestrel using the real participant with a lost response. The integration test inspects the header of a real RabbitMQ publication and its redelivery. The R$80 E2E connects correlation evidence to the single record on both sides of the transfer.
