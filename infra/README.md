@@ -9,6 +9,7 @@ Na raiz, escolha credenciais locais e guarde os valores no ambiente enquanto reu
 ```bash
 export PIX_SQL_PASSWORD="Aa2!$(openssl rand -hex 18)"
 export PIX_BROKER_PASSWORD="$(openssl rand -hex 24)"
+export PIX_AUTH_SECRET="$(openssl rand -hex 32)"
 export PIX_SQL_CONNECTION="Server=localhost,1433;Database=Pix;User Id=sa;Password=$PIX_SQL_PASSWORD;Encrypt=True;TrustServerCertificate=True"
 export PIX_PSP_URL=http://127.0.0.1:5100
 export PIX_PARTICIPANT_URL=http://127.0.0.1:5101
@@ -25,16 +26,19 @@ pwsh tests/Pix.Sample.Tests/bin/Release/net10.0/playwright.ps1 install --with-de
 scripts/ci/test-dotnet.sh
 ```
 
-Abra `contracts/bruno` no Bruno e selecione o ambiente Local. O CI fixa `@usebruno/cli@2.12.0`. Para gerar o relatório de cada requisição, partindo da raiz e com `bru` no PATH:
+Abra `contracts/bruno` no Bruno e selecione o ambiente Local. Gere um token sintético com `python scripts/ci/lab_token.py conta-b` e informe-o na variável `labPayerToken` do ambiente. O CI fixa `@usebruno/cli@2.12.0`. Para gerar o relatório de cada requisição, partindo da raiz e com `bru` no PATH:
 
 ```bash
 root="$PWD"
-(cd contracts/bruno && bru run --env Local --reporter-junit "$root/artifacts/raw/bruno.xml")
+token="$(python scripts/ci/lab_token.py conta-b)"
+(cd contracts/bruno && bru run --env Local --env-var "labPayerToken=$token" --reporter-junit "$root/artifacts/raw/bruno.xml")
 python -m pip install 'pytest==8.4.2'
 python -m pytest -q scripts/ci/test_redelivery.py --junitxml=artifacts/raw/redelivery.xml -o junit_logging=all
 ```
 
 O último caso usa a mesma stack que executou a jornada de reentrega. Ele exige as duas observações do mesmo eventId, NACK após o commit e ACK de uma entrega que o RabbitMQ marcou como reentrega. O caso lê o razão SQL, o saldo via PSP e o extrato independente do participante depois desse ACK.
+
+Para devoluções, o PSP verifica o token assinado e usa seu `sub` como identidade do recebedor; o cabeçalho `X-Receiver-Account` não identifica o solicitante. A chave e o emissor deste exercício são sintéticos e compartilhados localmente: integre um provedor de identidade real antes de usar a ideia fora do laboratório. Sem uma chave válida de pelo menos 32 bytes, o endpoint recusa tokens.
 
 ## Ler o Allure
 
@@ -47,7 +51,7 @@ node scripts/ci/reporting/node_modules/allure/cli.js generate artifacts/allure-r
 python -m http.server 8765 --bind 127.0.0.1 --directory artifacts/allure-report
 ```
 
-Abra http://localhost:8765. O conversor lê TRX e JUnit reais, conserva resultados e detalhes de falha e anexa a saída do teste após remover credenciais. Para cada lição, associa classe e método ao verbete e apresenta módulo, hipótese e contraexemplo. Ao abrir o teste de navegador no Allure, o anexo “Tela do pagador” mostra o comprovante ou a tela no momento da falha. Os testes de recuperação, reentrega e sidecar anexam suas observações financeiras como JSON quando a operação produziu a medição. Na execução bem-sucedida, o CI compara os hashes desses anexos com os arquivos que chegaram a `allure-report/data/attachments/`. O CI confronta as 192 entradas dos manifestos com os métodos efetivamente observados e preserva o relatório de lacunas. No GitHub Actions o job **Pix · build, tests and contracts** verifica cada suíte e preserva o relatório associado ao SHA. O histórico de até 30 execuções de main é transferido por artefatos de workflows anteriores. Configure esse nome de check como obrigatório ao proteger main.
+Abra http://localhost:8765. O conversor lê TRX e JUnit reais, conserva resultados e detalhes de falha e anexa a saída do teste após remover credenciais. Para cada lição, associa classe e método ao verbete e apresenta módulo, hipótese e contraexemplo. Ao abrir o teste de navegador no Allure, o anexo “Tela do pagador” mostra o comprovante ou a tela no momento da falha. Recuperação, reentrega, sidecar, atualização e indisponibilidade operacional anexam observações em JSON quando o experimento produz evidência. Na execução bem-sucedida, o CI compara os hashes desses anexos com os arquivos que chegaram a `allure-report/data/attachments/`. O CI confronta as 192 entradas dos manifestos com os métodos efetivamente observados e preserva o relatório de lacunas. No GitHub Actions o job **Pix · build, tests and contracts** verifica cada suíte e preserva o relatório associado ao SHA. O histórico de até 30 execuções de main é transferido por artefatos de workflows anteriores. Configure esse nome de check como obrigatório ao proteger main.
 
 ## Reiniciar o coletor durante um pagamento
 

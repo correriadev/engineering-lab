@@ -16,7 +16,7 @@ jobs:
     name: Pix · release contract
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 60
     services:
       registry:
         image: registry:2
@@ -35,7 +35,9 @@ jobs:
           docker compose -f docker-compose.yml -f scripts/release/staging.yml config --format json > "$RUNNER_TEMP/staging.json"
           python3 scripts/release/validate-compose.py "$RUNNER_TEMP/staging.json"
 
-      - name: Build images and run the staging payment by digest
+      - name: Prepare acceptance suites
+        uses: ./.github/actions/staging-tests
+      - name: Build images and run acceptance suites by digest
         run: |
           set -euo pipefail
           for service in psp worker participant; do
@@ -58,12 +60,12 @@ jobs:
           python3 scripts/release/manifest.py --allow-local-registry --repository lab --commit "$GITHUB_SHA" \
             --psp "$(cat "$RUNNER_TEMP/psp.digest")" --worker "$(cat "$RUNNER_TEMP/worker.digest")" \
             --participant "$(cat "$RUNNER_TEMP/participant.digest")" --output artifacts/release/manifest.json
-          scripts/release/staging.sh artifacts/release/manifest.json --allow-local-registry
-      - name: Preserve staging failure evidence
-        if: ${{ failure() }}
+          scripts/release/staging.sh artifacts/release/manifest.json --allow-local-registry --full
+      - name: Preserve staging evidence
+        if: ${{ always() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: pix-release-pr-failure-${{ github.run_id }}-${{ github.run_attempt }}
+          name: pix-release-pr-${{ github.run_id }}-${{ github.run_attempt }}
           path: artifacts/release/
           if-no-files-found: ignore
           retention-days: 14
@@ -173,7 +175,7 @@ jobs:
   staging-and-promote:
     needs: publish
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 60
     permissions:
       contents: read
       packages: read
@@ -220,8 +222,10 @@ jobs:
               --source-digest "$SOURCE_SHA" --source-ref refs/heads/main \
               --deny-self-hosted-runners --format json > "artifacts/release/$service-attestation.json"
           done
+      - name: Prepare acceptance suites
+        uses: ./.github/actions/staging-tests
       - name: Test published images in disposable staging
-        run: scripts/release/staging.sh artifacts/release/manifest.json
+        run: scripts/release/staging.sh artifacts/release/manifest.json --full
       - name: Promote the verified digest manifest
         run: |
           test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$SOURCE_SHA"
@@ -249,5 +253,6 @@ jobs:
             artifacts/release/*-attestation.json
             artifacts/release/staging-failure.json
             artifacts/release/staging.json
+            artifacts/release/test-results
           if-no-files-found: ignore
           retention-days: 30

@@ -20,7 +20,7 @@ def verify(results, report, include_sidecar):
                     return
         raise ValueError(f"Dashboard missing recoverable {kind} for {case['fullName']}")
 
-    needs = {"browser": 1, "redelivery": 1, "process-recovery": 2}
+    needs = {"browser": 1, "redelivery": 1, "process-recovery": 2, "upgrade": 1, "operations": 1}
     if include_sidecar:
         needs["sidecar"] = 1
     counts = {group: 0 for group in needs}

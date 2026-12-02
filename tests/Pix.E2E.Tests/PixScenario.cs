@@ -1,6 +1,10 @@
 using System.Diagnostics;
 using System.Net;
 using System.Net.Http.Json;
+using System.Net.Http.Headers;
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.Json;
 using Microsoft.Data.SqlClient;
 using Xunit;
 using Xunit.Abstractions;
@@ -109,19 +113,40 @@ internal sealed class PixScenario : IDisposable
     public Task<HttpResponseMessage> SubmitAsync(string key, long cents, string? recipient = null, string? traceParent = null) =>
         SendAsync("/pix/pagamentos", key, new { pagador = Payer, recebedor = recipient ?? Recipient, valorCentavos = cents }, traceParent: traceParent);
 
-    public Task<HttpResponseMessage> RefundAsync(Guid original, string key, long cents, string? initiatingReceiver = null) =>
+    public Task<HttpResponseMessage> RefundAsync(Guid original, string key, long cents, string? initiatingReceiver = null,
+        string? claimedReceiver = null, bool authorize = true, string? tokenOverride = null) =>
         SendAsync($"/pix/pagamentos/{original}/devolucoes", key, new { valorCentavos = cents },
-            receiverAccount: initiatingReceiver ?? Recipient);
+            receiverAccount: initiatingReceiver ?? Recipient, claimedReceiver: claimedReceiver, authorize: authorize,
+            tokenOverride: tokenOverride);
 
-    private async Task<HttpResponseMessage> SendAsync(string route, string key, object payload, string? receiverAccount = null, string? traceParent = null)
+    private async Task<HttpResponseMessage> SendAsync(string route, string key, object payload, string? receiverAccount = null,
+        string? traceParent = null, string? claimedReceiver = null, bool authorize = true, string? tokenOverride = null)
     {
         using var request = new HttpRequestMessage(HttpMethod.Post, route);
         request.Headers.Add("X-Client-Id", receiverAccount is null ? ClientId : $"receiver-{scenario}");
-        if (receiverAccount is not null) request.Headers.Add("X-Receiver-Account", receiverAccount);
+        if (receiverAccount is not null && authorize)
+            request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", tokenOverride ?? RefundToken(receiverAccount));
+        if (claimedReceiver is not null) request.Headers.Add("X-Receiver-Account", claimedReceiver);
         request.Headers.Add("Idempotency-Key", key);
         if (traceParent is not null) request.Headers.Add("traceparent", traceParent);
         request.Content = JsonContent.Create(payload);
         return await psp.SendAsync(request);
+    }
+
+    private static string RefundToken(string subject)
+    {
+        var secret = Environment.GetEnvironmentVariable("PIX_AUTH_SECRET")
+            ?? throw new InvalidOperationException("Set PIX_AUTH_SECRET to the laboratory signing key.");
+        static string Encode(byte[] bytes) => Convert.ToBase64String(bytes).TrimEnd('=').Replace('+', '-').Replace('/', '_');
+        var header = Encode(JsonSerializer.SerializeToUtf8Bytes(new { alg = "HS256", typ = "JWT" }));
+        var payload = Encode(JsonSerializer.SerializeToUtf8Bytes(new
+        {
+            iss = "engineering-lab", aud = "pix-refund", sub = subject,
+            exp = DateTimeOffset.UtcNow.AddMinutes(5).ToUnixTimeSeconds()
+        }));
+        var input = $"{header}.{payload}";
+        var signature = HMACSHA256.HashData(Encoding.UTF8.GetBytes(secret), Encoding.ASCII.GetBytes(input));
+        return $"{input}.{Encode(signature)}";
     }
 
     public async Task<Payment> AcceptedAsync(string key, long cents, string? recipient = null, string? traceParent = null)

@@ -31,7 +31,7 @@ def test_layer(suite):
         return "Integração"
     if "E2E" in suite or "Sample" in suite:
         return "Ponta a ponta"
-    if suite in {"sidecar", "redelivery", "process-recovery"}:
+    if suite in {"sidecar", "redelivery", "process-recovery", "upgrade", "operations"}:
         return "Operação"
     if "Lessons" in suite:
         return "Padrões e contrapontos"
@@ -82,7 +82,7 @@ def additional_evidence(output, suite, text, run_id, browser_artifacts):
             target = f"{run_id}-attachment.png"
             shutil.copyfile(path, output / target)
             return [{"name":"Tela do pagador", "type":"image/png", "source":target}]
-    if suite in {"sidecar", "redelivery", "process-recovery"}:
+    if suite in {"sidecar", "redelivery", "process-recovery", "upgrade", "operations"}:
         events = []
         for line in text.splitlines():
             if line.lstrip().startswith("{"):

@@ -229,6 +229,34 @@ public sealed partial class PixStore(string connectionString)
         return await command.ExecuteNonQueryAsync(token) == 1;
     }
 
+    public async Task<IAsyncDisposable?> TryAcquireReconciliationLockAsync(Guid paymentId, CancellationToken token)
+    {
+        // A session lock remains held throughout the HTTP call, even after NextProbeAt is due.
+        // Disabling pooling ensures disposing the lease closes the session and releases its lock.
+        var settings = new SqlConnectionStringBuilder(connectionString) { Pooling = false };
+        var connection = new SqlConnection(settings.ConnectionString);
+        try
+        {
+            await connection.OpenAsync(token);
+            using var command = new SqlCommand("""
+                DECLARE @result int;
+                EXEC @result = sys.sp_getapplock @Resource=@resource, @LockMode='Exclusive',
+                    @LockOwner='Session', @LockTimeout=0;
+                SELECT @result;
+                """, connection);
+            command.Parameters.Add("@resource", SqlDbType.NVarChar, 255).Value = $"pix.reconcile.{paymentId:D}";
+            if ((int)(await command.ExecuteScalarAsync(token))! >= 0)
+                return connection;
+            await connection.DisposeAsync();
+            return null;
+        }
+        catch
+        {
+            await connection.DisposeAsync();
+            throw;
+        }
+    }
+
     public async Task<bool> ApplyResultAsync(Guid eventId, Guid paymentId, string status, CancellationToken token)
     {
         PixRules.RequireResult(status);

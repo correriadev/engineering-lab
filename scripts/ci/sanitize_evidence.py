@@ -13,7 +13,7 @@ CREDENTIAL_URI = re.compile(r"(\w+://)[^\s/:@]+:[^\s/@]+@")
 def scrub(value):
     if not value:
         return value
-    for key in ("PIX_SQL_CONNECTION", "PIX_SQL_PASSWORD", "PIX_BROKER_PASSWORD"):
+    for key in ("PIX_SQL_CONNECTION", "PIX_SQL_PASSWORD", "PIX_BROKER_PASSWORD", "PIX_AUTH_SECRET"):
         secret = os.environ.get(key)
         if secret:
             value = value.replace(secret, "[redacted]")

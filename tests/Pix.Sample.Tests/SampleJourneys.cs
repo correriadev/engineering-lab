@@ -120,6 +120,65 @@ public sealed class SampleJourneys(ITestOutputHelper evidence)
         await AttachPortalCaptureAsync(page);
     }
 
+    [Fact]
+    public async Task Intencao_sem_resposta_sobrevive_a_outra_tentativa_no_navegador()
+    {
+        await SeedAsync(20000);
+        using var playwright = await Playwright.CreateAsync();
+        await using var browser = await playwright.Chromium.LaunchAsync(new() { Headless = true });
+        var page = await browser.NewPageAsync();
+        var observed = new List<string>();
+        string? firstPayment = null;
+        var firstLost = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var secondLost = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        await page.RouteAsync("**/pix/pagamentos", async route =>
+        {
+            var headers = await route.Request.AllHeadersAsync();
+            observed.Add(headers["idempotency-key"]);
+            if (observed.Count == 1)
+            {
+                var response = await route.FetchAsync();
+                using var body = JsonDocument.Parse(await response.TextAsync());
+                firstPayment = body.RootElement.GetProperty("paymentId").GetString();
+                await route.AbortAsync();
+                firstLost.TrySetResult();
+            }
+            else if (observed.Count == 2)
+            {
+                await route.AbortAsync();
+                secondLost.TrySetResult();
+            }
+            else await route.ContinueAsync();
+        });
+        await page.GotoAsync(Psp);
+        await page.GetByLabel("Conta de origem").FillAsync(payer);
+        await page.GetByLabel("Valor em reais").FillAsync("80,00");
+        await page.GetByRole(AriaRole.Button, new() { Name = "Enviar Pix" }).ClickAsync();
+        await firstLost.Task.WaitAsync(TimeSpan.FromSeconds(15));
+        await page.WaitForFunctionAsync("!document.querySelector('#transfer button').disabled");
+        await page.GetByLabel("Valor em reais").FillAsync("90,00");
+        await page.GetByRole(AriaRole.Button, new() { Name = "Enviar Pix" }).ClickAsync();
+        await secondLost.Task.WaitAsync(TimeSpan.FromSeconds(15));
+        await page.WaitForFunctionAsync("!document.querySelector('#transfer button').disabled");
+        await page.GetByLabel("Valor em reais").FillAsync("80,00");
+        await page.GetByRole(AriaRole.Button, new() { Name = "Enviar Pix" }).ClickAsync();
+        await page.GetByText("Pagamento aceito.", new() { Exact = false }).WaitForAsync();
+        Assert.Equal(observed[0], observed[2]);
+        Assert.NotEqual(observed[0], observed[1]);
+        Assert.Equal(firstPayment, await page.GetByLabel("Identificador do pagamento").InputValueAsync());
+        var id = Guid.Parse(firstPayment!);
+        using var client = new HttpClient { BaseAddress = new Uri(Psp) };
+        await WaitSettled(client, id);
+        await using var connection = new SqlConnection(Setting("PIX_SQL_CONNECTION"));
+        await connection.OpenAsync();
+        using var command = new SqlCommand("SELECT COUNT(*) FROM dbo.Payments WHERE Pagador=@payer", connection);
+        command.Parameters.Add("@payer", SqlDbType.NVarChar, 100).Value = payer;
+        Assert.Equal(1, (int)(await command.ExecuteScalarAsync())!);
+        var account = await client.GetFromJsonAsync<JsonElement>($"/contas/{payer}");
+        Assert.Equal(12000, account.GetProperty("disponivelCentavos").GetInt64());
+        Assert.Equal(8000, account.GetProperty("debitadoCentavos").GetInt64());
+    }
+
     private async Task AttachPortalCaptureAsync(IPage page)
     {
         var directory = Environment.GetEnvironmentVariable("PIX_BROWSER_EVIDENCE");
@@ -130,12 +189,13 @@ public sealed class SampleJourneys(ITestOutputHelper evidence)
         evidence.WriteLine($"PIX_BROWSER_CAPTURE={file}");
     }
 
-    private async Task SeedAsync()
+    private async Task SeedAsync(long availableCents = 10000)
     {
         await using var connection = new SqlConnection(Setting("PIX_SQL_CONNECTION"));
         await connection.OpenAsync();
-        using var sql = new SqlCommand("INSERT dbo.Accounts(AccountId, AvailableCents) VALUES (@id,10000)", connection);
+        using var sql = new SqlCommand("INSERT dbo.Accounts(AccountId, AvailableCents) VALUES (@id,@available)", connection);
         sql.Parameters.Add("@id", SqlDbType.NVarChar, 100).Value = payer;
+        sql.Parameters.Add("@available", SqlDbType.BigInt).Value = availableCents;
         await sql.ExecuteNonQueryAsync();
     }
 

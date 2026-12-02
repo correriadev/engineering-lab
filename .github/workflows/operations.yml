@@ -8,6 +8,11 @@ on:
     paths:
       - '.github/workflows/operations.yml'
       - 'scripts/operations/**'
+      - 'scripts/ci/run_experiment.py'
+      - 'scripts/ci/allure_results.py'
+      - 'scripts/ci/sanitize_evidence.py'
+      - 'scripts/ci/allure.config.mjs'
+      - 'scripts/ci/reporting/**'
 
 permissions:
   contents: read
@@ -20,17 +25,37 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
       - name: Validate SQL output parsing
         run: python3 -m unittest discover -s scripts/operations -p 'test_*.py'
       - name: Exercise prolonged worker outage and recovery
         env:
           OPS_PROFILE: ${{ github.event_name == 'pull_request' && 'smoke' || 'prolonged' }}
-        run: scripts/operations/run.sh
-      - name: Preserve synthetic measurements
+        run: python3 scripts/ci/run_experiment.py --name operations --evidence artifacts/operations/evidence.json --output artifacts/raw/operations.xml -- scripts/operations/run.sh
+      - name: Generate operations report
+        if: ${{ always() }}
+        run: |
+          if [[ ! -f artifacts/raw/operations.xml ]]; then
+            echo 'Experiment did not run; no report was fabricated.'
+            exit 0
+          fi
+          mkdir -p artifacts/history
+          python3 scripts/ci/sanitize_evidence.py artifacts/raw artifacts/results
+          python3 scripts/ci/allure_results.py artifacts/results artifacts/allure-results
+          npm ci --prefix scripts/ci/reporting
+          node scripts/ci/reporting/node_modules/allure/cli.js generate artifacts/allure-results --config scripts/ci/allure.config.mjs --output artifacts/allure-report
+          test -n "$(find artifacts/allure-report -name index.html -print -quit)"
+      - name: Preserve synthetic measurements and Allure report
         if: ${{ always() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: pix-operations-${{ github.run_id }}-${{ github.run_attempt }}
-          path: artifacts/operations/*.json
+          path: |
+            artifacts/operations/*.json
+            artifacts/results
+            artifacts/allure-results
+            artifacts/allure-report
           if-no-files-found: warn
           retention-days: 14

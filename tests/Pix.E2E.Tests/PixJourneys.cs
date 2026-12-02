@@ -123,6 +123,12 @@ public sealed class PixJourneys
 
         using var byPayer = await pix.RefundAsync(original.PaymentId, "pagador", 4000, pix.Payer);
         Assert.Equal(HttpStatusCode.Forbidden, byPayer.StatusCode);
+        using var forged = await pix.RefundAsync(original.PaymentId, "forjado", 4000, pix.Payer, pix.Recipient);
+        Assert.Equal(HttpStatusCode.Forbidden, forged.StatusCode);
+        using var missing = await pix.RefundAsync(original.PaymentId, "sem-token", 4000, authorize: false);
+        Assert.Equal(HttpStatusCode.Unauthorized, missing.StatusCode);
+        using var invalid = await pix.RefundAsync(original.PaymentId, "token-invalido", 4000, tokenOverride: "invalid.token.signature");
+        Assert.Equal(HttpStatusCode.Unauthorized, invalid.StatusCode);
         var amounts = new long[] { 6000, 4000 };
         var replies = await Task.WhenAll(amounts.Select(cents => pix.RefundAsync(original.PaymentId, $"dev-{cents}", cents)));
         try

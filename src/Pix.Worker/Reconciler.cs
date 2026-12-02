@@ -22,6 +22,8 @@ internal sealed class Reconciler(PixStore store, ParticipantClient participant, 
                 foreach (var payment in rows)
                 {
                     cursor = payment.PaymentId;
+                    await using var lease = await store.TryAcquireReconciliationLockAsync(payment.PaymentId, stop);
+                    if (lease is null) continue;
                     if (!await store.TryClaimReconciliationAsync(payment.PaymentId, stop)) continue;
                     var parent = await store.GetPaymentTraceAsync(payment.PaymentId, stop);
                     using var span = SettlementTrace.Start("pix.reconcile", ActivityKind.Internal, parent, logger);

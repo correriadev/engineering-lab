@@ -46,7 +46,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [offline, integrated, contracts, recovery, sidecar, report-adapter, upgrade]
+        suite: [offline, integrated, contracts, recovery, sidecar, report-adapter, upgrade, operations]
     env:
       DOTNET_NOLOGO: 'true'
       DOTNET_CLI_TELEMETRY_OPTOUT: '1'
@@ -65,7 +65,7 @@ jobs:
         with:
           dotnet-version: '10.0.x'
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
-        if: ${{ matrix.suite == 'contracts' }}
+        if: ${{ matrix.suite == 'contracts' || matrix.suite == 'report-adapter' }}
         with:
           node-version: '22'
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
@@ -76,17 +76,20 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p artifacts/{raw,browser-evidence,timings}
-          if [[ "$ACTIVE" == true && '${{ matrix.suite }}' != report-adapter && '${{ matrix.suite }}' != offline && '${{ matrix.suite }}' != upgrade ]]; then
+          if [[ "$ACTIVE" == true && '${{ matrix.suite }}' != report-adapter && '${{ matrix.suite }}' != offline && '${{ matrix.suite }}' != upgrade && '${{ matrix.suite }}' != operations ]]; then
             db_pass="Aa2!$(openssl rand -hex 18)"
             broker_pass="$(openssl rand -hex 24)"
+            auth_secret="$(openssl rand -hex 32)"
             echo "::add-mask::$db_pass"
             echo "::add-mask::$broker_pass"
+            echo "::add-mask::$auth_secret"
             echo "PIX_SQL_PASSWORD=$db_pass" >> "$GITHUB_ENV"
             echo "PIX_BROKER_PASSWORD=$broker_pass" >> "$GITHUB_ENV"
+            echo "PIX_AUTH_SECRET=$auth_secret" >> "$GITHUB_ENV"
             echo "PIX_SQL_CONNECTION=Server=localhost,1433;Database=Pix;User Id=sa;Password=$db_pass;Encrypt=True;TrustServerCertificate=True" >> "$GITHUB_ENV"
           fi
       - name: Install test tooling
-        if: ${{ env.ACTIVE == 'true' && matrix.suite != 'offline' && matrix.suite != 'upgrade' }}
+        if: ${{ env.ACTIVE == 'true' && matrix.suite != 'offline' && matrix.suite != 'upgrade' && matrix.suite != 'operations' }}
         run: |
           if [[ '${{ matrix.suite }}' == contracts ]]; then
             npm install --prefix "$RUNNER_TEMP/bruno" @usebruno/cli@2.12.0
@@ -116,10 +119,12 @@ jobs:
         run: ./tests/Pix.Sample.Tests/bin/Release/net10.0/playwright.ps1 install --with-deps chromium
       - name: Validate report adapter
         if: ${{ matrix.suite == 'report-adapter' }}
-        run: python -m pytest -q scripts/ci/test_allure_results.py scripts/metrics/test_pr_latency.py --junitxml=artifacts/raw/report-adapter.xml
+        run: |
+          python -m pytest -q scripts/ci/test_allure_results.py scripts/ci/test_auth_token.py scripts/ci/test_run_experiment.py scripts/metrics/test_pr_latency.py --junitxml=artifacts/raw/report-adapter.xml
+          node --test --test-reporter=junit --test-reporter-destination=artifacts/raw/portal-unit.xml scripts/ci/test_portal.js
       - name: Start isolated infrastructure and sample
         id: stack
-        if: ${{ env.ACTIVE == 'true' && matrix.suite != 'report-adapter' && matrix.suite != 'offline' && matrix.suite != 'upgrade' }}
+        if: ${{ env.ACTIVE == 'true' && matrix.suite != 'report-adapter' && matrix.suite != 'offline' && matrix.suite != 'upgrade' && matrix.suite != 'operations' }}
         run: |
           docker compose up -d --build
           scripts/ci/wait-http.sh "$PIX_PSP_URL/health/ready" "$PIX_PARTICIPANT_URL/health"
@@ -132,7 +137,10 @@ jobs:
       - name: External contracts (Bruno)
         if: ${{ !cancelled() && matrix.suite == 'contracts' && steps.stack.outcome == 'success' }}
         working-directory: contracts/bruno
-        run: bru run --env Local --reporter-junit "$GITHUB_WORKSPACE/artifacts/raw/bruno.xml"
+        run: |
+          token=$(python3 "$GITHUB_WORKSPACE/scripts/ci/lab_token.py" conta-b)
+          echo "::add-mask::$token"
+          bru run --env Local --env-var "labPayerToken=$token" --reporter-junit "$GITHUB_WORKSPACE/artifacts/raw/bruno.xml"
       - name: Audit real broker redelivery and monetary effects
         if: ${{ !cancelled() && matrix.suite == 'integrated' && steps.stack.outcome == 'success' }}
         run: python -m pytest -q scripts/ci/test_redelivery.py --junitxml=artifacts/raw/redelivery.xml -o junit_logging=all
@@ -141,7 +149,12 @@ jobs:
         run: python -m pytest -q scripts/ci/test_process_recovery.py --junitxml=artifacts/raw/process-recovery.xml -o junit_logging=all
       - name: Exercise the upgrade and rollback
         if: ${{ matrix.suite == 'upgrade' }}
-        run: bash scripts/upgrade/smoke.sh
+        run: python3 scripts/ci/run_experiment.py --name upgrade --evidence artifacts/upgrade/evidence.json --output artifacts/raw/upgrade.xml -- bash scripts/upgrade/smoke.sh
+      - name: Exercise worker outage and recovery
+        if: ${{ matrix.suite == 'operations' }}
+        env:
+          OPS_PROFILE: smoke
+        run: python3 scripts/ci/run_experiment.py --name operations --evidence artifacts/operations/evidence.json --output artifacts/raw/operations.xml -- scripts/operations/run.sh
       - name: Install kind
         if: ${{ success() && matrix.suite == 'sidecar' && env.ACTIVE == 'true' }}
         run: |

@@ -90,9 +90,17 @@ class ReportConversion(unittest.TestCase):
             (raw / "sidecar.xml").write_text(
                 '<testsuite><testcase name="collector"><system-out>Captured stdout\n'
                 '{"sidecarRestarts":1,"pspRestarts":0}</system-out></testcase></testsuite>')
+            for suite in ("upgrade", "operations"):
+                (raw / f"{suite}.xml").write_text(
+                    f'<testsuite><testcase name="{suite}"><system-out>{{"result":"passed"}}'
+                    '</system-out></testcase></testsuite>')
             convert(raw, out, browser_artifacts=shots)
             cases = {c["name"]: c for c in (json.loads(f.read_text()) for f in out.glob("*-result.json"))}
             [image] = [a for a in cases["Portal"]["attachments"] if a["type"] == "image/png"]
             self.assertEqual(png, (out / image["source"]).read_bytes())
             [details] = [a for a in cases["collector"]["attachments"] if a["type"] == "application/json"]
             self.assertEqual([{"sidecarRestarts":1, "pspRestarts":0}], json.loads((out / details["source"]).read_text()))
+            for suite in ("upgrade", "operations"):
+                [details] = [a for a in cases[suite]["attachments"] if a["type"] == "application/json"]
+                self.assertEqual([{"result": "passed"}], json.loads((out / details["source"]).read_text()))
+                self.assertIn({"name": "parentSuite", "value": "Operação"}, cases[suite]["labels"])

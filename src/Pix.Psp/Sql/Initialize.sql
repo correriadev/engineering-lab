@@ -122,6 +122,33 @@ BEGIN
     INSERT INTO dbo.Inbox(EventId,Status,PaymentId,CreatedAt)
     SELECT EventId,Status,PaymentId,CreatedAt FROM ordered WHERE position=1;');
 END;
+
+-- Older workers insert a second status for the same event. Keep their write
+-- contract compatible while retaining one authoritative row per event.
+EXEC(N'CREATE OR ALTER TRIGGER dbo.Inbox_CompatibleInsert ON dbo.Inbox
+INSTEAD OF INSERT AS
+BEGIN
+    SET NOCOUNT ON;
+    IF EXISTS (
+        SELECT 1 FROM inserted i JOIN dbo.Inbox b WITH (UPDLOCK,HOLDLOCK) ON b.EventId=i.EventId
+        WHERE b.PaymentId <> i.PaymentId
+    ) THROW 51012, ''evento_conflitante'', 1;
+    IF EXISTS (
+        SELECT 1 FROM inserted i JOIN dbo.Inbox b WITH (UPDLOCK,HOLDLOCK) ON b.EventId=i.EventId
+        WHERE b.Status IN (''liquidado'',''rejeitado'') AND i.Status IN (''liquidado'',''rejeitado'')
+          AND b.Status <> i.Status
+    ) THROW 51007, ''resultado_conflitante'', 1;
+
+    UPDATE b SET Status=i.Status
+    FROM dbo.Inbox b JOIN inserted i ON b.EventId=i.EventId
+    WHERE b.Status=''em_conciliacao'' AND i.Status IN (''liquidado'',''rejeitado'');
+
+    INSERT INTO dbo.Inbox(EventId,Status,PaymentId,CreatedAt)
+    SELECT i.EventId,i.Status,i.PaymentId,COALESCE(i.CreatedAt,SYSUTCDATETIME())
+    FROM inserted i WHERE NOT EXISTS (
+        SELECT 1 FROM dbo.Inbox b WITH (UPDLOCK,HOLDLOCK) WHERE b.EventId=i.EventId
+    );
+END;');
 IF OBJECT_ID('dbo.PixSchemaVersion','U') IS NULL
     CREATE TABLE dbo.PixSchemaVersion(Version int PRIMARY KEY, AppliedAt datetime2(3) NOT NULL DEFAULT SYSUTCDATETIME());
 IF NOT EXISTS(SELECT 1 FROM dbo.PixSchemaVersion WHERE Version=1)

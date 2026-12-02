@@ -13,7 +13,8 @@ post {
 headers {
   X-Client-Id: bruno-lab-pix
   Idempotency-Key: devolucao-sem-permissao
-  X-Receiver-Account: conta-b
+  Authorization: Bearer {{labPayerToken}}
+  X-Receiver-Account: bruno-destino
 }
 
 body:json {

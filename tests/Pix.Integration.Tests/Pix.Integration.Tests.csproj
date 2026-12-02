@@ -7,6 +7,7 @@
     <IsPackable>false</IsPackable>
   </PropertyGroup>
   <ItemGroup>
+    <EmbeddedResource Include="Fixtures/LegacyApplyResult.sql" />
     <ProjectReference Include="../../src/Pix.Psp/Pix.Psp.csproj" />
     <ProjectReference Include="../../src/Pix.Worker/Pix.Worker.csproj" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />

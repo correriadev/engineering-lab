@@ -1,11 +1,35 @@
 using Pix.Domain;
 using Pix.Psp;
+using System.Text;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
 
 var builder = WebApplication.CreateBuilder(args);
 var connectionString = builder.Configuration.GetConnectionString("Pix")
     ?? throw new InvalidOperationException("Set ConnectionStrings__Pix to the SQL Server Pix database.");
 builder.Services.AddSingleton(new PixStore(connectionString));
 builder.Services.AddPixReadServices(builder.Configuration);
+var signingKey = builder.Configuration["PixAuth:SigningKey"];
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(options =>
+{
+    options.MapInboundClaims = false;
+    options.TokenValidationParameters = new TokenValidationParameters
+    {
+        ValidateIssuer = true,
+        ValidIssuer = "engineering-lab",
+        ValidateAudience = true,
+        ValidAudience = "pix-refund",
+        ValidateLifetime = true,
+        RequireExpirationTime = true,
+        ValidateIssuerSigningKey = true,
+        ValidAlgorithms = [SecurityAlgorithms.HmacSha256],
+        IssuerSigningKeys = !string.IsNullOrEmpty(signingKey) && Encoding.UTF8.GetByteCount(signingKey) >= 32
+            ? [new SymmetricSecurityKey(Encoding.UTF8.GetBytes(signingKey))]
+            : [],
+        ClockSkew = TimeSpan.Zero
+    };
+});
+builder.Services.AddAuthorization();
 if (builder.Configuration.GetValue("Projection:Enabled", true))
     builder.Services.AddHostedService<StatementProjector>();
 
@@ -13,6 +37,8 @@ var app = builder.Build();
 await app.Services.GetRequiredService<PixStore>().InitializeAsync(app.Lifetime.ApplicationStopping);
 app.UseDefaultFiles();
 app.UseStaticFiles();
+app.UseAuthentication();
+app.UseAuthorization();
 app.Use(async (context, next) =>
 {
     try
@@ -53,13 +79,16 @@ app.MapGet("/pix/pagamentos/{id:guid}", async (Guid id, PixStore store, Cancella
     var payment = await store.GetPaymentAsync(id, ct);
     return payment is null ? Results.NotFound(new { code = "pagamento_inexistente" }) : Results.Ok(payment);
 });
-app.MapPost("/pix/pagamentos/{id:guid}/devolucoes", async (Guid id, Refund body, HttpRequest http, PixStore store, CancellationToken ct) =>
+app.MapPost("/pix/pagamentos/{id:guid}/devolucoes", async (Guid id, Refund body, HttpContext context, PixStore store, CancellationToken ct) =>
 {
+    var receiver = context.User.FindFirst("sub")?.Value;
+    if (string.IsNullOrWhiteSpace(receiver) || receiver.Length > 100 || receiver != receiver.Trim() || receiver.Any(char.IsControl))
+        return Results.Unauthorized();
     var refund = await store.CreateRefundAsync(
-        RequiredHeader(http, "X-Client-Id"), RequiredHeader(http, "Idempotency-Key"), id, body.ValorCentavos,
-        RequiredHeader(http, "X-Receiver-Account"), ct);
+        RequiredHeader(context.Request, "X-Client-Id"), RequiredHeader(context.Request, "Idempotency-Key"), id, body.ValorCentavos,
+        receiver, ct);
     return Results.Accepted($"/pix/pagamentos/{refund.PaymentId}", refund);
-});
+}).RequireAuthorization();
 app.MapGet("/contas/{id}", async (string id, PixStore store, CancellationToken ct) =>
 {
     var account = await store.GetAccountAsync(id, ct);

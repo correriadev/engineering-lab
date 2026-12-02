@@ -6,12 +6,28 @@ const receipt = document.querySelector('#receipt');
 const money = new Intl.NumberFormat('pt-BR', {style: 'currency', currency: 'BRL'});
 const statusLabel = {aceito:'Aceito', em_conciliacao:'Em conciliação', liquidado:'Liquidado', rejeitado:'Rejeitado'};
 
+function pendingIntents() {
+  const saved = JSON.parse(sessionStorage.getItem('pix-open-intent') || 'null');
+  if (Array.isArray(saved)) return saved;
+  // Preserve an unresolved intent created by the previous version of the portal.
+  return saved?.signature && saved?.key ? [saved] : [];
+}
+
 function loadIntent(signature) {
-  const previous = JSON.parse(sessionStorage.getItem('pix-open-intent') || 'null');
-  if (previous?.signature === signature) return previous.key;
+  const pending = pendingIntents();
+  const previous = pending.find(intent => intent.signature === signature);
+  if (previous) return previous.key;
   const key = crypto.randomUUID();
-  sessionStorage.setItem('pix-open-intent', JSON.stringify({signature,key}));
+  pending.push({signature, key});
+  sessionStorage.setItem('pix-open-intent', JSON.stringify(pending));
   return key;
+}
+
+function completeIntent(signature, key) {
+  const pending = pendingIntents().filter(intent =>
+    intent.signature !== signature || intent.key !== key);
+  if (pending.length) sessionStorage.setItem('pix-open-intent', JSON.stringify(pending));
+  else sessionStorage.removeItem('pix-open-intent');
 }
 
 transfer.addEventListener('submit', async event => {
@@ -34,7 +50,7 @@ transfer.addEventListener('submit', async event => {
     if (!response.ok) throw new Error(result.code || 'Resposta indisponível');
     lookup.elements.id.value = result.paymentId;
     submission.textContent = 'Pagamento aceito. Consulte o andamento abaixo.';
-    sessionStorage.removeItem('pix-open-intent');
+    completeIntent(signature, key);
   } catch (error) { submission.textContent = 'Envio sem confirmação. '+error.message; }
   finally { button.disabled = false; }
 });

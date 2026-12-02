@@ -1,8 +1,44 @@
 using Microsoft.Data.SqlClient;
 using Pix.Domain;
+using System.Data;
 using Xunit;
 
 namespace Pix.Integration.Tests;
+
+public sealed class LegacyWorkerSchemaUpgradeTests(IsolatedPixDatabase database) : IClassFixture<IsolatedPixDatabase>
+{
+    [Fact]
+    public async Task Worker_anterior_conclui_evento_pendente_apos_a_migracao_da_inbox()
+    {
+        var payer = await database.SeedAsync();
+        var payment = await database.Store.CreatePaymentAsync("legacy", "pending",
+            new PaymentRequest(payer, "receiver", 8000), default);
+        var eventId = Guid.NewGuid();
+        await database.Store.ApplyResultAsync(eventId, payment.PaymentId, "em_conciliacao", default);
+
+        // The fixture is the exact SQL from commit 304d9eb, used by the old worker.
+        using var stream = typeof(LegacyWorkerSchemaUpgradeTests).Assembly.GetManifestResourceStream(
+            "Pix.Integration.Tests.Fixtures.LegacyApplyResult.sql")!;
+        using var reader = new StreamReader(stream);
+        var legacySql = await reader.ReadToEndAsync();
+        await using var connection = new SqlConnection(database.ConnectionString);
+        await connection.OpenAsync();
+        using var command = new SqlCommand(legacySql, connection);
+        command.Parameters.Add("@eventId", SqlDbType.UniqueIdentifier).Value = eventId;
+        command.Parameters.Add("@paymentId", SqlDbType.UniqueIdentifier).Value = payment.PaymentId;
+        command.Parameters.Add("@status", SqlDbType.VarChar, 20).Value = "liquidado";
+
+        Assert.True((bool)(await command.ExecuteScalarAsync())!);
+        Assert.False((bool)(await command.ExecuteScalarAsync())!);
+        Assert.Equal("liquidado", (await database.Store.GetPaymentAsync(payment.PaymentId, default))!.Status);
+        Assert.Equal(1L, await database.CountAsync("SELECT COUNT(*) FROM dbo.Inbox WHERE PaymentId=@id", payment.PaymentId));
+        Assert.Equal(1L, await database.CountAsync("SELECT COUNT(*) FROM dbo.Ledger WHERE PaymentId=@id AND Kind='debito'", payment.PaymentId));
+        var account = await database.Store.GetAccountAsync(payer, default);
+        Assert.Equal(2000L, account!.DisponivelCentavos);
+        Assert.Equal(0L, account.ReservadoCentavos);
+        Assert.Equal(8000L, account.DebitadoCentavos);
+    }
+}
 
 public sealed class SchemaUpgradeTests(IsolatedPixDatabase database) : IClassFixture<IsolatedPixDatabase>
 {
@@ -21,6 +57,7 @@ public sealed class SchemaUpgradeTests(IsolatedPixDatabase database) : IClassFix
         {
             await connection.OpenAsync();
             const string downgrade = """
+                DROP TRIGGER IF EXISTS dbo.Inbox_CompatibleInsert;
                 DROP TABLE dbo.StatementProjection, dbo.PaymentHistory, dbo.PixSchemaVersion;
                 ALTER TABLE dbo.Outbox DROP COLUMN TraceParent;
                 ALTER TABLE dbo.Payments DROP COLUMN NextProbeAt;
