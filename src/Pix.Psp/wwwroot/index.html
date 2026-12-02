@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pix · Engineering Lab</title><link href="/portal.css" rel="stylesheet"><script src="/portal.js" defer></script></head>
+<body><main>
+<header><p>Engineering Lab</p><h1>Transferências Pix</h1></header>
+<section aria-labelledby="enviar"><h2 id="enviar">Iniciar pagamento</h2>
+<form id="transfer"><label>Conta de origem<input name="pagador" value="conta-a" required maxlength="100"></label><label>Conta de destino<input name="recebedor" value="conta-b" required maxlength="100"></label><label>Valor em reais<input name="valor" inputmode="decimal" placeholder="80,00" required></label><button>Enviar Pix</button></form>
+<p id="submission" role="status"></p>
+</section>
+<section aria-labelledby="consultar"><h2 id="consultar">Acompanhar pagamento</h2><form id="lookup"><label>Identificador do pagamento<input name="id" required></label><button>Consultar</button></form><p id="state" role="status"></p><dl id="receipt" hidden><dt>Valor liquidado</dt><dd id="total"></dd><dt>Identificador da transferência</dt><dd id="external"></dd></dl></section>
+</main></body></html>

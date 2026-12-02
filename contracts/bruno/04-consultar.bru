@@ -1,0 +1,22 @@
+meta {
+  name: Consultar pagamento do PSP
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{pspUrl}}/pix/pagamentos/{{paymentId}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("A consulta mantém valor, destino e identidade externa", function () {
+    expect(res.getStatus()).to.equal(200);
+    const item = res.getBody();
+    expect(item.endToEndId).to.equal(bru.getVar("endToEndId"));
+    expect(item.pagador).to.equal("conta-b");
+    expect(item.recebedor).to.equal("bruno-destino");
+    expect(item.valorCentavos).to.equal(1);
+  });
+}

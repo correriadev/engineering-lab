@@ -6,3 +6,10 @@
 artifacts/
 .env
 .vs/
+__pycache__/
+*.pyc
+node_modules/
+playwright-report/
+erl_crash.dump
+participant.db*
+pix.local.runsettings

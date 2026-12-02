@@ -1,0 +1,115 @@
+name: pix-lab
+
+x-sql-image: &sql-image mcr.microsoft.com/mssql/server:2022-CU20-ubuntu-22.04
+x-sql-connection: &sql-connection "Server=sql,1433;Database=Pix;User Id=sa;Password=${PIX_SQL_PASSWORD:?set PIX_SQL_PASSWORD};Encrypt=True;TrustServerCertificate=True;Connect Timeout=5"
+services:
+  sql:
+    image: *sql-image
+    platform: linux/amd64
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${PIX_SQL_PASSWORD:?set PIX_SQL_PASSWORD}
+    ports:
+      - "127.0.0.1:1433:1433"
+    volumes:
+      - sql-data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "SQLCMDPASSWORD=\"$$MSSQL_SA_PASSWORD\" /opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -b -Q 'SELECT 1' -o /dev/null"]
+      interval: 5s
+      timeout: 4s
+      start_period: 20s
+      retries: 45
+
+  sql-init:
+    image: *sql-image
+    platform: linux/amd64
+    environment:
+      SQLCMDPASSWORD: ${PIX_SQL_PASSWORD:?set PIX_SQL_PASSWORD}
+    depends_on:
+      sql:
+        condition: service_healthy
+    entrypoint: ["/opt/mssql-tools18/bin/sqlcmd"]
+    command: ["-C", "-S", "sql", "-U", "sa", "-b", "-Q", "IF DB_ID(N'Pix') IS NULL CREATE DATABASE [Pix]"]
+
+  rabbitmq:
+    image: rabbitmq:4.1.3-alpine
+    hostname: pix-rabbit
+    ports:
+      - "127.0.0.1:5672:5672"
+    environment:
+      RABBITMQ_DEFAULT_USER: pix
+      RABBITMQ_DEFAULT_PASS: ${PIX_BROKER_PASSWORD:?set PIX_BROKER_PASSWORD}
+    volumes:
+      - rabbit-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 15s
+
+  redis:
+    image: redis:7.4.2-alpine
+    ports:
+      - "127.0.0.1:6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 2s
+      retries: 20
+
+  participant:
+    build:
+      context: .
+      dockerfile: src/Pix.Participant/Dockerfile
+    ports:
+      - "127.0.0.1:5101:8080"
+    environment:
+      ASPNETCORE_HTTP_PORTS: "8080"
+      Participant__DbPath: /data/participant.db
+    volumes:
+      - participant-data:/data
+
+  psp:
+    image: pix-lab-psp:local
+    build:
+      context: .
+      dockerfile: src/Pix.Psp/Dockerfile
+    ports:
+      - "127.0.0.1:5100:8080"
+    depends_on:
+      sql-init:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_HTTP_PORTS: "8080"
+      ConnectionStrings__Pix: *sql-connection
+      ConnectionStrings__Redis: redis:6379
+      Directory__BaseUrl: http://participant:8080
+      PixAuth__SigningKey: ${PIX_AUTH_SECRET:-}
+
+  worker:
+    build:
+      context: .
+      dockerfile: src/Pix.Worker/Dockerfile
+    depends_on:
+      psp:
+        condition: service_started
+      rabbitmq:
+        condition: service_healthy
+      participant:
+        condition: service_started
+    environment:
+      ConnectionStrings__Pix: *sql-connection
+      RabbitMq__Host: rabbitmq
+      RabbitMq__Username: pix
+      RabbitMq__Password: ${PIX_BROKER_PASSWORD:?set PIX_BROKER_PASSWORD}
+      Participant__BaseUrl: http://participant:8080
+      Worker__RedeliverBeforeAckFor: lab-redelivery
+
+volumes:
+  sql-data:
+  rabbit-data:
+  participant-data:

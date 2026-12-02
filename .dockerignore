@@ -1,0 +1,14 @@
+.git
+.github
+**/bin
+**/obj
+**/TestResults
+artifacts
+.env
+.env.*
+**/node_modules
+**/__pycache__
+**/.pytest_cache
+pix.local.runsettings
+erl_crash.dump
+participant.db*

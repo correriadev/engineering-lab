@@ -1,0 +1,31 @@
+meta {
+  name: Rejeitar devolução acima do valor restante
+  type: http
+  seq: 19
+}
+
+put {
+  url: {{participantUrl}}/liquidacoes/EBRUNOR02
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "pagador": "destino-bruno",
+    "recebedor": "origem-bruno",
+    "valorCentavos": 401,
+    "originalEndToEndId": "EBRUNO00000000000000000000000001"
+  }
+}
+
+tests {
+  test("Rejeitar devolução acima do valor restante", function () {
+    expect(res.getStatus()).to.equal(200);
+    const item = res.getBody();
+    expect(item.status).to.equal("rejeitado");
+    expect(item.endToEndId).to.equal("EBRUNOR02");
+    expect(item.originalEndToEndId).to.equal("EBRUNO00000000000000000000000001");
+    expect(item.valorCentavos).to.equal(401);
+  });
+}
