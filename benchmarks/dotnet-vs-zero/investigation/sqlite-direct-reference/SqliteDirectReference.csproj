@@ -1,0 +1,10 @@
+<Project Sdk="ZeroCSharp.Sdk/0.18.0">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.Data.Sqlite">
+      <HintPath>$(SqliteAssembly)</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

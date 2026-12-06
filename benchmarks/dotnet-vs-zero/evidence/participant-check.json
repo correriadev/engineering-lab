@@ -1,0 +1,107 @@
+{
+  "framework_dependent": {
+    "executable": "/private/tmp/engineering-dotnet-compare/out/participant-fdd/Pix.Participant",
+    "success": true,
+    "health": {
+      "status": 200,
+      "body": {
+        "status": "ok"
+      }
+    },
+    "settlement": {
+      "status": 200,
+      "body": {
+        "endToEndId": "benchmark-001",
+        "payer": "payer-a",
+        "receiver": "receiver-b",
+        "amountCents": 8000,
+        "status": "settled",
+        "originalEndToEndId": null
+      }
+    },
+    "repeat": {
+      "status": 200,
+      "body": {
+        "endToEndId": "benchmark-001",
+        "payer": "payer-a",
+        "receiver": "receiver-b",
+        "amountCents": 8000,
+        "status": "settled",
+        "originalEndToEndId": null
+      }
+    },
+    "statement": {
+      "status": 200,
+      "body": [
+        {
+          "endToEndId": "benchmark-001",
+          "payer": "payer-a",
+          "receiver": "receiver-b",
+          "amountCents": 8000,
+          "status": "settled",
+          "originalEndToEndId": null
+        }
+      ]
+    },
+    "exit_code_after_stop": 0,
+    "log_tail": "info: Microsoft.Hosting.Lifetime[14]\n      Now listening on: http://127.0.0.1:55725\ninfo: Microsoft.Hosting.Lifetime[0]\n      Application started. Press Ctrl+C to shut down.\ninfo: Microsoft.Hosting.Lifetime[0]\n      Hosting environment: Production\ninfo: Microsoft.Hosting.Lifetime[0]\n      Content root path: /private/var/folders/ng/cf7q1gbs32j5jwfpgdr_mx_m0000gn/T/pix-participant-check-pc0zaysu\ninfo: Microsoft.AspNetCore.Hosting.Diagnostics[1]\n      Request starting HTTP/1.1 GET http://127.0.0.1:55725/health - - -\ninfo: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]\n      Executing endpoint 'HTTP: GET /health'\ninfo: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]\n      Setting HTTP status code 200.\ninfo: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]\n      Writing value of type '<>f__AnonymousType3`1' as Json.\ninfo: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]\n      Executed endpoint 'HTTP: GET /health'\ninfo: Microsoft.AspNetCore.Hosting.Diagnostics[2]\n      Request finished HTTP/1.1 GET http://127.0.0.1:55725/health - 200 - application/json;+charset=utf-8 66.8068ms\ninfo: Microsoft.AspNetCore.Hosting.Diagnostics[1]\n      Request starting HTTP/1.1 PUT http://127.0.0.1:55725/settlements/benchmark-001 - application/json 67\ninfo: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]\n      Executing endpoint 'HTTP: PUT /settlements/{endToEndId}'\ninfo: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]\n      Setting HTTP status code 200.\ninfo: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]\n      Writing value of type 'Settlement' as Json.\ninfo: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]\n      Executed endpoint 'HTTP: PUT /settlements/{endToEndId}'\ninfo: Microsoft.AspNetCore.Hosting.Diagnostics[2]\n      Request finished HTTP/1.1 PUT http://127.0.0.1:55725/settlements/benchmark-001 - 200 - application/json;+charset=utf-8 13.3467ms\ninfo: Microsoft.AspNetCore.Hosting.Diagnostics[1]\n      Request starting HTTP/1.1 PUT http://127.0.0.1:55725/settlements/benchmark-001 - application/json 67\ninfo: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]\n      Executing endpoint 'HTTP: PUT /settlements/{endToEndId}'\ninfo: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]\n      Setting HTTP status code 200.\ninfo: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]\n      Writing value of type 'Settlement' as Json.\ninfo: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]\n      Executed endpoint 'HTTP: PUT /settlements/{endToEndId}'\ninfo: Microsoft.AspNetCore.Hosting.Diagnostics[2]\n      Request finished HTTP/1.1 PUT http://127.0.0.1:55725/settlements/benchmark-001 - 200 - application/json;+charset=utf-8 1.6700ms\ninfo: Microsoft.AspNetCore.Hosting.Diagnostics[1]\n      Request starting HTTP/1.1 GET http://127.0.0.1:55725/statement - - -\ninfo: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]\n      Executing endpoint 'HTTP: GET /statement'\ninfo: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]\n      Setting HTTP status code 200.\ninfo: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]\n      Writing value of type 'List`1' as Json.\ninfo: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]\n      Executed endpoint 'HTTP: GET /statement'\ninfo: Microsoft.AspNetCore.Hosting.Diagnostics[2]\n      Request finished HTTP/1.1 GET http://127.0.0.1:55725/statement - 200 - application/json;+charset=utf-8 2.9339ms\ninfo: Microsoft.Hosting.Lifetime[0]\n      Application is shutting down...\n"
+  },
+  "native_aot": {
+    "executable": "/private/tmp/engineering-dotnet-compare/out/participant-aot/Pix.Participant",
+    "success": false,
+    "health": {
+      "status": 500,
+      "body": ""
+    },
+    "error": "Unexpected health response",
+    "exit_code_after_stop": 0,
+    "log_tail": "info: Microsoft.Hosting.Lifetime[14]\n      Now listening on: http://127.0.0.1:55734\ninfo: Microsoft.Hosting.Lifetime[0]\n      Application started. Press Ctrl+C to shut down.\ninfo: Microsoft.Hosting.Lifetime[0]\n      Hosting environment: Production\ninfo: Microsoft.Hosting.Lifetime[0]\n      Content root path: /private/var/folders/ng/cf7q1gbs32j5jwfpgdr_mx_m0000gn/T/pix-participant-check-k15seuge\ninfo: Microsoft.AspNetCore.Hosting.Diagnostics[1]\n      Request starting HTTP/1.1 GET http://127.0.0.1:55734/health - - -\nfail: Microsoft.AspNetCore.Server.Kestrel[13]\n      Connection id \"0HNQI3B6EL7D7\", Request id \"0HNQI3B6EL7D7:00000001\": An unhandled exception was thrown by the application.\n      System.NotSupportedException: JsonTypeInfo metadata for type 'Pix.Participant.ReceiverRule' was not provided by TypeInfoResolver of type '[]'. If using source generation, ensure that all root types passed to the serializer have been annotated with 'JsonSerializableAttribute', along with any types that might be serialized polymorphically.\n         at System.Text.Json.ThrowHelper.ThrowNotSupportedException_NoMetadataForType(Type, IJsonTypeInfoResolver) + 0x7c\n         at System.Text.Json.JsonSerializerOptions.GetTypeInfoInternal(Type, Boolean, Nullable`1, Boolean, Boolean) + 0xd0\n         at Microsoft.AspNetCore.Http.Generated.<GeneratedRouteBuilderExtensions_g>FA290387F951D04A3B6A55E26429B3689A6A8399CE703F60DF4ED71692B5F8DC0__GeneratedRouteBuilderExtensionsCore.ResolveJsonBodyOrService[T](<GeneratedRouteBuilderExtensions_g>FA290387F951D04A3B6A55E26429B3689A6A8399CE703F60DF4ED71692B5F8DC0__LogOrThrowExceptionHelper, String, String, JsonSerializerOptions, IServiceProviderIsService) + 0xa0\n         at Microsoft.AspNetCore.Http.Generated.<GeneratedRouteBuilderExtensions_g>FA290387F951D04A3B6A55E26429B3689A6A8399CE703F60DF4ED71692B5F8DC0__GeneratedRouteBuilderExtensionsCore.<>c.<MapPut4>b__7_1(Delegate del, RequestDelegateFactoryOptions options, RequestDelegateMetadataResult inferredMetadataResult) + 0x1e0\n         at Microsoft.AspNetCore.Routing.RouteEndpointDataSource.CreateRouteEndpointBuilder(RouteEndpointDataSource.RouteEntry, RoutePattern, IReadOnlyList`1, IReadOnlyList`1) + 0x5b4\n         at Microsoft.AspNetCore.Routing.RouteEndpointDataSource.get_Endpoints() + 0xb8\n         at Microsoft.AspNetCore.Routing.CompositeEndpointDataSource.CreateEndpointsUnsynchronized() + 0x78\n         at Microsoft.AspNetCore.Routing.CompositeEndpointDataSource.EnsureEndpointsInitialized() + 0x4c\n         at Microsoft.AspNetCore.Routing.CompositeEndpointDataSource.get_Endpoints() + 0x18\n         at Microsoft.AspNetCore.Routing.DataSourceDependentCache`1.Initialize() + 0x94\n         at System.Threading.LazyInitializer.EnsureInitializedCore[T](T&, Boolean&, Object&, Func`1) + 0x50\n         at Microsoft.AspNetCore.Routing.Matching.DataSourceDependentMatcher..ctor(EndpointDataSource, DataSourceDependentMatcher.Lifetime, Func`1) + 0x94\n         at Microsoft.AspNetCore.Routing.Matching.DfaMatcherFactory.CreateMatcher(EndpointDataSource) + 0x6c\n         at Microsoft.AspNetCore.Routing.EndpointRoutingMiddleware.InitializeCoreAsync() + 0x9c\n      --- End of stack trace from previous location ---\n         at Microsoft.AspNetCore.Routing.EndpointRoutingMiddleware.<<Invoke>g__AwaitMatcher|10_0>d.MoveNext() + 0x154\n      --- End of stack trace from previous location ---\n         at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Http.HttpProtocol.<ProcessRequests>d__236`1.MoveNext() + 0x344\ninfo: Microsoft.AspNetCore.Hosting.Diagnostics[2]\n      Request finished HTTP/1.1 GET http://127.0.0.1:55734/health - 500 0 - 4.2227ms\ninfo: Microsoft.Hosting.Lifetime[0]\n      Application is shutting down...\n"
+  },
+  "self_contained": {
+    "executable": "/private/tmp/engineering-dotnet-compare/out/participant-selfcontained/Pix.Participant",
+    "success": true,
+    "health": {
+      "status": 200,
+      "body": {
+        "status": "ok"
+      }
+    },
+    "settlement": {
+      "status": 200,
+      "body": {
+        "endToEndId": "benchmark-001",
+        "payer": "payer-a",
+        "receiver": "receiver-b",
+        "amountCents": 8000,
+        "status": "settled",
+        "originalEndToEndId": null
+      }
+    },
+    "repeat": {
+      "status": 200,
+      "body": {
+        "endToEndId": "benchmark-001",
+        "payer": "payer-a",
+        "receiver": "receiver-b",
+        "amountCents": 8000,
+        "status": "settled",
+        "originalEndToEndId": null
+      }
+    },
+    "statement": {
+      "status": 200,
+      "body": [
+        {
+          "endToEndId": "benchmark-001",
+          "payer": "payer-a",
+          "receiver": "receiver-b",
+          "amountCents": 8000,
+          "status": "settled",
+          "originalEndToEndId": null
+        }
+      ]
+    },
+    "exit_code_after_stop": 0,
+    "log_tail": "info: Microsoft.Hosting.Lifetime[14]\n      Now listening on: http://127.0.0.1:55737\ninfo: Microsoft.Hosting.Lifetime[0]\n      Application started. Press Ctrl+C to shut down.\ninfo: Microsoft.Hosting.Lifetime[0]\n      Hosting environment: Production\ninfo: Microsoft.Hosting.Lifetime[0]\n      Content root path: /private/var/folders/ng/cf7q1gbs32j5jwfpgdr_mx_m0000gn/T/pix-participant-check-vl473uoc\ninfo: Microsoft.AspNetCore.Hosting.Diagnostics[1]\n      Request starting HTTP/1.1 GET http://127.0.0.1:55737/health - - -\ninfo: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]\n      Executing endpoint 'HTTP: GET /health'\ninfo: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]\n      Setting HTTP status code 200.\ninfo: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]\n      Writing value of type '<>f__AnonymousType3`1' as Json.\ninfo: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]\n      Executed endpoint 'HTTP: GET /health'\ninfo: Microsoft.AspNetCore.Hosting.Diagnostics[2]\n      Request finished HTTP/1.1 GET http://127.0.0.1:55737/health - 200 - application/json;+charset=utf-8 83.4704ms\ninfo: Microsoft.AspNetCore.Hosting.Diagnostics[1]\n      Request starting HTTP/1.1 PUT http://127.0.0.1:55737/settlements/benchmark-001 - application/json 67\ninfo: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]\n      Executing endpoint 'HTTP: PUT /settlements/{endToEndId}'\ninfo: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]\n      Setting HTTP status code 200.\ninfo: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]\n      Writing value of type 'Settlement' as Json.\ninfo: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]\n      Executed endpoint 'HTTP: PUT /settlements/{endToEndId}'\ninfo: Microsoft.AspNetCore.Hosting.Diagnostics[2]\n      Request finished HTTP/1.1 PUT http://127.0.0.1:55737/settlements/benchmark-001 - 200 - application/json;+charset=utf-8 12.5026ms\ninfo: Microsoft.AspNetCore.Hosting.Diagnostics[1]\n      Request starting HTTP/1.1 PUT http://127.0.0.1:55737/settlements/benchmark-001 - application/json 67\ninfo: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]\n      Executing endpoint 'HTTP: PUT /settlements/{endToEndId}'\ninfo: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]\n      Setting HTTP status code 200.\ninfo: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]\n      Writing value of type 'Settlement' as Json.\ninfo: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]\n      Executed endpoint 'HTTP: PUT /settlements/{endToEndId}'\ninfo: Microsoft.AspNetCore.Hosting.Diagnostics[2]\n      Request finished HTTP/1.1 PUT http://127.0.0.1:55737/settlements/benchmark-001 - 200 - application/json;+charset=utf-8 1.7239ms\ninfo: Microsoft.AspNetCore.Hosting.Diagnostics[1]\n      Request starting HTTP/1.1 GET http://127.0.0.1:55737/statement - - -\ninfo: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]\n      Executing endpoint 'HTTP: GET /statement'\ninfo: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]\n      Setting HTTP status code 200.\ninfo: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]\n      Writing value of type 'List`1' as Json.\ninfo: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]\n      Executed endpoint 'HTTP: GET /statement'\ninfo: Microsoft.AspNetCore.Hosting.Diagnostics[2]\n      Request finished HTTP/1.1 GET http://127.0.0.1:55737/statement - 200 - application/json;+charset=utf-8 2.7345ms\ninfo: Microsoft.Hosting.Lifetime[0]\n      Application is shutting down...\n"
+  }
+}

@@ -1,0 +1,9 @@
+**
+!out/
+!out/net/
+!out/net/**
+!out/zero/
+!out/zero/linux-arm64/
+!out/zero/linux-arm64/Server
+!Dockerfile.net
+!Dockerfile.zero

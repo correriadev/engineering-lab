@@ -1,0 +1,8 @@
+<Project Sdk="ZeroCSharp.Sdk/0.18.0">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup><Compile Include="../Server.cs" /></ItemGroup>
+</Project>

@@ -1,0 +1,118 @@
+--- a/Program.cs
++++ b/Program.cs
+@@ -1,26 +1,28 @@
+ using Pix.Participant;
+ 
+ var builder = WebApplication.CreateBuilder(args);
++builder.Services.ConfigureHttpJsonOptions(options =>
++    options.SerializerOptions.TypeInfoResolverChain.Insert(0, ParticipantJsonContext.Default));
+ var store = new ParticipantStore(builder.Configuration["Participant:DbPath"] ?? "participant.db");
+ store.Initialize();
+ var app = builder.Build();
+ 
+-app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
++app.MapGet("/health", () => Results.Ok(new StatusResponse("ok")));
+ app.MapGet("/statement", () => Results.Ok(store.Statement()));
+ app.MapPut("/lab/rules/{receiver}", (string receiver, ReceiverRule rule) =>
+ {
+     if (!Instruction.IsIdentity(receiver) || rule.Mode is not ("normal" or "reject" or "lose_response"))
+-        return Results.BadRequest(new { error = "invalid_rule" });
++        return Results.BadRequest(new ErrorResponse("invalid_rule"));
+     store.SetRule(receiver, rule);
+     return Results.NoContent();
+ });
+ 
+ // Older lab clients can continue managing the same persisted rules and statement.
+-app.MapGet("/extrato", () => Results.Ok(store.Statement().Select(LegacySettlement.From)));
++app.MapGet("/extrato", () => Results.Ok(store.Statement().Select(LegacySettlement.From).ToArray()));
+ app.MapPut("/lab/regras/{recebedor}", (string recebedor, LegacyReceiverRule rule) =>
+ {
+     if (!Instruction.IsIdentity(recebedor) || rule.Modo is not ("normal" or "rejeitar" or "perder_resposta"))
+-        return Results.BadRequest(new { erro = "regra_invalida" });
++        return Results.BadRequest(new ErroResponse("regra_invalida"));
+     var mode = rule.Modo switch { "rejeitar" => "reject", "perder_resposta" => "lose_response", _ => "normal" };
+     store.SetRule(recebedor, new ReceiverRule(mode, rule.ConsultasBloqueadas));
+     return Results.NoContent();
+--- a/SettlementRoutes.cs
++++ b/SettlementRoutes.cs
+@@ -15,9 +15,9 @@
+         settlements.MapPut("/{endToEndId}", async (string endToEndId, Instruction instruction, HttpContext context) =>
+         {
+             if (!Instruction.IsIdentity(endToEndId) || !instruction.IsValid)
+-                return Results.BadRequest(new { error = "invalid_instruction" });
++                return Results.BadRequest(new ErrorResponse("invalid_instruction"));
+             var result = store.Submit(endToEndId, instruction);
+-            if (result.Conflict) return Results.Conflict(new { error = "identity_reused" });
++            if (result.Conflict) return Results.Conflict(new ErrorResponse("identity_reused"));
+             if (result.LostResponse)
+             {
+                 // Persist first; emit an incomplete HTTP body so clients observe a transport failure.
+@@ -57,9 +57,9 @@
+         {
+             var instruction = new Instruction(legacy.Pagador, legacy.Recebedor, legacy.ValorCentavos, legacy.OriginalEndToEndId);
+             if (!Instruction.IsIdentity(endToEndId) || !instruction.IsValid)
+-                return Results.BadRequest(new { erro = "instrucao_invalida" });
++                return Results.BadRequest(new ErroResponse("instrucao_invalida"));
+             var result = store.Submit(endToEndId, instruction);
+-            if (result.Conflict) return Results.Conflict(new { erro = "identidade_reutilizada" });
++            if (result.Conflict) return Results.Conflict(new ErroResponse("identidade_reutilizada"));
+             if (result.LostResponse)
+             {
+                 context.Response.ContentType = "application/json";
+--- a/DirectoryRoutes.cs
++++ b/DirectoryRoutes.cs
+@@ -20,8 +20,8 @@
+             }
+             return key switch
+             {
+-                "lab-key-b" => Results.Ok(new { key, receiver = "account-b" }),
+-                "lab-chave-b" => Results.Ok(new { key, receiver = "conta-b" }),
++                "lab-key-b" => Results.Ok(new DirectoryResponse(key, "account-b")),
++                "lab-chave-b" => Results.Ok(new DirectoryResponse(key, "conta-b")),
+                 "lab-unavailable" or "lab-indisponivel" => Results.StatusCode(503),
+                 _ => Results.NotFound()
+             };
+@@ -29,11 +29,11 @@
+         // Preserve the old directory wire contract for an older PSP during upgrades.
+         app.MapGet("/diretorio/{chave}", (string chave) => chave switch
+         {
+-            "lab-chave-b" => Results.Ok(new { chave, recebedor = "conta-b" }),
++            "lab-chave-b" => Results.Ok(new DiretorioResponse(chave, "conta-b")),
+             "lab-indisponivel" => Results.StatusCode(503),
+             _ => Results.NotFound()
+         });
+         app.MapGet("/lab/directory/queries/{id:guid}", (Guid id) =>
+-            Results.Ok(new { queries = journal.Get<int>(id) }));
++            Results.Ok(new QueriesResponse(journal.Get<int>(id))));
+     }
+ }
+--- a/AotJson.cs
++++ b/AotJson.cs
+@@ -0,0 +1,27 @@
++using System.Text.Json.Serialization;
++using Pix.Participant;
++
++internal sealed record StatusResponse(string Status);
++internal sealed record ErrorResponse(string Error);
++internal sealed record ErroResponse(string Erro);
++internal sealed record DirectoryResponse(string Key, string Receiver);
++internal sealed record DiretorioResponse(string Chave, string Recebedor);
++internal sealed record QueriesResponse(int Queries);
++
++[JsonSerializable(typeof(ReceiverRule))]
++[JsonSerializable(typeof(LegacyReceiverRule))]
++[JsonSerializable(typeof(Instruction))]
++[JsonSerializable(typeof(LegacyInstruction))]
++[JsonSerializable(typeof(Settlement))]
++[JsonSerializable(typeof(LegacySettlement))]
++[JsonSerializable(typeof(List<Settlement>))]
++[JsonSerializable(typeof(IReadOnlyList<Settlement>))]
++[JsonSerializable(typeof(LegacySettlement[]))]
++[JsonSerializable(typeof(TraceObservation[]))]
++[JsonSerializable(typeof(StatusResponse))]
++[JsonSerializable(typeof(ErrorResponse))]
++[JsonSerializable(typeof(ErroResponse))]
++[JsonSerializable(typeof(DirectoryResponse))]
++[JsonSerializable(typeof(DiretorioResponse))]
++[JsonSerializable(typeof(QueriesResponse))]
++internal partial class ParticipantJsonContext : JsonSerializerContext { }

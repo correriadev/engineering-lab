@@ -1,0 +1,12 @@
+<Project Sdk="ZeroCSharp.Sdk/0.18.0">
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="GlobalUsings.cs" />
+    <Compile Include="$(PixDomainSource)" />
+  </ItemGroup>
+</Project>

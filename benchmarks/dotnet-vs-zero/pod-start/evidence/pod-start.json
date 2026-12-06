@@ -1,0 +1,3817 @@
+{
+  "context": "rancher-desktop",
+  "namespace": "codex-pod-start-894b4fcf9b",
+  "images": {
+    "net": "codex-pod-start-net:local",
+    "zero": "codex-pod-start-zero:local"
+  },
+  "started_utc": "2026-12-04T20:03:47.607952+00:00",
+  "quality": {
+    "net": {
+      "pod": {
+        "name": "quality-net",
+        "arm": "net",
+        "elapsed_seconds": 0.658690458,
+        "create_command_seconds": 0.114124667,
+        "metadata": {
+          "name": "quality-net",
+          "uid": "0216b2a5-bdc3-4a79-9a62-891aa8d120ef",
+          "creationTimestamp": "2026-12-04T20:03:48Z"
+        },
+        "conditions": [
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-04T20:03:48Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "PodReadyToStartContainers"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-04T20:03:48Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "Initialized"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-04T20:03:48Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "Ready"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-04T20:03:48Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "ContainersReady"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-04T20:03:48Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "PodScheduled"
+          }
+        ],
+        "container_statuses": [
+          {
+            "allocatedResources": {
+              "cpu": "50m",
+              "memory": "64Mi"
+            },
+            "containerID": "docker://ebd62574d92524009b8688ada74cdb7d83118276d05573481ebe3a77bfd94ae6",
+            "image": "codex-pod-start-net:local",
+            "imageID": "docker-pullable://codex-pod-start-net@sha256:41c8da90d703a903c4240904d5256368360d993d188738d4dfad553fcd18966f",
+            "lastState": {},
+            "name": "server",
+            "ready": true,
+            "resources": {
+              "requests": {
+                "cpu": "50m",
+                "memory": "64Mi"
+              }
+            },
+            "restartCount": 0,
+            "started": true,
+            "state": {
+              "running": {
+                "startedAt": "2026-12-04T20:03:48Z"
+              }
+            },
+            "volumeMounts": [
+              {
+                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                "name": "kube-api-access-g4m47",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              }
+            ]
+          }
+        ],
+        "node": "lima-rancher-desktop"
+      },
+      "http": {
+        "status": 200,
+        "body": "{\"status\":\"ok\"}"
+      }
+    },
+    "zero": {
+      "pod": {
+        "name": "quality-zero",
+        "arm": "zero",
+        "elapsed_seconds": 0.646532917,
+        "create_command_seconds": 0.101773125,
+        "metadata": {
+          "name": "quality-zero",
+          "uid": "2233a8b4-13b4-48ee-96bf-d202de0d61fe",
+          "creationTimestamp": "2026-12-04T20:03:48Z"
+        },
+        "conditions": [
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-04T20:03:49Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "PodReadyToStartContainers"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-04T20:03:48Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "Initialized"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-04T20:03:49Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "Ready"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-04T20:03:49Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "ContainersReady"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-04T20:03:48Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "PodScheduled"
+          }
+        ],
+        "container_statuses": [
+          {
+            "allocatedResources": {
+              "cpu": "50m",
+              "memory": "64Mi"
+            },
+            "containerID": "docker://407f42ea63bb0eab2925088b845f506968e1cf8d1ff201fcd04725b8008b5e31",
+            "image": "codex-pod-start-zero:local",
+            "imageID": "docker-pullable://codex-pod-start-zero@sha256:e343d68f189f7729a10bddc08e5febf83115e587108e9816cb8359450cda726c",
+            "lastState": {},
+            "name": "server",
+            "ready": true,
+            "resources": {
+              "requests": {
+                "cpu": "50m",
+                "memory": "64Mi"
+              }
+            },
+            "restartCount": 0,
+            "started": true,
+            "state": {
+              "running": {
+                "startedAt": "2026-12-04T20:03:49Z"
+              }
+            },
+            "volumeMounts": [
+              {
+                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                "name": "kube-api-access-2x76q",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              }
+            ]
+          }
+        ],
+        "node": "lima-rancher-desktop"
+      },
+      "http": {
+        "status": 200,
+        "body": "{\"status\":\"ok\"}"
+      }
+    }
+  },
+  "warmups": [
+    {
+      "name": "warmup-net",
+      "arm": "net",
+      "elapsed_seconds": 0.643671375,
+      "create_command_seconds": 0.102642208,
+      "metadata": {
+        "name": "warmup-net",
+        "uid": "89b15753-adb7-44f1-bf5d-23354f18dd8a",
+        "creationTimestamp": "2026-12-04T20:03:49Z"
+      },
+      "conditions": [
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:03:50Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodReadyToStartContainers"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:03:49Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Initialized"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:03:50Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Ready"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:03:50Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "ContainersReady"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:03:49Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodScheduled"
+        }
+      ],
+      "container_statuses": [
+        {
+          "allocatedResources": {
+            "cpu": "50m",
+            "memory": "64Mi"
+          },
+          "containerID": "docker://ac4231bf5bd5eef8666c5e97a82918b66c2d7dfc17db160bb20b34948f5bf3bc",
+          "image": "codex-pod-start-net:local",
+          "imageID": "docker-pullable://codex-pod-start-net@sha256:41c8da90d703a903c4240904d5256368360d993d188738d4dfad553fcd18966f",
+          "lastState": {},
+          "name": "server",
+          "ready": true,
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "64Mi"
+            }
+          },
+          "restartCount": 0,
+          "started": true,
+          "state": {
+            "running": {
+              "startedAt": "2026-12-04T20:03:50Z"
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+              "name": "kube-api-access-cbdv8",
+              "readOnly": true,
+              "recursiveReadOnly": "Disabled"
+            }
+          ]
+        }
+      ],
+      "node": "lima-rancher-desktop"
+    },
+    {
+      "name": "warmup-zero",
+      "arm": "zero",
+      "elapsed_seconds": 0.632847125,
+      "create_command_seconds": 0.099691083,
+      "metadata": {
+        "name": "warmup-zero",
+        "uid": "4e3d0afa-4384-419a-abd6-aa7e2ac64d26",
+        "creationTimestamp": "2026-12-04T20:03:50Z"
+      },
+      "conditions": [
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:03:51Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodReadyToStartContainers"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:03:50Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Initialized"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:03:51Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Ready"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:03:51Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "ContainersReady"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:03:50Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodScheduled"
+        }
+      ],
+      "container_statuses": [
+        {
+          "allocatedResources": {
+            "cpu": "50m",
+            "memory": "64Mi"
+          },
+          "containerID": "docker://1ce647676c3d3787e7a092ebaf53e548fb6a12d0833a06f52bf1f3bf19d3d39f",
+          "image": "codex-pod-start-zero:local",
+          "imageID": "docker-pullable://codex-pod-start-zero@sha256:e343d68f189f7729a10bddc08e5febf83115e587108e9816cb8359450cda726c",
+          "lastState": {},
+          "name": "server",
+          "ready": true,
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "64Mi"
+            }
+          },
+          "restartCount": 0,
+          "started": true,
+          "state": {
+            "running": {
+              "startedAt": "2026-12-04T20:03:51Z"
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+              "name": "kube-api-access-4598k",
+              "readOnly": true,
+              "recursiveReadOnly": "Disabled"
+            }
+          ]
+        }
+      ],
+      "node": "lima-rancher-desktop"
+    }
+  ],
+  "samples": [
+    {
+      "name": "sample-00-net",
+      "arm": "net",
+      "elapsed_seconds": 0.696013125,
+      "create_command_seconds": 0.09976875,
+      "metadata": {
+        "name": "sample-00-net",
+        "uid": "2777ed59-9e07-4a9b-9011-cdddcacb5a15",
+        "creationTimestamp": "2026-12-04T20:03:51Z"
+      },
+      "conditions": [
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:03:51Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodReadyToStartContainers"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:03:51Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Initialized"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:03:51Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Ready"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:03:51Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "ContainersReady"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:03:51Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodScheduled"
+        }
+      ],
+      "container_statuses": [
+        {
+          "allocatedResources": {
+            "cpu": "50m",
+            "memory": "64Mi"
+          },
+          "containerID": "docker://d0cd04b40bce9d94865b7648962c07a39292e1dfaeb64134f3576f27d871c42d",
+          "image": "codex-pod-start-net:local",
+          "imageID": "docker-pullable://codex-pod-start-net@sha256:41c8da90d703a903c4240904d5256368360d993d188738d4dfad553fcd18966f",
+          "lastState": {},
+          "name": "server",
+          "ready": true,
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "64Mi"
+            }
+          },
+          "restartCount": 0,
+          "started": true,
+          "state": {
+            "running": {
+              "startedAt": "2026-12-04T20:03:51Z"
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+              "name": "kube-api-access-w5kjt",
+              "readOnly": true,
+              "recursiveReadOnly": "Disabled"
+            }
+          ]
+        }
+      ],
+      "node": "lima-rancher-desktop",
+      "pair": 0
+    },
+    {
+      "name": "sample-00-zero",
+      "arm": "zero",
+      "elapsed_seconds": 0.705834416,
+      "create_command_seconds": 0.096783416,
+      "metadata": {
+        "name": "sample-00-zero",
+        "uid": "d4dafa44-43ca-4eba-ada0-7c5a60a4f712",
+        "creationTimestamp": "2026-12-04T20:03:52Z"
+      },
+      "conditions": [
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:03:52Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodReadyToStartContainers"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:03:52Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Initialized"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:03:52Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Ready"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:03:52Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "ContainersReady"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:03:52Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodScheduled"
+        }
+      ],
+      "container_statuses": [
+        {
+          "allocatedResources": {
+            "cpu": "50m",
+            "memory": "64Mi"
+          },
+          "containerID": "docker://d27e60fc1f990869a434f903dc082836a7ebf5b85e00588be272c2b2f0e6b843",
+          "image": "codex-pod-start-zero:local",
+          "imageID": "docker-pullable://codex-pod-start-zero@sha256:e343d68f189f7729a10bddc08e5febf83115e587108e9816cb8359450cda726c",
+          "lastState": {},
+          "name": "server",
+          "ready": true,
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "64Mi"
+            }
+          },
+          "restartCount": 0,
+          "started": true,
+          "state": {
+            "running": {
+              "startedAt": "2026-12-04T20:03:52Z"
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+              "name": "kube-api-access-fj8cj",
+              "readOnly": true,
+              "recursiveReadOnly": "Disabled"
+            }
+          ]
+        }
+      ],
+      "node": "lima-rancher-desktop",
+      "pair": 0
+    },
+    {
+      "name": "sample-01-zero",
+      "arm": "zero",
+      "elapsed_seconds": 0.733877208,
+      "create_command_seconds": 0.112069167,
+      "metadata": {
+        "name": "sample-01-zero",
+        "uid": "393a853b-acae-4377-b8db-25953387885c",
+        "creationTimestamp": "2026-12-04T20:03:53Z"
+      },
+      "conditions": [
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:03:53Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodReadyToStartContainers"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:03:53Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Initialized"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:03:53Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Ready"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:03:53Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "ContainersReady"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:03:53Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodScheduled"
+        }
+      ],
+      "container_statuses": [
+        {
+          "allocatedResources": {
+            "cpu": "50m",
+            "memory": "64Mi"
+          },
+          "containerID": "docker://779a0d5ee2d755625edd23a925c3bd8fe153cb1751484f5a7e72c3634fa0577d",
+          "image": "codex-pod-start-zero:local",
+          "imageID": "docker-pullable://codex-pod-start-zero@sha256:e343d68f189f7729a10bddc08e5febf83115e587108e9816cb8359450cda726c",
+          "lastState": {},
+          "name": "server",
+          "ready": true,
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "64Mi"
+            }
+          },
+          "restartCount": 0,
+          "started": true,
+          "state": {
+            "running": {
+              "startedAt": "2026-12-04T20:03:53Z"
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+              "name": "kube-api-access-75ks7",
+              "readOnly": true,
+              "recursiveReadOnly": "Disabled"
+            }
+          ]
+        }
+      ],
+      "node": "lima-rancher-desktop",
+      "pair": 1
+    },
+    {
+      "name": "sample-01-net",
+      "arm": "net",
+      "elapsed_seconds": 1.342826792,
+      "create_command_seconds": 0.094243209,
+      "metadata": {
+        "name": "sample-01-net",
+        "uid": "4fee3c93-b336-4763-bcab-c0d1a966b283",
+        "creationTimestamp": "2026-12-04T20:03:54Z"
+      },
+      "conditions": [
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:03:54Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodReadyToStartContainers"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:03:54Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Initialized"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:03:55Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Ready"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:03:55Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "ContainersReady"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:03:54Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodScheduled"
+        }
+      ],
+      "container_statuses": [
+        {
+          "allocatedResources": {
+            "cpu": "50m",
+            "memory": "64Mi"
+          },
+          "containerID": "docker://29f5d2f8029652589ab87b9963903df449c34cfeb3483eeceffb8ddfa24b15c0",
+          "image": "codex-pod-start-net:local",
+          "imageID": "docker-pullable://codex-pod-start-net@sha256:41c8da90d703a903c4240904d5256368360d993d188738d4dfad553fcd18966f",
+          "lastState": {},
+          "name": "server",
+          "ready": true,
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "64Mi"
+            }
+          },
+          "restartCount": 0,
+          "started": true,
+          "state": {
+            "running": {
+              "startedAt": "2026-12-04T20:03:54Z"
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+              "name": "kube-api-access-8bztj",
+              "readOnly": true,
+              "recursiveReadOnly": "Disabled"
+            }
+          ]
+        }
+      ],
+      "node": "lima-rancher-desktop",
+      "pair": 1
+    },
+    {
+      "name": "sample-02-net",
+      "arm": "net",
+      "elapsed_seconds": 0.646045458,
+      "create_command_seconds": 0.101040375,
+      "metadata": {
+        "name": "sample-02-net",
+        "uid": "0b6f9529-733a-496f-a8b5-8b9a54f127e5",
+        "creationTimestamp": "2026-12-04T20:03:55Z"
+      },
+      "conditions": [
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:03:55Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodReadyToStartContainers"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:03:55Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Initialized"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:03:56Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Ready"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:03:56Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "ContainersReady"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:03:55Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodScheduled"
+        }
+      ],
+      "container_statuses": [
+        {
+          "allocatedResources": {
+            "cpu": "50m",
+            "memory": "64Mi"
+          },
+          "containerID": "docker://b3865cffcb5a558996701b372373551d37e0203cb170483f93b83ee0edd387c7",
+          "image": "codex-pod-start-net:local",
+          "imageID": "docker-pullable://codex-pod-start-net@sha256:41c8da90d703a903c4240904d5256368360d993d188738d4dfad553fcd18966f",
+          "lastState": {},
+          "name": "server",
+          "ready": true,
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "64Mi"
+            }
+          },
+          "restartCount": 0,
+          "started": true,
+          "state": {
+            "running": {
+              "startedAt": "2026-12-04T20:03:55Z"
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+              "name": "kube-api-access-xbvxz",
+              "readOnly": true,
+              "recursiveReadOnly": "Disabled"
+            }
+          ]
+        }
+      ],
+      "node": "lima-rancher-desktop",
+      "pair": 2
+    },
+    {
+      "name": "sample-02-zero",
+      "arm": "zero",
+      "elapsed_seconds": 0.651312542,
+      "create_command_seconds": 0.106525375,
+      "metadata": {
+        "name": "sample-02-zero",
+        "uid": "bb5519b5-968b-4d13-80d4-5f7d467fe0d6",
+        "creationTimestamp": "2026-12-04T20:03:56Z"
+      },
+      "conditions": [
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:03:56Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodReadyToStartContainers"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:03:56Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Initialized"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:03:56Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Ready"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:03:56Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "ContainersReady"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:03:56Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodScheduled"
+        }
+      ],
+      "container_statuses": [
+        {
+          "allocatedResources": {
+            "cpu": "50m",
+            "memory": "64Mi"
+          },
+          "containerID": "docker://11ecea30374ba152cc012bd4146a570cb6edaa19ea5ab66bf59a0ce5d0bb035d",
+          "image": "codex-pod-start-zero:local",
+          "imageID": "docker-pullable://codex-pod-start-zero@sha256:e343d68f189f7729a10bddc08e5febf83115e587108e9816cb8359450cda726c",
+          "lastState": {},
+          "name": "server",
+          "ready": true,
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "64Mi"
+            }
+          },
+          "restartCount": 0,
+          "started": true,
+          "state": {
+            "running": {
+              "startedAt": "2026-12-04T20:03:56Z"
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+              "name": "kube-api-access-h7ss8",
+              "readOnly": true,
+              "recursiveReadOnly": "Disabled"
+            }
+          ]
+        }
+      ],
+      "node": "lima-rancher-desktop",
+      "pair": 2
+    },
+    {
+      "name": "sample-03-zero",
+      "arm": "zero",
+      "elapsed_seconds": 0.737292667,
+      "create_command_seconds": 0.095719584,
+      "metadata": {
+        "name": "sample-03-zero",
+        "uid": "f38f9229-f2c3-4ad2-a20d-8d7a7660c331",
+        "creationTimestamp": "2026-12-04T20:03:57Z"
+      },
+      "conditions": [
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:03:57Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodReadyToStartContainers"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:03:57Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Initialized"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:03:57Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Ready"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:03:57Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "ContainersReady"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:03:57Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodScheduled"
+        }
+      ],
+      "container_statuses": [
+        {
+          "allocatedResources": {
+            "cpu": "50m",
+            "memory": "64Mi"
+          },
+          "containerID": "docker://df3925538f1687aeb879cb804dca355746a8efe5360eceeff449152cc42cb685",
+          "image": "codex-pod-start-zero:local",
+          "imageID": "docker-pullable://codex-pod-start-zero@sha256:e343d68f189f7729a10bddc08e5febf83115e587108e9816cb8359450cda726c",
+          "lastState": {},
+          "name": "server",
+          "ready": true,
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "64Mi"
+            }
+          },
+          "restartCount": 0,
+          "started": true,
+          "state": {
+            "running": {
+              "startedAt": "2026-12-04T20:03:57Z"
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+              "name": "kube-api-access-wn9gf",
+              "readOnly": true,
+              "recursiveReadOnly": "Disabled"
+            }
+          ]
+        }
+      ],
+      "node": "lima-rancher-desktop",
+      "pair": 3
+    },
+    {
+      "name": "sample-03-net",
+      "arm": "net",
+      "elapsed_seconds": 0.816026,
+      "create_command_seconds": 0.097672041,
+      "metadata": {
+        "name": "sample-03-net",
+        "uid": "2db7e5e7-4e02-4557-be64-8156150bfdb5",
+        "creationTimestamp": "2026-12-04T20:03:57Z"
+      },
+      "conditions": [
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:03:58Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodReadyToStartContainers"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:03:57Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Initialized"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:03:58Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Ready"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:03:58Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "ContainersReady"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:03:57Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodScheduled"
+        }
+      ],
+      "container_statuses": [
+        {
+          "allocatedResources": {
+            "cpu": "50m",
+            "memory": "64Mi"
+          },
+          "containerID": "docker://92fee9121d8eccc0a59f89be1b04d5d0e30844d0cfeae6f853d031aae4d10221",
+          "image": "codex-pod-start-net:local",
+          "imageID": "docker-pullable://codex-pod-start-net@sha256:41c8da90d703a903c4240904d5256368360d993d188738d4dfad553fcd18966f",
+          "lastState": {},
+          "name": "server",
+          "ready": true,
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "64Mi"
+            }
+          },
+          "restartCount": 0,
+          "started": true,
+          "state": {
+            "running": {
+              "startedAt": "2026-12-04T20:03:58Z"
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+              "name": "kube-api-access-k28z5",
+              "readOnly": true,
+              "recursiveReadOnly": "Disabled"
+            }
+          ]
+        }
+      ],
+      "node": "lima-rancher-desktop",
+      "pair": 3
+    },
+    {
+      "name": "sample-04-net",
+      "arm": "net",
+      "elapsed_seconds": 0.830158959,
+      "create_command_seconds": 0.096196542,
+      "metadata": {
+        "name": "sample-04-net",
+        "uid": "d9de8a39-cbc4-4d9f-a5cf-07e9e8a348fc",
+        "creationTimestamp": "2026-12-04T20:03:58Z"
+      },
+      "conditions": [
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:03:59Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodReadyToStartContainers"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:03:58Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Initialized"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:03:59Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Ready"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:03:59Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "ContainersReady"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:03:58Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodScheduled"
+        }
+      ],
+      "container_statuses": [
+        {
+          "allocatedResources": {
+            "cpu": "50m",
+            "memory": "64Mi"
+          },
+          "containerID": "docker://1b149f69a54a87de53cccec4b3b8f9e466ba05419afb0814d209fb7f1f34fedc",
+          "image": "codex-pod-start-net:local",
+          "imageID": "docker-pullable://codex-pod-start-net@sha256:41c8da90d703a903c4240904d5256368360d993d188738d4dfad553fcd18966f",
+          "lastState": {},
+          "name": "server",
+          "ready": true,
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "64Mi"
+            }
+          },
+          "restartCount": 0,
+          "started": true,
+          "state": {
+            "running": {
+              "startedAt": "2026-12-04T20:03:59Z"
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+              "name": "kube-api-access-wmsvk",
+              "readOnly": true,
+              "recursiveReadOnly": "Disabled"
+            }
+          ]
+        }
+      ],
+      "node": "lima-rancher-desktop",
+      "pair": 4
+    },
+    {
+      "name": "sample-04-zero",
+      "arm": "zero",
+      "elapsed_seconds": 0.6353005,
+      "create_command_seconds": 0.098486125,
+      "metadata": {
+        "name": "sample-04-zero",
+        "uid": "25cb4ed6-86a2-4ab0-89c1-40906aec0121",
+        "creationTimestamp": "2026-12-04T20:03:59Z"
+      },
+      "conditions": [
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:00Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodReadyToStartContainers"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:03:59Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Initialized"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:00Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Ready"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:00Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "ContainersReady"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:03:59Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodScheduled"
+        }
+      ],
+      "container_statuses": [
+        {
+          "allocatedResources": {
+            "cpu": "50m",
+            "memory": "64Mi"
+          },
+          "containerID": "docker://3001da3706e09ae6b58ecced3c84c95b29c042197ad3b46ecaa6724252fde8ec",
+          "image": "codex-pod-start-zero:local",
+          "imageID": "docker-pullable://codex-pod-start-zero@sha256:e343d68f189f7729a10bddc08e5febf83115e587108e9816cb8359450cda726c",
+          "lastState": {},
+          "name": "server",
+          "ready": true,
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "64Mi"
+            }
+          },
+          "restartCount": 0,
+          "started": true,
+          "state": {
+            "running": {
+              "startedAt": "2026-12-04T20:04:00Z"
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+              "name": "kube-api-access-764qr",
+              "readOnly": true,
+              "recursiveReadOnly": "Disabled"
+            }
+          ]
+        }
+      ],
+      "node": "lima-rancher-desktop",
+      "pair": 4
+    },
+    {
+      "name": "sample-05-zero",
+      "arm": "zero",
+      "elapsed_seconds": 0.676454375,
+      "create_command_seconds": 0.106105083,
+      "metadata": {
+        "name": "sample-05-zero",
+        "uid": "0ad8f05c-4d63-4123-8e02-a346864ec256",
+        "creationTimestamp": "2026-12-04T20:04:00Z"
+      },
+      "conditions": [
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:01Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodReadyToStartContainers"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:00Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Initialized"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:01Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Ready"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:01Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "ContainersReady"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:00Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodScheduled"
+        }
+      ],
+      "container_statuses": [
+        {
+          "allocatedResources": {
+            "cpu": "50m",
+            "memory": "64Mi"
+          },
+          "containerID": "docker://4451bb682707c74d2733995ff5179b4f750b2d5ada1276d6ad34134b53363eec",
+          "image": "codex-pod-start-zero:local",
+          "imageID": "docker-pullable://codex-pod-start-zero@sha256:e343d68f189f7729a10bddc08e5febf83115e587108e9816cb8359450cda726c",
+          "lastState": {},
+          "name": "server",
+          "ready": true,
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "64Mi"
+            }
+          },
+          "restartCount": 0,
+          "started": true,
+          "state": {
+            "running": {
+              "startedAt": "2026-12-04T20:04:01Z"
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+              "name": "kube-api-access-dcdp4",
+              "readOnly": true,
+              "recursiveReadOnly": "Disabled"
+            }
+          ]
+        }
+      ],
+      "node": "lima-rancher-desktop",
+      "pair": 5
+    },
+    {
+      "name": "sample-05-net",
+      "arm": "net",
+      "elapsed_seconds": 0.745647666,
+      "create_command_seconds": 0.095389666,
+      "metadata": {
+        "name": "sample-05-net",
+        "uid": "c48d4ebd-011c-4cc4-9b4a-90c35e3cf1a5",
+        "creationTimestamp": "2026-12-04T20:04:01Z"
+      },
+      "conditions": [
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:01Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodReadyToStartContainers"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:01Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Initialized"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:02Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Ready"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:02Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "ContainersReady"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:01Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodScheduled"
+        }
+      ],
+      "container_statuses": [
+        {
+          "allocatedResources": {
+            "cpu": "50m",
+            "memory": "64Mi"
+          },
+          "containerID": "docker://cfd1946416cafdab1dac2cc970c3629a584e746a3668c6537ac09afdf13a67a7",
+          "image": "codex-pod-start-net:local",
+          "imageID": "docker-pullable://codex-pod-start-net@sha256:41c8da90d703a903c4240904d5256368360d993d188738d4dfad553fcd18966f",
+          "lastState": {},
+          "name": "server",
+          "ready": true,
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "64Mi"
+            }
+          },
+          "restartCount": 0,
+          "started": true,
+          "state": {
+            "running": {
+              "startedAt": "2026-12-04T20:04:02Z"
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+              "name": "kube-api-access-4ngf8",
+              "readOnly": true,
+              "recursiveReadOnly": "Disabled"
+            }
+          ]
+        }
+      ],
+      "node": "lima-rancher-desktop",
+      "pair": 5
+    },
+    {
+      "name": "sample-06-net",
+      "arm": "net",
+      "elapsed_seconds": 0.7182225,
+      "create_command_seconds": 0.096512541,
+      "metadata": {
+        "name": "sample-06-net",
+        "uid": "e583a856-fe54-4007-ab83-64ec3160b326",
+        "creationTimestamp": "2026-12-04T20:04:02Z"
+      },
+      "conditions": [
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:02Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodReadyToStartContainers"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:02Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Initialized"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:02Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Ready"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:02Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "ContainersReady"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:02Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodScheduled"
+        }
+      ],
+      "container_statuses": [
+        {
+          "allocatedResources": {
+            "cpu": "50m",
+            "memory": "64Mi"
+          },
+          "containerID": "docker://26fbb746ff9151cec3b91e5a8944f3168912a7c63d0e07d84951b24f4d9ac6f0",
+          "image": "codex-pod-start-net:local",
+          "imageID": "docker-pullable://codex-pod-start-net@sha256:41c8da90d703a903c4240904d5256368360d993d188738d4dfad553fcd18966f",
+          "lastState": {},
+          "name": "server",
+          "ready": true,
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "64Mi"
+            }
+          },
+          "restartCount": 0,
+          "started": true,
+          "state": {
+            "running": {
+              "startedAt": "2026-12-04T20:04:02Z"
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+              "name": "kube-api-access-qnf7z",
+              "readOnly": true,
+              "recursiveReadOnly": "Disabled"
+            }
+          ]
+        }
+      ],
+      "node": "lima-rancher-desktop",
+      "pair": 6
+    },
+    {
+      "name": "sample-06-zero",
+      "arm": "zero",
+      "elapsed_seconds": 0.672700833,
+      "create_command_seconds": 0.098434416,
+      "metadata": {
+        "name": "sample-06-zero",
+        "uid": "bf1ec3ea-d084-4263-8809-3abfcbfa286f",
+        "creationTimestamp": "2026-12-04T20:04:03Z"
+      },
+      "conditions": [
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:03Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodReadyToStartContainers"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:03Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Initialized"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:03Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Ready"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:03Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "ContainersReady"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:03Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodScheduled"
+        }
+      ],
+      "container_statuses": [
+        {
+          "allocatedResources": {
+            "cpu": "50m",
+            "memory": "64Mi"
+          },
+          "containerID": "docker://748d805b02c1dc6dda298fa8ebf64bcf99ac85738fdcab18e2335d13c229e0f5",
+          "image": "codex-pod-start-zero:local",
+          "imageID": "docker-pullable://codex-pod-start-zero@sha256:e343d68f189f7729a10bddc08e5febf83115e587108e9816cb8359450cda726c",
+          "lastState": {},
+          "name": "server",
+          "ready": true,
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "64Mi"
+            }
+          },
+          "restartCount": 0,
+          "started": true,
+          "state": {
+            "running": {
+              "startedAt": "2026-12-04T20:04:03Z"
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+              "name": "kube-api-access-xrzjm",
+              "readOnly": true,
+              "recursiveReadOnly": "Disabled"
+            }
+          ]
+        }
+      ],
+      "node": "lima-rancher-desktop",
+      "pair": 6
+    },
+    {
+      "name": "sample-07-zero",
+      "arm": "zero",
+      "elapsed_seconds": 0.776742917,
+      "create_command_seconds": 0.157622875,
+      "metadata": {
+        "name": "sample-07-zero",
+        "uid": "05178b88-09bc-44b0-baed-6f45635b5cf0",
+        "creationTimestamp": "2026-12-04T20:04:04Z"
+      },
+      "conditions": [
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:04Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodReadyToStartContainers"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:04Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Initialized"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:04Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Ready"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:04Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "ContainersReady"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:04Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodScheduled"
+        }
+      ],
+      "container_statuses": [
+        {
+          "allocatedResources": {
+            "cpu": "50m",
+            "memory": "64Mi"
+          },
+          "containerID": "docker://f8a9b744fd06ae58c402780e19d6d6db2f0a118b541667333ab9be3223be506d",
+          "image": "codex-pod-start-zero:local",
+          "imageID": "docker-pullable://codex-pod-start-zero@sha256:e343d68f189f7729a10bddc08e5febf83115e587108e9816cb8359450cda726c",
+          "lastState": {},
+          "name": "server",
+          "ready": true,
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "64Mi"
+            }
+          },
+          "restartCount": 0,
+          "started": true,
+          "state": {
+            "running": {
+              "startedAt": "2026-12-04T20:04:04Z"
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+              "name": "kube-api-access-z9ck9",
+              "readOnly": true,
+              "recursiveReadOnly": "Disabled"
+            }
+          ]
+        }
+      ],
+      "node": "lima-rancher-desktop",
+      "pair": 7
+    },
+    {
+      "name": "sample-07-net",
+      "arm": "net",
+      "elapsed_seconds": 0.695908375,
+      "create_command_seconds": 0.100667875,
+      "metadata": {
+        "name": "sample-07-net",
+        "uid": "b6f3529a-d17c-4739-9ecb-a9f0a741bd73",
+        "creationTimestamp": "2026-12-04T20:04:05Z"
+      },
+      "conditions": [
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:05Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodReadyToStartContainers"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:05Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Initialized"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:05Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Ready"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:05Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "ContainersReady"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:05Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodScheduled"
+        }
+      ],
+      "container_statuses": [
+        {
+          "allocatedResources": {
+            "cpu": "50m",
+            "memory": "64Mi"
+          },
+          "containerID": "docker://4f5ecead48fe9278ca4b0deb63795048e73960508577382767f8f8bc4e8a66c0",
+          "image": "codex-pod-start-net:local",
+          "imageID": "docker-pullable://codex-pod-start-net@sha256:41c8da90d703a903c4240904d5256368360d993d188738d4dfad553fcd18966f",
+          "lastState": {},
+          "name": "server",
+          "ready": true,
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "64Mi"
+            }
+          },
+          "restartCount": 0,
+          "started": true,
+          "state": {
+            "running": {
+              "startedAt": "2026-12-04T20:04:05Z"
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+              "name": "kube-api-access-nbt4l",
+              "readOnly": true,
+              "recursiveReadOnly": "Disabled"
+            }
+          ]
+        }
+      ],
+      "node": "lima-rancher-desktop",
+      "pair": 7
+    },
+    {
+      "name": "sample-08-net",
+      "arm": "net",
+      "elapsed_seconds": 0.699448084,
+      "create_command_seconds": 0.099452209,
+      "metadata": {
+        "name": "sample-08-net",
+        "uid": "00c389da-f73e-42e4-abee-5ac907063927",
+        "creationTimestamp": "2026-12-04T20:04:05Z"
+      },
+      "conditions": [
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:06Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodReadyToStartContainers"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:05Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Initialized"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:06Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Ready"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:06Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "ContainersReady"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:05Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodScheduled"
+        }
+      ],
+      "container_statuses": [
+        {
+          "allocatedResources": {
+            "cpu": "50m",
+            "memory": "64Mi"
+          },
+          "containerID": "docker://d9e6e198c7f6712244a2747e8b3b9b9451ec14e6ab6f038c611959e33115be6f",
+          "image": "codex-pod-start-net:local",
+          "imageID": "docker-pullable://codex-pod-start-net@sha256:41c8da90d703a903c4240904d5256368360d993d188738d4dfad553fcd18966f",
+          "lastState": {},
+          "name": "server",
+          "ready": true,
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "64Mi"
+            }
+          },
+          "restartCount": 0,
+          "started": true,
+          "state": {
+            "running": {
+              "startedAt": "2026-12-04T20:04:06Z"
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+              "name": "kube-api-access-vbpjc",
+              "readOnly": true,
+              "recursiveReadOnly": "Disabled"
+            }
+          ]
+        }
+      ],
+      "node": "lima-rancher-desktop",
+      "pair": 8
+    },
+    {
+      "name": "sample-08-zero",
+      "arm": "zero",
+      "elapsed_seconds": 0.630558917,
+      "create_command_seconds": 0.096835125,
+      "metadata": {
+        "name": "sample-08-zero",
+        "uid": "5f3e3ef0-0e47-4d9d-b184-39b0251db9bb",
+        "creationTimestamp": "2026-12-04T20:04:06Z"
+      },
+      "conditions": [
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:07Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodReadyToStartContainers"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:06Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Initialized"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:07Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Ready"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:07Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "ContainersReady"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:06Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodScheduled"
+        }
+      ],
+      "container_statuses": [
+        {
+          "allocatedResources": {
+            "cpu": "50m",
+            "memory": "64Mi"
+          },
+          "containerID": "docker://2ba17f84a3173aa27af73eccb594c6a97b0a5b389ff87260a0a705d48b886fc9",
+          "image": "codex-pod-start-zero:local",
+          "imageID": "docker-pullable://codex-pod-start-zero@sha256:e343d68f189f7729a10bddc08e5febf83115e587108e9816cb8359450cda726c",
+          "lastState": {},
+          "name": "server",
+          "ready": true,
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "64Mi"
+            }
+          },
+          "restartCount": 0,
+          "started": true,
+          "state": {
+            "running": {
+              "startedAt": "2026-12-04T20:04:07Z"
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+              "name": "kube-api-access-qc5f8",
+              "readOnly": true,
+              "recursiveReadOnly": "Disabled"
+            }
+          ]
+        }
+      ],
+      "node": "lima-rancher-desktop",
+      "pair": 8
+    },
+    {
+      "name": "sample-09-zero",
+      "arm": "zero",
+      "elapsed_seconds": 0.702970417,
+      "create_command_seconds": 0.118722333,
+      "metadata": {
+        "name": "sample-09-zero",
+        "uid": "9850ac9f-a09e-4e6d-bab9-99d207d05f6f",
+        "creationTimestamp": "2026-12-04T20:04:07Z"
+      },
+      "conditions": [
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:07Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodReadyToStartContainers"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:07Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Initialized"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:08Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Ready"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:08Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "ContainersReady"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:07Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodScheduled"
+        }
+      ],
+      "container_statuses": [
+        {
+          "allocatedResources": {
+            "cpu": "50m",
+            "memory": "64Mi"
+          },
+          "containerID": "docker://72c391ac4e609cee38795997731e23cde4a39619c7bb9528034730d8f71b53be",
+          "image": "codex-pod-start-zero:local",
+          "imageID": "docker-pullable://codex-pod-start-zero@sha256:e343d68f189f7729a10bddc08e5febf83115e587108e9816cb8359450cda726c",
+          "lastState": {},
+          "name": "server",
+          "ready": true,
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "64Mi"
+            }
+          },
+          "restartCount": 0,
+          "started": true,
+          "state": {
+            "running": {
+              "startedAt": "2026-12-04T20:04:07Z"
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+              "name": "kube-api-access-gnftv",
+              "readOnly": true,
+              "recursiveReadOnly": "Disabled"
+            }
+          ]
+        }
+      ],
+      "node": "lima-rancher-desktop",
+      "pair": 9
+    },
+    {
+      "name": "sample-09-net",
+      "arm": "net",
+      "elapsed_seconds": 1.527259459,
+      "create_command_seconds": 0.09829975,
+      "metadata": {
+        "name": "sample-09-net",
+        "uid": "80764cfe-0606-4ec7-9f77-a0ba8dcdc7cb",
+        "creationTimestamp": "2026-12-04T20:04:08Z"
+      },
+      "conditions": [
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:08Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodReadyToStartContainers"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:08Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Initialized"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:09Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Ready"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:09Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "ContainersReady"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:08Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodScheduled"
+        }
+      ],
+      "container_statuses": [
+        {
+          "allocatedResources": {
+            "cpu": "50m",
+            "memory": "64Mi"
+          },
+          "containerID": "docker://c67ef49aad7bd6099594e4cf6a2a7768cdee2db2be6d6d5f4b1b023b6c20fd0a",
+          "image": "codex-pod-start-net:local",
+          "imageID": "docker-pullable://codex-pod-start-net@sha256:41c8da90d703a903c4240904d5256368360d993d188738d4dfad553fcd18966f",
+          "lastState": {},
+          "name": "server",
+          "ready": true,
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "64Mi"
+            }
+          },
+          "restartCount": 0,
+          "started": true,
+          "state": {
+            "running": {
+              "startedAt": "2026-12-04T20:04:08Z"
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+              "name": "kube-api-access-h7mgv",
+              "readOnly": true,
+              "recursiveReadOnly": "Disabled"
+            }
+          ]
+        }
+      ],
+      "node": "lima-rancher-desktop",
+      "pair": 9
+    },
+    {
+      "name": "sample-10-net",
+      "arm": "net",
+      "elapsed_seconds": 0.643636458,
+      "create_command_seconds": 0.106660292,
+      "metadata": {
+        "name": "sample-10-net",
+        "uid": "075f17af-33c5-445c-8aa1-88568430648d",
+        "creationTimestamp": "2026-12-04T20:04:09Z"
+      },
+      "conditions": [
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:10Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodReadyToStartContainers"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:09Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Initialized"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:10Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Ready"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:10Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "ContainersReady"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:09Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodScheduled"
+        }
+      ],
+      "container_statuses": [
+        {
+          "allocatedResources": {
+            "cpu": "50m",
+            "memory": "64Mi"
+          },
+          "containerID": "docker://b46b15d8036fa24442448d945256bb6d7f9eff5dfb0bf0c5598007d452f1c9fc",
+          "image": "codex-pod-start-net:local",
+          "imageID": "docker-pullable://codex-pod-start-net@sha256:41c8da90d703a903c4240904d5256368360d993d188738d4dfad553fcd18966f",
+          "lastState": {},
+          "name": "server",
+          "ready": true,
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "64Mi"
+            }
+          },
+          "restartCount": 0,
+          "started": true,
+          "state": {
+            "running": {
+              "startedAt": "2026-12-04T20:04:10Z"
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+              "name": "kube-api-access-gxkk5",
+              "readOnly": true,
+              "recursiveReadOnly": "Disabled"
+            }
+          ]
+        }
+      ],
+      "node": "lima-rancher-desktop",
+      "pair": 10
+    },
+    {
+      "name": "sample-10-zero",
+      "arm": "zero",
+      "elapsed_seconds": 0.640272084,
+      "create_command_seconds": 0.107921834,
+      "metadata": {
+        "name": "sample-10-zero",
+        "uid": "19876f0c-cf76-48f4-afa9-d83b530c776a",
+        "creationTimestamp": "2026-12-04T20:04:10Z"
+      },
+      "conditions": [
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:11Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodReadyToStartContainers"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:10Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Initialized"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:11Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Ready"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:11Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "ContainersReady"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:10Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodScheduled"
+        }
+      ],
+      "container_statuses": [
+        {
+          "allocatedResources": {
+            "cpu": "50m",
+            "memory": "64Mi"
+          },
+          "containerID": "docker://cbc608e8a9b8b879448640a2ce40c2e7c8a05998d6d48b9261e81cc15112689d",
+          "image": "codex-pod-start-zero:local",
+          "imageID": "docker-pullable://codex-pod-start-zero@sha256:e343d68f189f7729a10bddc08e5febf83115e587108e9816cb8359450cda726c",
+          "lastState": {},
+          "name": "server",
+          "ready": true,
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "64Mi"
+            }
+          },
+          "restartCount": 0,
+          "started": true,
+          "state": {
+            "running": {
+              "startedAt": "2026-12-04T20:04:11Z"
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+              "name": "kube-api-access-xdknj",
+              "readOnly": true,
+              "recursiveReadOnly": "Disabled"
+            }
+          ]
+        }
+      ],
+      "node": "lima-rancher-desktop",
+      "pair": 10
+    },
+    {
+      "name": "sample-11-zero",
+      "arm": "zero",
+      "elapsed_seconds": 0.733577542,
+      "create_command_seconds": 0.1012355,
+      "metadata": {
+        "name": "sample-11-zero",
+        "uid": "5362ab3f-c99c-4367-984e-a1a241efa065",
+        "creationTimestamp": "2026-12-04T20:04:11Z"
+      },
+      "conditions": [
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:12Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodReadyToStartContainers"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:11Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Initialized"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:12Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Ready"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:12Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "ContainersReady"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:11Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodScheduled"
+        }
+      ],
+      "container_statuses": [
+        {
+          "allocatedResources": {
+            "cpu": "50m",
+            "memory": "64Mi"
+          },
+          "containerID": "docker://886377a4ec03c0b84abc9c7640785da6a3d35d195bd3a9c0c7d3254b8cd908e3",
+          "image": "codex-pod-start-zero:local",
+          "imageID": "docker-pullable://codex-pod-start-zero@sha256:e343d68f189f7729a10bddc08e5febf83115e587108e9816cb8359450cda726c",
+          "lastState": {},
+          "name": "server",
+          "ready": true,
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "64Mi"
+            }
+          },
+          "restartCount": 0,
+          "started": true,
+          "state": {
+            "running": {
+              "startedAt": "2026-12-04T20:04:12Z"
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+              "name": "kube-api-access-bpm67",
+              "readOnly": true,
+              "recursiveReadOnly": "Disabled"
+            }
+          ]
+        }
+      ],
+      "node": "lima-rancher-desktop",
+      "pair": 11
+    },
+    {
+      "name": "sample-11-net",
+      "arm": "net",
+      "elapsed_seconds": 0.749522167,
+      "create_command_seconds": 0.094191792,
+      "metadata": {
+        "name": "sample-11-net",
+        "uid": "9201698d-a0ed-42f2-a6f1-e8c120b38d2a",
+        "creationTimestamp": "2026-12-04T20:04:12Z"
+      },
+      "conditions": [
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:12Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodReadyToStartContainers"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:12Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Initialized"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:13Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Ready"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:13Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "ContainersReady"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:12Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodScheduled"
+        }
+      ],
+      "container_statuses": [
+        {
+          "allocatedResources": {
+            "cpu": "50m",
+            "memory": "64Mi"
+          },
+          "containerID": "docker://56a37b463e4de63d719b93ff43c1868dc5bbcd61236a86ee268092ae80c733c3",
+          "image": "codex-pod-start-net:local",
+          "imageID": "docker-pullable://codex-pod-start-net@sha256:41c8da90d703a903c4240904d5256368360d993d188738d4dfad553fcd18966f",
+          "lastState": {},
+          "name": "server",
+          "ready": true,
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "64Mi"
+            }
+          },
+          "restartCount": 0,
+          "started": true,
+          "state": {
+            "running": {
+              "startedAt": "2026-12-04T20:04:12Z"
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+              "name": "kube-api-access-2lxnn",
+              "readOnly": true,
+              "recursiveReadOnly": "Disabled"
+            }
+          ]
+        }
+      ],
+      "node": "lima-rancher-desktop",
+      "pair": 11
+    },
+    {
+      "name": "sample-12-net",
+      "arm": "net",
+      "elapsed_seconds": 0.640934209,
+      "create_command_seconds": 0.100179709,
+      "metadata": {
+        "name": "sample-12-net",
+        "uid": "bb6b2c06-ba69-4506-9e7a-3122a08a63cd",
+        "creationTimestamp": "2026-12-04T20:04:13Z"
+      },
+      "conditions": [
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:13Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodReadyToStartContainers"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:13Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Initialized"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:13Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Ready"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:13Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "ContainersReady"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:13Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodScheduled"
+        }
+      ],
+      "container_statuses": [
+        {
+          "allocatedResources": {
+            "cpu": "50m",
+            "memory": "64Mi"
+          },
+          "containerID": "docker://709716bf38b1f033078f3d4f0ab16bf2a640f6cecde17ae0f8ed04b421d6b42c",
+          "image": "codex-pod-start-net:local",
+          "imageID": "docker-pullable://codex-pod-start-net@sha256:41c8da90d703a903c4240904d5256368360d993d188738d4dfad553fcd18966f",
+          "lastState": {},
+          "name": "server",
+          "ready": true,
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "64Mi"
+            }
+          },
+          "restartCount": 0,
+          "started": true,
+          "state": {
+            "running": {
+              "startedAt": "2026-12-04T20:04:13Z"
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+              "name": "kube-api-access-bctss",
+              "readOnly": true,
+              "recursiveReadOnly": "Disabled"
+            }
+          ]
+        }
+      ],
+      "node": "lima-rancher-desktop",
+      "pair": 12
+    },
+    {
+      "name": "sample-12-zero",
+      "arm": "zero",
+      "elapsed_seconds": 0.642392666,
+      "create_command_seconds": 0.09898125,
+      "metadata": {
+        "name": "sample-12-zero",
+        "uid": "c63f4ffa-9ba6-40dd-bf20-b1d151fbac1f",
+        "creationTimestamp": "2026-12-04T20:04:14Z"
+      },
+      "conditions": [
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:14Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodReadyToStartContainers"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:14Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Initialized"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:14Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Ready"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:14Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "ContainersReady"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:14Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodScheduled"
+        }
+      ],
+      "container_statuses": [
+        {
+          "allocatedResources": {
+            "cpu": "50m",
+            "memory": "64Mi"
+          },
+          "containerID": "docker://7d2f9a5d1ba8d953d5ee215d493bd26b64092cd4fbd11abae254e585a7ca0fba",
+          "image": "codex-pod-start-zero:local",
+          "imageID": "docker-pullable://codex-pod-start-zero@sha256:e343d68f189f7729a10bddc08e5febf83115e587108e9816cb8359450cda726c",
+          "lastState": {},
+          "name": "server",
+          "ready": true,
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "64Mi"
+            }
+          },
+          "restartCount": 0,
+          "started": true,
+          "state": {
+            "running": {
+              "startedAt": "2026-12-04T20:04:14Z"
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+              "name": "kube-api-access-cklm5",
+              "readOnly": true,
+              "recursiveReadOnly": "Disabled"
+            }
+          ]
+        }
+      ],
+      "node": "lima-rancher-desktop",
+      "pair": 12
+    },
+    {
+      "name": "sample-13-zero",
+      "arm": "zero",
+      "elapsed_seconds": 0.909484625,
+      "create_command_seconds": 0.096924916,
+      "metadata": {
+        "name": "sample-13-zero",
+        "uid": "29fea0b0-4804-45ce-8d56-e67eeae68243",
+        "creationTimestamp": "2026-12-04T20:04:14Z"
+      },
+      "conditions": [
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:15Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodReadyToStartContainers"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:14Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Initialized"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:15Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Ready"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:15Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "ContainersReady"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:14Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodScheduled"
+        }
+      ],
+      "container_statuses": [
+        {
+          "allocatedResources": {
+            "cpu": "50m",
+            "memory": "64Mi"
+          },
+          "containerID": "docker://d5d239d88dcc12c27f5440d800794ce32c200f351a1ca77c8dcfb3a68074108a",
+          "image": "codex-pod-start-zero:local",
+          "imageID": "docker-pullable://codex-pod-start-zero@sha256:e343d68f189f7729a10bddc08e5febf83115e587108e9816cb8359450cda726c",
+          "lastState": {},
+          "name": "server",
+          "ready": true,
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "64Mi"
+            }
+          },
+          "restartCount": 0,
+          "started": true,
+          "state": {
+            "running": {
+              "startedAt": "2026-12-04T20:04:15Z"
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+              "name": "kube-api-access-q4hj6",
+              "readOnly": true,
+              "recursiveReadOnly": "Disabled"
+            }
+          ]
+        }
+      ],
+      "node": "lima-rancher-desktop",
+      "pair": 13
+    },
+    {
+      "name": "sample-13-net",
+      "arm": "net",
+      "elapsed_seconds": 0.675795,
+      "create_command_seconds": 0.101559917,
+      "metadata": {
+        "name": "sample-13-net",
+        "uid": "24098352-ff8e-4862-b8ee-52354c540500",
+        "creationTimestamp": "2026-12-04T20:04:15Z"
+      },
+      "conditions": [
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:16Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodReadyToStartContainers"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:15Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Initialized"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:16Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Ready"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:16Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "ContainersReady"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:15Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodScheduled"
+        }
+      ],
+      "container_statuses": [
+        {
+          "allocatedResources": {
+            "cpu": "50m",
+            "memory": "64Mi"
+          },
+          "containerID": "docker://b11ffbe0065e7d472d9068faf7d14d4c98a16ef2aa94f28f0e6543e25c073ca6",
+          "image": "codex-pod-start-net:local",
+          "imageID": "docker-pullable://codex-pod-start-net@sha256:41c8da90d703a903c4240904d5256368360d993d188738d4dfad553fcd18966f",
+          "lastState": {},
+          "name": "server",
+          "ready": true,
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "64Mi"
+            }
+          },
+          "restartCount": 0,
+          "started": true,
+          "state": {
+            "running": {
+              "startedAt": "2026-12-04T20:04:16Z"
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+              "name": "kube-api-access-xf92g",
+              "readOnly": true,
+              "recursiveReadOnly": "Disabled"
+            }
+          ]
+        }
+      ],
+      "node": "lima-rancher-desktop",
+      "pair": 13
+    },
+    {
+      "name": "sample-14-net",
+      "arm": "net",
+      "elapsed_seconds": 0.640763042,
+      "create_command_seconds": 0.101348459,
+      "metadata": {
+        "name": "sample-14-net",
+        "uid": "57d8466f-62db-41e2-ac53-3aa4afa03b55",
+        "creationTimestamp": "2026-12-04T20:04:16Z"
+      },
+      "conditions": [
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:17Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodReadyToStartContainers"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:16Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Initialized"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:17Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Ready"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:17Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "ContainersReady"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:16Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodScheduled"
+        }
+      ],
+      "container_statuses": [
+        {
+          "allocatedResources": {
+            "cpu": "50m",
+            "memory": "64Mi"
+          },
+          "containerID": "docker://0181acf6bb4136f4231f7218a18843fbc4ade102245ecd8e417d1f8aa7eb6508",
+          "image": "codex-pod-start-net:local",
+          "imageID": "docker-pullable://codex-pod-start-net@sha256:41c8da90d703a903c4240904d5256368360d993d188738d4dfad553fcd18966f",
+          "lastState": {},
+          "name": "server",
+          "ready": true,
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "64Mi"
+            }
+          },
+          "restartCount": 0,
+          "started": true,
+          "state": {
+            "running": {
+              "startedAt": "2026-12-04T20:04:17Z"
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+              "name": "kube-api-access-zv5zr",
+              "readOnly": true,
+              "recursiveReadOnly": "Disabled"
+            }
+          ]
+        }
+      ],
+      "node": "lima-rancher-desktop",
+      "pair": 14
+    },
+    {
+      "name": "sample-14-zero",
+      "arm": "zero",
+      "elapsed_seconds": 0.735669459,
+      "create_command_seconds": 0.107154125,
+      "metadata": {
+        "name": "sample-14-zero",
+        "uid": "e9afcbc6-84c5-47fc-abd1-dca16817f593",
+        "creationTimestamp": "2026-12-04T20:04:17Z"
+      },
+      "conditions": [
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:17Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodReadyToStartContainers"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:17Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Initialized"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:18Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Ready"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:18Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "ContainersReady"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:17Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodScheduled"
+        }
+      ],
+      "container_statuses": [
+        {
+          "allocatedResources": {
+            "cpu": "50m",
+            "memory": "64Mi"
+          },
+          "containerID": "docker://7c6ac982299b3bb13bc346e02571c2a11a45fb04e81d7399439d3e3eceaceb5b",
+          "image": "codex-pod-start-zero:local",
+          "imageID": "docker-pullable://codex-pod-start-zero@sha256:e343d68f189f7729a10bddc08e5febf83115e587108e9816cb8359450cda726c",
+          "lastState": {},
+          "name": "server",
+          "ready": true,
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "64Mi"
+            }
+          },
+          "restartCount": 0,
+          "started": true,
+          "state": {
+            "running": {
+              "startedAt": "2026-12-04T20:04:18Z"
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+              "name": "kube-api-access-lp6fm",
+              "readOnly": true,
+              "recursiveReadOnly": "Disabled"
+            }
+          ]
+        }
+      ],
+      "node": "lima-rancher-desktop",
+      "pair": 14
+    },
+    {
+      "name": "sample-15-zero",
+      "arm": "zero",
+      "elapsed_seconds": 0.806766416,
+      "create_command_seconds": 0.098527458,
+      "metadata": {
+        "name": "sample-15-zero",
+        "uid": "1262b882-f7a9-4641-aa3b-cfa4c7ffbdce",
+        "creationTimestamp": "2026-12-04T20:04:18Z"
+      },
+      "conditions": [
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:19Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodReadyToStartContainers"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:18Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Initialized"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:19Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Ready"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:19Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "ContainersReady"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:18Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodScheduled"
+        }
+      ],
+      "container_statuses": [
+        {
+          "allocatedResources": {
+            "cpu": "50m",
+            "memory": "64Mi"
+          },
+          "containerID": "docker://d32e8ce7d25ad7d9ea9a70a7d35c6b88c28fadb834a99e805bfe15977912011d",
+          "image": "codex-pod-start-zero:local",
+          "imageID": "docker-pullable://codex-pod-start-zero@sha256:e343d68f189f7729a10bddc08e5febf83115e587108e9816cb8359450cda726c",
+          "lastState": {},
+          "name": "server",
+          "ready": true,
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "64Mi"
+            }
+          },
+          "restartCount": 0,
+          "started": true,
+          "state": {
+            "running": {
+              "startedAt": "2026-12-04T20:04:19Z"
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+              "name": "kube-api-access-gkqlt",
+              "readOnly": true,
+              "recursiveReadOnly": "Disabled"
+            }
+          ]
+        }
+      ],
+      "node": "lima-rancher-desktop",
+      "pair": 15
+    },
+    {
+      "name": "sample-15-net",
+      "arm": "net",
+      "elapsed_seconds": 0.717619459,
+      "create_command_seconds": 0.100151459,
+      "metadata": {
+        "name": "sample-15-net",
+        "uid": "e20def8a-5a35-4f00-8f7b-e072fb715817",
+        "creationTimestamp": "2026-12-04T20:04:19Z"
+      },
+      "conditions": [
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:19Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodReadyToStartContainers"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:19Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Initialized"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:19Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Ready"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:19Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "ContainersReady"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:19Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodScheduled"
+        }
+      ],
+      "container_statuses": [
+        {
+          "allocatedResources": {
+            "cpu": "50m",
+            "memory": "64Mi"
+          },
+          "containerID": "docker://f3745d41a2d0dc33619cf85234c8823eec3cd90e0f4a41a1ddb853c6f6684910",
+          "image": "codex-pod-start-net:local",
+          "imageID": "docker-pullable://codex-pod-start-net@sha256:41c8da90d703a903c4240904d5256368360d993d188738d4dfad553fcd18966f",
+          "lastState": {},
+          "name": "server",
+          "ready": true,
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "64Mi"
+            }
+          },
+          "restartCount": 0,
+          "started": true,
+          "state": {
+            "running": {
+              "startedAt": "2026-12-04T20:04:19Z"
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+              "name": "kube-api-access-r8rdw",
+              "readOnly": true,
+              "recursiveReadOnly": "Disabled"
+            }
+          ]
+        }
+      ],
+      "node": "lima-rancher-desktop",
+      "pair": 15
+    },
+    {
+      "name": "sample-16-net",
+      "arm": "net",
+      "elapsed_seconds": 0.659763959,
+      "create_command_seconds": 0.095788375,
+      "metadata": {
+        "name": "sample-16-net",
+        "uid": "3f312987-8cd3-4559-b302-6e5735ab1fa0",
+        "creationTimestamp": "2026-12-04T20:04:20Z"
+      },
+      "conditions": [
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:20Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodReadyToStartContainers"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:20Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Initialized"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:20Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Ready"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:20Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "ContainersReady"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:20Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodScheduled"
+        }
+      ],
+      "container_statuses": [
+        {
+          "allocatedResources": {
+            "cpu": "50m",
+            "memory": "64Mi"
+          },
+          "containerID": "docker://1f46c86d89ade66ce2aea679ba34402a84e4cb469fc2b84e637977942b8cd1f6",
+          "image": "codex-pod-start-net:local",
+          "imageID": "docker-pullable://codex-pod-start-net@sha256:41c8da90d703a903c4240904d5256368360d993d188738d4dfad553fcd18966f",
+          "lastState": {},
+          "name": "server",
+          "ready": true,
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "64Mi"
+            }
+          },
+          "restartCount": 0,
+          "started": true,
+          "state": {
+            "running": {
+              "startedAt": "2026-12-04T20:04:20Z"
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+              "name": "kube-api-access-mf9rq",
+              "readOnly": true,
+              "recursiveReadOnly": "Disabled"
+            }
+          ]
+        }
+      ],
+      "node": "lima-rancher-desktop",
+      "pair": 16
+    },
+    {
+      "name": "sample-16-zero",
+      "arm": "zero",
+      "elapsed_seconds": 0.676376541,
+      "create_command_seconds": 0.103766958,
+      "metadata": {
+        "name": "sample-16-zero",
+        "uid": "9c4ee100-ea7a-4202-bbe2-1e53010ee5b5",
+        "creationTimestamp": "2026-12-04T20:04:21Z"
+      },
+      "conditions": [
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:21Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodReadyToStartContainers"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:21Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Initialized"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:21Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Ready"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:21Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "ContainersReady"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:21Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodScheduled"
+        }
+      ],
+      "container_statuses": [
+        {
+          "allocatedResources": {
+            "cpu": "50m",
+            "memory": "64Mi"
+          },
+          "containerID": "docker://2bcf08fd7fd34cff8b69a375e69271861018cef55c3813c707bdd4721286ee48",
+          "image": "codex-pod-start-zero:local",
+          "imageID": "docker-pullable://codex-pod-start-zero@sha256:e343d68f189f7729a10bddc08e5febf83115e587108e9816cb8359450cda726c",
+          "lastState": {},
+          "name": "server",
+          "ready": true,
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "64Mi"
+            }
+          },
+          "restartCount": 0,
+          "started": true,
+          "state": {
+            "running": {
+              "startedAt": "2026-12-04T20:04:21Z"
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+              "name": "kube-api-access-xbgsl",
+              "readOnly": true,
+              "recursiveReadOnly": "Disabled"
+            }
+          ]
+        }
+      ],
+      "node": "lima-rancher-desktop",
+      "pair": 16
+    },
+    {
+      "name": "sample-17-zero",
+      "arm": "zero",
+      "elapsed_seconds": 0.659732375,
+      "create_command_seconds": 0.099185333,
+      "metadata": {
+        "name": "sample-17-zero",
+        "uid": "0c97acfd-619a-41a7-b65d-ac896e772585",
+        "creationTimestamp": "2026-12-04T20:04:21Z"
+      },
+      "conditions": [
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:22Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodReadyToStartContainers"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:21Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Initialized"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:22Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Ready"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:22Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "ContainersReady"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:21Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodScheduled"
+        }
+      ],
+      "container_statuses": [
+        {
+          "allocatedResources": {
+            "cpu": "50m",
+            "memory": "64Mi"
+          },
+          "containerID": "docker://ef316fc3f84d930bce749defca930755e21812326b12fe7f2fb8261906995bfd",
+          "image": "codex-pod-start-zero:local",
+          "imageID": "docker-pullable://codex-pod-start-zero@sha256:e343d68f189f7729a10bddc08e5febf83115e587108e9816cb8359450cda726c",
+          "lastState": {},
+          "name": "server",
+          "ready": true,
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "64Mi"
+            }
+          },
+          "restartCount": 0,
+          "started": true,
+          "state": {
+            "running": {
+              "startedAt": "2026-12-04T20:04:22Z"
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+              "name": "kube-api-access-t59hl",
+              "readOnly": true,
+              "recursiveReadOnly": "Disabled"
+            }
+          ]
+        }
+      ],
+      "node": "lima-rancher-desktop",
+      "pair": 17
+    },
+    {
+      "name": "sample-17-net",
+      "arm": "net",
+      "elapsed_seconds": 0.771699792,
+      "create_command_seconds": 0.098795458,
+      "metadata": {
+        "name": "sample-17-net",
+        "uid": "afeb1f65-658f-473f-9d39-5e3c14ba4412",
+        "creationTimestamp": "2026-12-04T20:04:22Z"
+      },
+      "conditions": [
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:23Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodReadyToStartContainers"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:22Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Initialized"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:23Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Ready"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:23Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "ContainersReady"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:22Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodScheduled"
+        }
+      ],
+      "container_statuses": [
+        {
+          "allocatedResources": {
+            "cpu": "50m",
+            "memory": "64Mi"
+          },
+          "containerID": "docker://8dedd5ec42c8aaf6aeda40e017ce179f3dc4c58fb53fee9867838939f23a3c44",
+          "image": "codex-pod-start-net:local",
+          "imageID": "docker-pullable://codex-pod-start-net@sha256:41c8da90d703a903c4240904d5256368360d993d188738d4dfad553fcd18966f",
+          "lastState": {},
+          "name": "server",
+          "ready": true,
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "64Mi"
+            }
+          },
+          "restartCount": 0,
+          "started": true,
+          "state": {
+            "running": {
+              "startedAt": "2026-12-04T20:04:23Z"
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+              "name": "kube-api-access-gd5vq",
+              "readOnly": true,
+              "recursiveReadOnly": "Disabled"
+            }
+          ]
+        }
+      ],
+      "node": "lima-rancher-desktop",
+      "pair": 17
+    },
+    {
+      "name": "sample-18-net",
+      "arm": "net",
+      "elapsed_seconds": 0.635207792,
+      "create_command_seconds": 0.096636167,
+      "metadata": {
+        "name": "sample-18-net",
+        "uid": "2f5aa1ba-2cb5-4e29-a30e-d225f4487052",
+        "creationTimestamp": "2026-12-04T20:04:23Z"
+      },
+      "conditions": [
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:23Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodReadyToStartContainers"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:23Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Initialized"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:24Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Ready"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:24Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "ContainersReady"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:23Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodScheduled"
+        }
+      ],
+      "container_statuses": [
+        {
+          "allocatedResources": {
+            "cpu": "50m",
+            "memory": "64Mi"
+          },
+          "containerID": "docker://dc4a13565f54864e50270d7509e4464c7126e26ca67dfaa8404783155d24ccac",
+          "image": "codex-pod-start-net:local",
+          "imageID": "docker-pullable://codex-pod-start-net@sha256:41c8da90d703a903c4240904d5256368360d993d188738d4dfad553fcd18966f",
+          "lastState": {},
+          "name": "server",
+          "ready": true,
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "64Mi"
+            }
+          },
+          "restartCount": 0,
+          "started": true,
+          "state": {
+            "running": {
+              "startedAt": "2026-12-04T20:04:24Z"
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+              "name": "kube-api-access-v2vp5",
+              "readOnly": true,
+              "recursiveReadOnly": "Disabled"
+            }
+          ]
+        }
+      ],
+      "node": "lima-rancher-desktop",
+      "pair": 18
+    },
+    {
+      "name": "sample-18-zero",
+      "arm": "zero",
+      "elapsed_seconds": 0.657882375,
+      "create_command_seconds": 0.107463458,
+      "metadata": {
+        "name": "sample-18-zero",
+        "uid": "e9ec37d0-5111-4fe9-b2be-8a7c80bbb682",
+        "creationTimestamp": "2026-12-04T20:04:24Z"
+      },
+      "conditions": [
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:24Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodReadyToStartContainers"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:24Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Initialized"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:24Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Ready"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:24Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "ContainersReady"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:24Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodScheduled"
+        }
+      ],
+      "container_statuses": [
+        {
+          "allocatedResources": {
+            "cpu": "50m",
+            "memory": "64Mi"
+          },
+          "containerID": "docker://30a18a61c2e63ad39766749ccb219956cdcae6984bf4ccaa53347f4dfb268ed1",
+          "image": "codex-pod-start-zero:local",
+          "imageID": "docker-pullable://codex-pod-start-zero@sha256:e343d68f189f7729a10bddc08e5febf83115e587108e9816cb8359450cda726c",
+          "lastState": {},
+          "name": "server",
+          "ready": true,
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "64Mi"
+            }
+          },
+          "restartCount": 0,
+          "started": true,
+          "state": {
+            "running": {
+              "startedAt": "2026-12-04T20:04:24Z"
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+              "name": "kube-api-access-fb2t5",
+              "readOnly": true,
+              "recursiveReadOnly": "Disabled"
+            }
+          ]
+        }
+      ],
+      "node": "lima-rancher-desktop",
+      "pair": 18
+    },
+    {
+      "name": "sample-19-zero",
+      "arm": "zero",
+      "elapsed_seconds": 0.74420225,
+      "create_command_seconds": 0.096740125,
+      "metadata": {
+        "name": "sample-19-zero",
+        "uid": "2183e6f5-afcd-4e2e-afe4-ad295ac8189e",
+        "creationTimestamp": "2026-12-04T20:04:25Z"
+      },
+      "conditions": [
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:25Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodReadyToStartContainers"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:25Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Initialized"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:25Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Ready"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:25Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "ContainersReady"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:25Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodScheduled"
+        }
+      ],
+      "container_statuses": [
+        {
+          "allocatedResources": {
+            "cpu": "50m",
+            "memory": "64Mi"
+          },
+          "containerID": "docker://4a38f930acef39cd24456aa7de20be80872e7e84e3670c51fd8835a5de7e4da5",
+          "image": "codex-pod-start-zero:local",
+          "imageID": "docker-pullable://codex-pod-start-zero@sha256:e343d68f189f7729a10bddc08e5febf83115e587108e9816cb8359450cda726c",
+          "lastState": {},
+          "name": "server",
+          "ready": true,
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "64Mi"
+            }
+          },
+          "restartCount": 0,
+          "started": true,
+          "state": {
+            "running": {
+              "startedAt": "2026-12-04T20:04:25Z"
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+              "name": "kube-api-access-7qszw",
+              "readOnly": true,
+              "recursiveReadOnly": "Disabled"
+            }
+          ]
+        }
+      ],
+      "node": "lima-rancher-desktop",
+      "pair": 19
+    },
+    {
+      "name": "sample-19-net",
+      "arm": "net",
+      "elapsed_seconds": 1.02049675,
+      "create_command_seconds": 0.097604625,
+      "metadata": {
+        "name": "sample-19-net",
+        "uid": "2152ca60-404d-4e2a-a92d-10e781ac3018",
+        "creationTimestamp": "2026-12-04T20:04:26Z"
+      },
+      "conditions": [
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:26Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodReadyToStartContainers"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:26Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Initialized"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:26Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Ready"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:26Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "ContainersReady"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-04T20:04:26Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodScheduled"
+        }
+      ],
+      "container_statuses": [
+        {
+          "allocatedResources": {
+            "cpu": "50m",
+            "memory": "64Mi"
+          },
+          "containerID": "docker://ddbebdd3aa2e3af05237a066c702627e29ca54734d82b42603977c519c0ad766",
+          "image": "codex-pod-start-net:local",
+          "imageID": "docker-pullable://codex-pod-start-net@sha256:41c8da90d703a903c4240904d5256368360d993d188738d4dfad553fcd18966f",
+          "lastState": {},
+          "name": "server",
+          "ready": true,
+          "resources": {
+            "requests": {
+              "cpu": "50m",
+              "memory": "64Mi"
+            }
+          },
+          "restartCount": 0,
+          "started": true,
+          "state": {
+            "running": {
+              "startedAt": "2026-12-04T20:04:26Z"
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+              "name": "kube-api-access-vcb5x",
+              "readOnly": true,
+              "recursiveReadOnly": "Disabled"
+            }
+          ]
+        }
+      ],
+      "node": "lima-rancher-desktop",
+      "pair": 19
+    }
+  ],
+  "errors": [],
+  "complete": true,
+  "summary": {
+    "arms": {
+      "net": {
+        "n": 20,
+        "median_seconds": 0.7085337715,
+        "minimum_seconds": 0.635207792,
+        "maximum_seconds": 1.527259459
+      },
+      "zero": {
+        "n": 20,
+        "median_seconds": 0.689712396,
+        "minimum_seconds": 0.630558917,
+        "maximum_seconds": 0.909484625
+      }
+    },
+    "paired_differences_seconds": [
+      -0.009821290999999954,
+      0.6089495840000001,
+      -0.0052670839999999775,
+      0.07873333300000007,
+      0.19485845899999998,
+      0.06919329099999993,
+      0.04552166699999993,
+      -0.08083454199999995,
+      0.06888916700000003,
+      0.824289042,
+      0.0033643740000000033,
+      0.015944624999999935,
+      -0.001458457000000024,
+      -0.233689625,
+      -0.09490641700000002,
+      -0.08914695699999997,
+      -0.016612582000000042,
+      0.11196741700000001,
+      -0.022674583000000026,
+      0.2762945
+    ],
+    "median_paired_difference_seconds": 0.009654499499999969,
+    "bootstrap_95_percentile_interval_seconds": [
+      -0.013216936499999998,
+      0.073963312
+    ],
+    "verdict": "equivalente dentro do limiar ilustrativo",
+    "bootstrap_replicates": 10000,
+    "seed": 20261204
+  },
+  "finished_utc": "2026-12-04T20:04:27.115601+00:00",
+  "namespace_deletion": {
+    "returncode": 0,
+    "stdout": "namespace \"codex-pod-start-894b4fcf9b\" deleted\n",
+    "stderr": ""
+  }
+}
