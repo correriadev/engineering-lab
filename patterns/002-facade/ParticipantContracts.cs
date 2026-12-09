@@ -1,4 +1,4 @@
-namespace Pix.Lessons.Core.Contracts;
+namespace InstantPayments.Lessons.Core.Contracts;
 
 public enum Outcome { Unknown, Rejected, Settled }
 

@@ -1,6 +1,6 @@
-using Pix.Lessons.Operations.Composition;
+using InstantPayments.Lessons.Operations.Composition;
 
-namespace Pix.Lessons.Operations.Tests;
+namespace InstantPayments.Lessons.Operations.Tests;
 
 public class CompositionTests
 {

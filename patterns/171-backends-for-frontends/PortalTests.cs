@@ -1,6 +1,6 @@
-using Pix.Lessons.Operations.Portal;
+using InstantPayments.Lessons.Operations.Portal;
 
-namespace Pix.Lessons.Operations.Tests;
+namespace InstantPayments.Lessons.Operations.Tests;
 
 public class PortalTests
 {
@@ -9,9 +9,9 @@ public class PortalTests
     [Fact, Trait("Pattern", "Backends For Frontends")]
     public void Payer_and_operator_share_the_same_authoritative_payment_status()
     {
-        Assert.Equal(PixBffs.Payer(Pending).Status,PixBffs.Operations(Pending).Status);
-        Assert.Equal(1,PixBffs.Operations(Pending).Revision);
+        Assert.Equal(InstantPaymentBffs.Payer(Pending).Status,InstantPaymentBffs.Operations(Pending).Status);
+        Assert.Equal(1,InstantPaymentBffs.Operations(Pending).Revision);
         var recomputed = Pending.Cents > 0 ? "settled" : "rejected";
-        Assert.NotEqual(PixBffs.Payer(Pending).Status,recomputed);
+        Assert.NotEqual(InstantPaymentBffs.Payer(Pending).Status,recomputed);
     }
 }

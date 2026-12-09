@@ -1,7 +1,7 @@
 using System.Text.Json;
-using Pix.Lessons.Core.Contracts;
+using InstantPayments.Lessons.Core.Contracts;
 
-namespace Pix.Lessons.Core.Tests;
+namespace InstantPayments.Lessons.Core.Tests;
 
 public class ParticipantTests
 {

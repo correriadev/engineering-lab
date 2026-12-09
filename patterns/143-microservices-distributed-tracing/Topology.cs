@@ -1,7 +1,7 @@
 using System.Diagnostics;
 
-namespace Pix.Lessons.Operations.Topology;
-public static class PixTrace
+namespace InstantPayments.Lessons.Operations.Topology;
+public static class InstantPaymentTrace
 {
     public static Activity Consume(string parent)
     {

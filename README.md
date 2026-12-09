@@ -1,6 +1,6 @@
 # Engineering Lab
 
-Engineering Lab is a field guide to design and architecture patterns. Pix transfers, receipts, and settlement give the examples a shared domain. Each numbered project explains the pattern, shows the flow, and compares the reference behavior with a counterexample.
+Engineering Lab is a field guide to design and architecture patterns. The examples use instant payments to study initiation, receipts, and settlement. Each numbered project explains the pattern, shows the flow, and compares the reference behavior with a counterexample.
 
 ## Start here
 

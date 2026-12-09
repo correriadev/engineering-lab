@@ -1,4 +1,4 @@
-namespace Pix.Lessons.Operations.Concurrency;
+namespace InstantPayments.Lessons.Operations.Concurrency;
 public static class AsyncStatus
 {
     public static async Task<string> Query(Func<CancellationToken, Task<string>> api, CancellationToken token) =>

@@ -238,7 +238,7 @@ const entries = [
     title: 'Preserve request identity through the gateway',
     action: 'Forward and retry the same initiation request through the gateway.',
     initial: {
-      state: {type: 'InitiationRequest', method: 'POST', path: '/pix', query: '?lang=en', body: {payer: 'A', receiver: 'B', amountCents: 8000}, idempotencyKey: 'p1', correlationId: 'c1'},
+      state: {type: 'InitiationRequest', method: 'POST', path: '/instant-payments', query: '?lang=en', body: {payer: 'A', receiver: 'B', amountCents: 8000}, idempotencyKey: 'p1', correlationId: 'c1'},
       result: 'The initiation request has a body, query, client identity, correlation id, and idempotency key.'
     },
     branches: {
@@ -263,7 +263,7 @@ const entries = [
         steps: [
           {
             moves: [
-              ["Client request", "Receive body and public Pix route", "API gateway"]
+              ["Client request", "Receive payment initiation request", "API gateway"]
             ],
             result: 'The gateway forwards the original body, JSON content type, client id, and query.'
           },

@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace Pix.Lessons.Operations.Portal;
+namespace InstantPayments.Lessons.Operations.Portal;
 public sealed record Draft(string PaymentId, long Amount);
 public static class BrowserDrafts
 {

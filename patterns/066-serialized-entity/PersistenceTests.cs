@@ -1,13 +1,13 @@
-using Pix.Lessons.Core.Persistence;
+using InstantPayments.Lessons.Core.Persistence;
 
-namespace Pix.Lessons.Core.Tests;
+namespace InstantPayments.Lessons.Core.Tests;
 
 public sealed class PersistenceTests : IDisposable
 {
-    private readonly string directory = Directory.CreateTempSubdirectory("pix-ledger-").FullName;
+    private readonly string directory = Directory.CreateTempSubdirectory("instant-payment-ledger-").FullName;
     private readonly DaoFactory factory;
     private readonly LedgerConnection db;
-    private readonly Entry pix = new("P1", "B", 8099, 1);
+    private readonly Entry samplePayment = new("P1", "B", 8099, 1);
     public PersistenceTests()
     {
         factory = new(Path.Combine(directory, "ledger.db"));
@@ -19,8 +19,8 @@ public sealed class PersistenceTests : IDisposable
     public void SerializedEntityReadsPreviousSchemaAfterRename()
     {
         const string old = """{"id":"P1","party":"B","centavos":8099}""";
-        Assert.Equal(pix with { Version = 0 }, SnapshotCodec.Read(old));
-        Assert.Equal(pix, SnapshotCodec.Read(SnapshotCodec.Write(pix)));
+        Assert.Equal(samplePayment with { Version = 0 }, SnapshotCodec.Read(old));
+        Assert.Equal(samplePayment, SnapshotCodec.Read(SnapshotCodec.Write(samplePayment)));
         Assert.Null(Type.GetType("Legacy.Ledger.Reservation, Renamed.Assembly"));
     }
 }

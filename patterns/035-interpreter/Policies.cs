@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace Pix.Lessons.Core.Policies;
+namespace InstantPayments.Lessons.Core.Policies;
 
 // Minimal grammar: positive, <=integer, parentheses, &, |. The same AST is interpreted
 // directly and compiled to a postfix instruction sequence to verify the virtual machine.

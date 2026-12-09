@@ -1,7 +1,7 @@
 using System.Data;
-using Pix.Lessons.Operations.Composition;
+using InstantPayments.Lessons.Operations.Composition;
 
-namespace Pix.Lessons.Operations.Tests;
+namespace InstantPayments.Lessons.Operations.Tests;
 
 public class CompositionTests
 {
@@ -10,7 +10,7 @@ public class CompositionTests
     public void Channels_delegate_key_normalization_to_one_type()
     {
         string[] inputs = [" PAY@EXAMPLE ", "Pay@Example"];
-        Assert.Single(inputs.Select(x => new PixKey(x)).Distinct());
+        Assert.Single(inputs.Select(x => new InstantPaymentKey(x)).Distinct());
         string HttpAdapter(string input) => input.Trim().ToLowerInvariant();
         string WorkerAdapter(string input) => input.Trim();
         Assert.NotEqual(HttpAdapter(inputs[0]), WorkerAdapter(inputs[0]));

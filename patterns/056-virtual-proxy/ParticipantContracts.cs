@@ -1,4 +1,4 @@
-namespace Pix.Lessons.Core.Contracts;
+namespace InstantPayments.Lessons.Core.Contracts;
 
 public sealed class VirtualReceipt(string id, Func<string, string> load)
 {

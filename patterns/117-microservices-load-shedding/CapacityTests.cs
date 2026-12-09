@@ -1,7 +1,7 @@
-using Pix.Lessons.Operations.Capacity;
+using InstantPayments.Lessons.Operations.Capacity;
 using Xunit.Abstractions;
 
-namespace Pix.Lessons.Operations.Tests;
+namespace InstantPayments.Lessons.Operations.Tests;
 
 public class CapacityTests(ITestOutputHelper output)
 {

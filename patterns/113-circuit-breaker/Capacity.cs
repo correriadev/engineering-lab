@@ -1,4 +1,4 @@
-namespace Pix.Lessons.Operations.Capacity;
+namespace InstantPayments.Lessons.Operations.Capacity;
 
 // Half-open probes compete for one slot. Calls rejected while open never touch the partner.
 public sealed class PartnerCircuit(Func<long> now, long cooldown)

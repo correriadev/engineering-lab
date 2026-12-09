@@ -1,4 +1,4 @@
-namespace Pix.Lessons.Operations.Concurrency;
+namespace InstantPayments.Lessons.Operations.Concurrency;
 public sealed class BoundedExecutor(int slots)
 {
     private readonly SemaphoreSlim available = new(slots);

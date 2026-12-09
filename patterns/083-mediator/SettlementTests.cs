@@ -1,7 +1,7 @@
-using Pix.Lessons.Core.Settlement;
-using Pix.Lessons.Core.Policies;
+using InstantPayments.Lessons.Core.Settlement;
+using InstantPayments.Lessons.Core.Policies;
 
-namespace Pix.Lessons.Core.Tests;
+namespace InstantPayments.Lessons.Core.Tests;
 
 public sealed class SettlementTests
 {
@@ -10,7 +10,7 @@ public sealed class SettlementTests
     public void MediatorRoutesMoneyRulesToWallet()
     {
         var wallet = new Wallet(10000);
-        var mediator = new PixMediator((_, c) => { wallet.Reserve(c); return true; }, _ => wallet.Available);
+        var mediator = new InstantPaymentMediator((_, c) => { wallet.Reserve(c); return true; }, _ => wallet.Available);
         Assert.True(mediator.Handle(new Reserve("A", 8000)));
         Assert.Equal(2000, mediator.Handle(new Balance("A")));
         Assert.Throws<InvalidOperationException>(() => mediator.Handle(new Reserve("A", 3000)));

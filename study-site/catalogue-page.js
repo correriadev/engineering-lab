@@ -1,4 +1,4 @@
-import {filterCatalogue, lessonHref, readCatalogue} from './catalogue.js';
+import {filterCatalogue, lessonHref, readCatalogue} from './catalogue.js?v=2';
 
 const content = document.querySelector('#catalogue-content');
 const search = document.querySelector('#pattern-search');

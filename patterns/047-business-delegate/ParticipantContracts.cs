@@ -1,4 +1,4 @@
-namespace Pix.Lessons.Core.Contracts;
+namespace InstantPayments.Lessons.Core.Contracts;
 
 public sealed class DestinationDelegate(Func<string, string> resolve)
 {

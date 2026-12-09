@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace Pix.Lessons.Core.Policies;
+namespace InstantPayments.Lessons.Core.Policies;
 
 public sealed record Request(string Id, string Destination, long Cents, bool Active = true);
 public sealed record Issue(string PaymentId, string Field);

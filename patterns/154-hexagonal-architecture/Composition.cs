@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace Pix.Lessons.Operations.Composition;
+namespace InstantPayments.Lessons.Operations.Composition;
 
 public interface IPartnerStatus { Task<string> Get(string id); }
 public sealed class HttpPartner(HttpClient http) : IPartnerStatus

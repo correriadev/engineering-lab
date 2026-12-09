@@ -1,4 +1,4 @@
-namespace Pix.Lessons.Operations.Topology;
+namespace InstantPayments.Lessons.Operations.Topology;
 public sealed class ReceiptCache<T>(long lifetime, Func<long> clock)
 {
     private readonly Dictionary<string, (long Until, T Value)> items = [];

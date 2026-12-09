@@ -14,7 +14,7 @@ Use it for payment commands and queries that need a common dispatch point while 
 flowchart LR
     accTitle: Mediator example
     N1["Reserve request"]
-    N2["PixMediator"]
+    N2["InstantPaymentMediator"]
     N3["Wallet reservation"]
     N4["Balance query"]
     N5["Wallet available balance"]
@@ -26,7 +26,7 @@ flowchart LR
 
 ## In this project
 
-PixMediator routes a reservation command and balance query to the wallet. The second reservation is rejected by the wallet's funds rule.
+`InstantPaymentMediator` routes a reservation command and balance query to the wallet. The second reservation is rejected by the wallet's funds rule.
 
 **Counterexample.** Giving the mediator its own available balance creates a second state that can diverge from the wallet.
 

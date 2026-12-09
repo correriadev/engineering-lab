@@ -62,7 +62,7 @@ function isCatalogueEntry(entry) {
 }
 
 export async function readCatalogue() {
-  const response = await fetch(new URL('./data/catalogue.json', import.meta.url));
+  const response = await fetch(new URL('./data/catalogue.json?v=2', import.meta.url));
   if (!response.ok) throw new Error(`Catalogue request failed with status ${response.status}`);
 
   let entries;

@@ -1,4 +1,4 @@
-namespace Pix.Lessons.Operations.Composition;
+namespace InstantPayments.Lessons.Operations.Composition;
 
 public abstract record Hop;
 public sealed record Continue(Func<Hop> Next) : Hop;

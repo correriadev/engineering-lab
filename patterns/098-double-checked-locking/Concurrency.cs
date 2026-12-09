@@ -1,4 +1,4 @@
-namespace Pix.Lessons.Operations.Concurrency;
+namespace InstantPayments.Lessons.Operations.Concurrency;
 public sealed class Codebook
 {
     private Dictionary<int, string>? cached;

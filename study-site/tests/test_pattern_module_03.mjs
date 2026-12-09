@@ -9,7 +9,7 @@ const simulationPath = 'simulation.js';
 const cases = [
   ["adapter", "Feed a new or unrecognized participant code to both mappings.", "The default branch treats the code as settled.", "The boundary preserves a non-settled result for an unrecognized code."],
   ["anti-corruption-layer", "Translate equivalent results from two participant protocols.", "Passing the external vocabulary directly into the domain gives a different outcome.", "Both inputs become the same internal result."],
-  ["business-delegate", "Update one Pix destination from B to C and resolve it in the app and portal.", "The copied portal directory still returns B.", "Both channels resolve C through the same delegate."],
+  ["business-delegate", "Update the destination for a payment key from B to C and resolve it in the app and portal.", "The copied portal directory still returns B.", "Both channels resolve C through the same delegate."],
   ["context-object", "Interleave lookups with correlation IDs trace-a and trace-b.", "The later write to shared context changes both observed IDs to trace-b.", "Each lookup retains its own correlation ID."],
   ["data-transfer-object", "Serialize a row containing a synthetic private key for a payment lookup.", "Serializing the entire row includes the private key.", "The response contains only the agreed identity and cents fields."],
   ["dynamic-proxy", "Cancel an instrumented participant lookup.", "Suppression returns a settled result after cancellation.", "The proxy records the lookup and propagates cancellation."],

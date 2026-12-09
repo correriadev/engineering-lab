@@ -1,4 +1,4 @@
-namespace Pix.Lessons.Operations.Closing;
+namespace InstantPayments.Lessons.Operations.Closing;
 
 public static class Locality
 {

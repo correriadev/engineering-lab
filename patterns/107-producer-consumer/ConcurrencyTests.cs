@@ -1,6 +1,6 @@
 using System.Threading.Channels;
 
-namespace Pix.Lessons.Operations.Tests;
+namespace InstantPayments.Lessons.Operations.Tests;
 
 public class ConcurrencyTests
 {

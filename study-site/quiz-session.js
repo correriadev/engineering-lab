@@ -1,4 +1,6 @@
-export const quizSessionKey = 'pix-pattern-quiz:v1';
+export const quizSessionKey = 'instant-payment-pattern-quiz:v1';
+// Rounds from the previous release are stored under this key.
+const previousQuizSessionKey = 'pix-pattern-quiz:v1';
 
 const roundKeys = ['questionIds', 'index', 'phase', 'answers'];
 const envelopeKeys = ['formatVersion', 'bankRevision', 'round'];
@@ -37,7 +39,8 @@ function isCompatibleBank(bank) {
 export function loadRound(bank, getStorage = () => window.sessionStorage) {
   try {
     if (!isCompatibleBank(bank)) return null;
-    const stored = getStorage().getItem(quizSessionKey);
+    const storage = getStorage();
+    const stored = storage.getItem(quizSessionKey) ?? storage.getItem(previousQuizSessionKey);
     if (typeof stored !== 'string') return null;
 
     const envelope = JSON.parse(stored);

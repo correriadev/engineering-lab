@@ -1,6 +1,6 @@
 [
   {
-    "id": "Pix.Lessons.Core.Tests.InitiationTests.AbstractDocumentReadsOlderReceipt",
+    "id": "InstantPayments.Lessons.Core.Tests.InitiationTests.AbstractDocumentReadsOlderReceipt",
     "slug": "abstract-document",
     "name": "Abstract Document",
     "module": 1,
@@ -13,7 +13,7 @@
     "icon": "0101101111011000111101001"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.InitiationTests.AbstractFactoryKeepsValidatorAndEncoderCompatible",
+    "id": "InstantPayments.Lessons.Core.Tests.InitiationTests.AbstractFactoryKeepsValidatorAndEncoderCompatible",
     "slug": "abstract-factory",
     "name": "Abstract Factory",
     "module": 1,
@@ -26,7 +26,7 @@
     "icon": "1011011110101001111010010"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.InitiationTests.BridgeAddsFormatAcrossTwoChannels",
+    "id": "InstantPayments.Lessons.Core.Tests.InitiationTests.BridgeAddsFormatAcrossTwoChannels",
     "slug": "bridge",
     "name": "Bridge",
     "module": 1,
@@ -39,7 +39,7 @@
     "icon": "0001001101111010110111011"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.InitiationTests.BuilderKeepsFirstPaymentIndependent",
+    "id": "InstantPayments.Lessons.Core.Tests.InitiationTests.BuilderKeepsFirstPaymentIndependent",
     "slug": "builder",
     "name": "Builder",
     "module": 1,
@@ -52,7 +52,7 @@
     "icon": "0110111101001011110100100"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.InitiationTests.ComponentCanAdvanceClockWithoutSending",
+    "id": "InstantPayments.Lessons.Core.Tests.InitiationTests.ComponentCanAdvanceClockWithoutSending",
     "slug": "component",
     "name": "Component",
     "module": 1,
@@ -65,7 +65,7 @@
     "icon": "1100101100011100110001101"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.InitiationTests.ConverterPreservesCents",
+    "id": "InstantPayments.Lessons.Core.Tests.InitiationTests.ConverterPreservesCents",
     "slug": "converter",
     "name": "Converter",
     "module": 1,
@@ -78,20 +78,20 @@
     "icon": "0010011011101101101110110"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.InitiationTests.CrtpPreservesSpecificBuilderType",
+    "id": "InstantPayments.Lessons.Core.Tests.InitiationTests.CrtpPreservesSpecificBuilderType",
     "slug": "curiously-recurring-template-pattern",
     "name": "Curiously Recurring Template Pattern (CRTP)",
     "module": 1,
     "capability": "Initiation and receipt",
     "family": null,
-    "scenario": "Type the fluent return of specialized Pix fixture builders and compile the consumer.",
+    "scenario": "Type the fluent return of specialized instant payment fixture builders and compile the consumer.",
     "counterexample": "Scatter casts after each step.",
     "limits": "C# component lesson with synthetic data. The same test exercises the reference variant and counterexample.",
     "testFile": "patterns/010-curiously-recurring-template-pattern/InitiationTests.cs",
     "icon": "1000001010111110101011111"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.InitiationTests.ExtensionObjectsAdvertiseOptionalLookup",
+    "id": "InstantPayments.Lessons.Core.Tests.InitiationTests.ExtensionObjectsAdvertiseOptionalLookup",
     "slug": "extension-objects",
     "name": "Extension Objects",
     "module": 1,
@@ -104,7 +104,7 @@
     "icon": "1101111010001111101001000"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.InitiationTests.FactoryRefusesUnrecognizedMode",
+    "id": "InstantPayments.Lessons.Core.Tests.InitiationTests.FactoryRefusesUnrecognizedMode",
     "slug": "factory",
     "name": "Factory",
     "module": 1,
@@ -117,7 +117,7 @@
     "icon": "0011101001101000100110001"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.InitiationTests.FactoryKitDetectsMissingRouteBeforeReserving",
+    "id": "InstantPayments.Lessons.Core.Tests.InitiationTests.FactoryKitDetectsMissingRouteBeforeReserving",
     "slug": "factory-kit",
     "name": "Factory Kit",
     "module": 1,
@@ -130,7 +130,7 @@
     "icon": "1001011000111001100011010"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.InitiationTests.FactoryMethodLetsIssuerChooseFormat",
+    "id": "InstantPayments.Lessons.Core.Tests.InitiationTests.FactoryMethodLetsIssuerChooseFormat",
     "slug": "factory-method",
     "name": "Factory Method",
     "module": 1,
@@ -143,7 +143,7 @@
     "icon": "1111001000001010100000011"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.InitiationTests.FluentInterfaceRejectsMissingAmount",
+    "id": "InstantPayments.Lessons.Core.Tests.InitiationTests.FluentInterfaceRejectsMissingAmount",
     "slug": "fluent-interface",
     "name": "Fluent Interface",
     "module": 1,
@@ -156,7 +156,7 @@
     "icon": "0100110111011011011101100"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.InitiationTests.ImmutableSnapshotKeepsPriorAmount",
+    "id": "InstantPayments.Lessons.Core.Tests.InitiationTests.ImmutableSnapshotKeepsPriorAmount",
     "slug": "immutable",
     "name": "Immutable",
     "module": 1,
@@ -169,7 +169,7 @@
     "icon": "1010100110101100011010101"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.InitiationTests.MoneyAccumulatesExactCents",
+    "id": "InstantPayments.Lessons.Core.Tests.InitiationTests.MoneyAccumulatesExactCents",
     "slug": "money",
     "name": "Money",
     "module": 1,
@@ -182,7 +182,7 @@
     "icon": "0000010101111101010111110"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.InitiationTests.ParameterObjectKeepsTheRolesDistinct",
+    "id": "InstantPayments.Lessons.Core.Tests.InitiationTests.ParameterObjectKeepsTheRolesDistinct",
     "slug": "parameter-object",
     "name": "Parameter Object",
     "module": 1,
@@ -195,7 +195,7 @@
     "icon": "0110000101001110010100111"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.InitiationTests.PrivateClassDataProtectsReservation",
+    "id": "InstantPayments.Lessons.Core.Tests.InitiationTests.PrivateClassDataProtectsReservation",
     "slug": "private-class-data",
     "name": "Private Class Data",
     "module": 1,
@@ -208,7 +208,7 @@
     "icon": "1011110100011111010010000"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.InitiationTests.PropertyTracksKeyAndExtensionType",
+    "id": "InstantPayments.Lessons.Core.Tests.InitiationTests.PropertyTracksKeyAndExtensionType",
     "slug": "property",
     "name": "Property",
     "module": 1,
@@ -221,7 +221,7 @@
     "icon": "0001100011111000001111001"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.InitiationTests.PrototypeCopiesMutableNotes",
+    "id": "InstantPayments.Lessons.Core.Tests.InitiationTests.PrototypeCopiesMutableNotes",
     "slug": "prototype",
     "name": "Prototype",
     "module": 1,
@@ -234,20 +234,20 @@
     "icon": "0111010011001001001100010"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.InitiationTests.RoleObjectPreservesParticipantIdentity",
+    "id": "InstantPayments.Lessons.Core.Tests.InitiationTests.RoleObjectPreservesParticipantIdentity",
     "slug": "role-object",
     "name": "Role Object",
     "module": 1,
     "capability": "Initiation and receipt",
     "family": null,
-    "scenario": "Use the same fictional participant as payer in one Pix and recipient in the next.",
+    "scenario": "Use the same fictional participant as payer in one instant payment and recipient in the next.",
     "counterexample": "Create two divergent identities for the same participant.",
     "limits": "C# component lesson with synthetic data. The same test exercises the reference variant and counterexample.",
     "testFile": "patterns/022-role-object/InitiationTests.cs",
     "icon": "1101000010011010001001011"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.InitiationTests.StepBuilderOnlyExposesTheNextStage",
+    "id": "InstantPayments.Lessons.Core.Tests.InitiationTests.StepBuilderOnlyExposesTheNextStage",
     "slug": "step-builder",
     "name": "Step Builder",
     "module": 1,
@@ -260,7 +260,7 @@
     "icon": "0010110001101011000110100"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.InitiationTests.TypeObjectAddsChannelWithItsOwnLimit",
+    "id": "InstantPayments.Lessons.Core.Tests.InitiationTests.TypeObjectAddsChannelWithItsOwnLimit",
     "slug": "type-object",
     "name": "Type Object",
     "module": 1,
@@ -273,7 +273,7 @@
     "icon": "1000100000111100000011101"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.InitiationTests.ValueObjectNormalizesAccountIdentity",
+    "id": "InstantPayments.Lessons.Core.Tests.InitiationTests.ValueObjectNormalizesAccountIdentity",
     "slug": "value-object",
     "name": "Value Object",
     "module": 1,
@@ -286,7 +286,7 @@
     "icon": "1110010000001101000000110"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.PolicyTests.BytecodeRejectsUnknownOpcode",
+    "id": "InstantPayments.Lessons.Core.Tests.PolicyTests.BytecodeRejectsUnknownOpcode",
     "slug": "bytecode",
     "name": "Bytecode",
     "module": 2,
@@ -299,7 +299,7 @@
     "icon": "0011111111011101111101111"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.PolicyTests.ChainOfResponsibilityMustVisitTheLimitCheck",
+    "id": "InstantPayments.Lessons.Core.Tests.PolicyTests.ChainOfResponsibilityMustVisitTheLimitCheck",
     "slug": "chain-of-responsibility",
     "name": "Chain of Responsibility",
     "module": 2,
@@ -312,7 +312,7 @@
     "icon": "1001101110101110111011000"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.PolicyTests.CollectingParameterKeepsPaymentId",
+    "id": "InstantPayments.Lessons.Core.Tests.PolicyTests.CollectingParameterKeepsPaymentId",
     "slug": "collecting-parameter",
     "name": "Collecting Parameter",
     "module": 2,
@@ -325,7 +325,7 @@
     "icon": "1111011101111111111000001"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.PolicyTests.CombinatorPreservesAllRequiredPredicates",
+    "id": "InstantPayments.Lessons.Core.Tests.PolicyTests.CombinatorPreservesAllRequiredPredicates",
     "slug": "combinator",
     "name": "Combinator",
     "module": 2,
@@ -338,7 +338,7 @@
     "icon": "0101001101011000110101010"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.PolicyTests.CurryingKeepsProfileLimitStable",
+    "id": "InstantPayments.Lessons.Core.Tests.PolicyTests.CurryingKeepsProfileLimitStable",
     "slug": "currying",
     "name": "Currying",
     "module": 2,
@@ -351,7 +351,7 @@
     "icon": "1010111100101001110010011"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.PolicyTests.DecoratorCountsPhysicalAttempts",
+    "id": "InstantPayments.Lessons.Core.Tests.PolicyTests.DecoratorCountsPhysicalAttempts",
     "slug": "decorator",
     "name": "Decorator",
     "module": 2,
@@ -364,7 +364,7 @@
     "icon": "0000101011111010101111100"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.PolicyTests.DomainModelProtectsReservationsFromDoubleRelease",
+    "id": "InstantPayments.Lessons.Core.Tests.PolicyTests.DomainModelProtectsReservationsFromDoubleRelease",
     "slug": "domain-model",
     "name": "Domain Model",
     "module": 2,
@@ -377,7 +377,7 @@
     "icon": "0110011011001011101100101"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.PolicyTests.FiltererPreservesBaseSetForIndependentQueries",
+    "id": "InstantPayments.Lessons.Core.Tests.PolicyTests.FiltererPreservesBaseSetForIndependentQueries",
     "slug": "filterer",
     "name": "Filterer",
     "module": 2,
@@ -390,7 +390,7 @@
     "icon": "1100001010011100101001110"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.PolicyTests.FunctionCompositionDoesNotChangeTheMonetaryUnit",
+    "id": "InstantPayments.Lessons.Core.Tests.PolicyTests.FunctionCompositionDoesNotChangeTheMonetaryUnit",
     "slug": "function-composition",
     "name": "Function Composition",
     "module": 2,
@@ -403,7 +403,7 @@
     "icon": "0001111001101101100110111"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.PolicyTests.InterpreterRespectsGrouping",
+    "id": "InstantPayments.Lessons.Core.Tests.PolicyTests.InterpreterRespectsGrouping",
     "slug": "interpreter",
     "name": "Interpreter",
     "module": 2,
@@ -416,7 +416,7 @@
     "icon": "0111101000111110100100000"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.PolicyTests.MonadPreservesFirstFailureAndSkipsTheDebit",
+    "id": "InstantPayments.Lessons.Core.Tests.PolicyTests.MonadPreservesFirstFailureAndSkipsTheDebit",
     "slug": "monad",
     "name": "Monad",
     "module": 2,
@@ -429,7 +429,7 @@
     "icon": "1101011000001111100001001"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.PolicyTests.NotificationReportsAllProblemsBeforeApplyingEffects",
+    "id": "InstantPayments.Lessons.Core.Tests.PolicyTests.NotificationReportsAllProblemsBeforeApplyingEffects",
     "slug": "notification",
     "name": "Notification",
     "module": 2,
@@ -442,7 +442,7 @@
     "icon": "0011000111101000011110010"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.PolicyTests.NullObjectIsSafeForOptionalNoticeOnly",
+    "id": "InstantPayments.Lessons.Core.Tests.PolicyTests.NullObjectIsSafeForOptionalNoticeOnly",
     "slug": "null-object",
     "name": "Null Object",
     "module": 2,
@@ -455,7 +455,7 @@
     "icon": "1000110110111001011011011"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.PolicyTests.RuleEngineCanExplainPriorVersion",
+    "id": "InstantPayments.Lessons.Core.Tests.PolicyTests.RuleEngineCanExplainPriorVersion",
     "slug": "rule-engine",
     "name": "Rule Engine",
     "module": 2,
@@ -468,7 +468,7 @@
     "icon": "1110100110001010011000100"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.PolicyTests.SpecialCaseLeavesUncertainOutcomeReserved",
+    "id": "InstantPayments.Lessons.Core.Tests.PolicyTests.SpecialCaseLeavesUncertainOutcomeReserved",
     "slug": "special-case",
     "name": "Special Case",
     "module": 2,
@@ -481,7 +481,7 @@
     "icon": "0100010101011011010101101"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.PolicyTests.SpecificationKeepsApiAndWorkerAligned",
+    "id": "InstantPayments.Lessons.Core.Tests.PolicyTests.SpecificationKeepsApiAndWorkerAligned",
     "slug": "specification",
     "name": "Specification",
     "module": 2,
@@ -494,7 +494,7 @@
     "icon": "1010000100101100010010110"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.PolicyTests.StrategyReplacesWholeAuthorizationPolicy",
+    "id": "InstantPayments.Lessons.Core.Tests.PolicyTests.StrategyReplacesWholeAuthorizationPolicy",
     "slug": "strategy",
     "name": "Strategy",
     "module": 2,
@@ -507,7 +507,7 @@
     "icon": "1111110011111101001111111"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.PolicyTests.TemplateMethodValidatesEveryImportFormat",
+    "id": "InstantPayments.Lessons.Core.Tests.PolicyTests.TemplateMethodValidatesEveryImportFormat",
     "slug": "template-method",
     "name": "Template Method",
     "module": 2,
@@ -520,7 +520,7 @@
     "icon": "0101100011001110001101000"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.PolicyTests.TransactionScriptCannotReserveTwiceAgainstTheSameFunds",
+    "id": "InstantPayments.Lessons.Core.Tests.PolicyTests.TransactionScriptCannotReserveTwiceAgainstTheSameFunds",
     "slug": "transaction-script",
     "name": "Transaction Script",
     "module": 2,
@@ -533,7 +533,7 @@
     "icon": "1011010010011111001010001"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.ParticipantTests.AdapterMapsOnlyKnownStatuses",
+    "id": "InstantPayments.Lessons.Core.Tests.ParticipantTests.AdapterMapsOnlyKnownStatuses",
     "slug": "adapter",
     "name": "Adapter",
     "module": 3,
@@ -546,7 +546,7 @@
     "icon": "0001000001111000000111010"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.ParticipantTests.AntiCorruptionLayerNormalizesBothProviders",
+    "id": "InstantPayments.Lessons.Core.Tests.ParticipantTests.AntiCorruptionLayerNormalizesBothProviders",
     "slug": "anti-corruption-layer",
     "name": "Anti-Corruption Layer",
     "module": 3,
@@ -559,7 +559,7 @@
     "icon": "0110110001001001000100011"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.ParticipantTests.BusinessDelegateKeepsChannelResolutionConsistent",
+    "id": "InstantPayments.Lessons.Core.Tests.ParticipantTests.BusinessDelegateKeepsChannelResolutionConsistent",
     "slug": "business-delegate",
     "name": "Business Delegate",
     "module": 3,
@@ -572,7 +572,7 @@
     "icon": "1100100000011010000001100"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.ParticipantTests.ContextObjectPreservesInterleavedRequests",
+    "id": "InstantPayments.Lessons.Core.Tests.ParticipantTests.ContextObjectPreservesInterleavedRequests",
     "slug": "context-object",
     "name": "Context Object",
     "module": 3,
@@ -585,7 +585,7 @@
     "icon": "0010001111101010111110101"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.ParticipantTests.DtoExcludesInternalReservationKey",
+    "id": "InstantPayments.Lessons.Core.Tests.ParticipantTests.DtoExcludesInternalReservationKey",
     "slug": "data-transfer-object",
     "name": "Data Transfer Object (DTO)",
     "module": 3,
@@ -598,7 +598,7 @@
     "icon": "0111111110111011111011110"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.ParticipantTests.DynamicProxyPreservesCancellationAndObservesCall",
+    "id": "InstantPayments.Lessons.Core.Tests.ParticipantTests.DynamicProxyPreservesCancellationAndObservesCall",
     "slug": "dynamic-proxy",
     "name": "Dynamic Proxy",
     "module": 3,
@@ -611,7 +611,7 @@
     "icon": "1101101110001100111000111"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.ParticipantTests.FacadeExposesMissingReceipt",
+    "id": "InstantPayments.Lessons.Core.Tests.ParticipantTests.FacadeExposesMissingReceipt",
     "slug": "facade",
     "name": "Facade",
     "module": 3,
@@ -624,7 +624,7 @@
     "icon": "0011011101011101110110000"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.ParticipantTests.GatewayLooksUpIdentityAfterLostResponse",
+    "id": "InstantPayments.Lessons.Core.Tests.ParticipantTests.GatewayLooksUpIdentityAfterLostResponse",
     "slug": "gateway",
     "name": "Gateway",
     "module": 3,
@@ -637,7 +637,7 @@
     "icon": "1001001100101110110011001"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.ParticipantTests.ProxyPartitionsCacheByDocumentAndOwner",
+    "id": "InstantPayments.Lessons.Core.Tests.ParticipantTests.ProxyPartitionsCacheByDocumentAndOwner",
     "slug": "proxy",
     "name": "Proxy",
     "module": 3,
@@ -650,7 +650,7 @@
     "icon": "1110111011111111110000010"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.ParticipantTests.SeparatedInterfaceAllowsAlternateImplementations",
+    "id": "InstantPayments.Lessons.Core.Tests.ParticipantTests.SeparatedInterfaceAllowsAlternateImplementations",
     "slug": "separated-interface",
     "name": "Separated Interface",
     "module": 3,
@@ -663,7 +663,7 @@
     "icon": "0100101011011000101101011"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.ParticipantTests.ServiceStubFacesIndependentWireExamples",
+    "id": "InstantPayments.Lessons.Core.Tests.ParticipantTests.ServiceStubFacesIndependentWireExamples",
     "slug": "service-stub",
     "name": "Service Stub",
     "module": 3,
@@ -676,7 +676,7 @@
     "icon": "1010011010101001101010100"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.ParticipantTests.TolerantReaderAcceptsExtrasRequiresIdentity",
+    "id": "InstantPayments.Lessons.Core.Tests.ParticipantTests.TolerantReaderAcceptsExtrasRequiresIdentity",
     "slug": "tolerant-reader",
     "name": "Tolerant Reader",
     "module": 3,
@@ -689,7 +689,7 @@
     "icon": "0000001001111010100111101"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.ParticipantTests.VirtualProxyDefersDocumentLoad",
+    "id": "InstantPayments.Lessons.Core.Tests.ParticipantTests.VirtualProxyDefersDocumentLoad",
     "slug": "virtual-proxy",
     "name": "Virtual Proxy",
     "module": 3,
@@ -702,7 +702,7 @@
     "icon": "0101111001001011100100110"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.PersistenceTests.CompositeEntityAbortsHeaderAndChildrenTogether",
+    "id": "InstantPayments.Lessons.Core.Tests.PersistenceTests.CompositeEntityAbortsHeaderAndChildrenTogether",
     "slug": "composite-entity",
     "name": "Composite Entity",
     "module": 4,
@@ -715,7 +715,7 @@
     "icon": "1011101000011100100001111"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.PersistenceTests.DaoFactoryKeepsWritersInTheSameProfile",
+    "id": "InstantPayments.Lessons.Core.Tests.PersistenceTests.DaoFactoryKeepsWritersInTheSameProfile",
     "slug": "dao-factory",
     "name": "DAO Factory",
     "module": 4,
@@ -728,7 +728,7 @@
     "icon": "0001010111101101011111000"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.PersistenceTests.DaoLimitsReadScopeWithoutAuthorizingMoney",
+    "id": "InstantPayments.Lessons.Core.Tests.PersistenceTests.DaoLimitsReadScopeWithoutAuthorizingMoney",
     "slug": "data-access-object",
     "name": "Data Access Object (DAO)",
     "module": 4,
@@ -741,7 +741,7 @@
     "icon": "0111000110111110011100001"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.PersistenceTests.DataMapperKeepsScaleIdentityAndVersion",
+    "id": "InstantPayments.Lessons.Core.Tests.PersistenceTests.DataMapperKeepsScaleIdentityAndVersion",
     "slug": "data-mapper",
     "name": "Data Mapper",
     "module": 4,
@@ -754,7 +754,7 @@
     "icon": "1100110110001111011001010"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.PersistenceTests.IdentityMapIsScopedToOneSession",
+    "id": "InstantPayments.Lessons.Core.Tests.PersistenceTests.IdentityMapIsScopedToOneSession",
     "slug": "identity-map",
     "name": "Identity Map",
     "module": 4,
@@ -767,20 +767,20 @@
     "icon": "0010100101101000010110011"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.PersistenceTests.LazyLoadingAvoidsOneDatabaseReadPerListItem",
+    "id": "InstantPayments.Lessons.Core.Tests.PersistenceTests.LazyLoadingAvoidsOneDatabaseReadPerListItem",
     "slug": "lazy-loading",
     "name": "Lazy Loading",
     "module": 4,
     "capability": "Ledger, reservation, and persistence",
     "family": null,
-    "scenario": "Count queries when opening details for one Pix and when listing one hundred.",
+    "scenario": "Count queries when opening details for one payment and when listing one hundred.",
     "counterexample": "Introduce a hidden query per statement row.",
     "limits": "The test counts actual SQLite queries for 100 records and one detail view.",
     "testFile": "patterns/062-lazy-loading/PersistenceTests.cs",
     "icon": "1000010100111001010011100"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.PersistenceTests.MetadataMappingRetainsHistoricalExternalId",
+    "id": "InstantPayments.Lessons.Core.Tests.PersistenceTests.MetadataMappingRetainsHistoricalExternalId",
     "slug": "metadata-mapping",
     "name": "Metadata Mapping",
     "module": 4,
@@ -793,7 +793,7 @@
     "icon": "1110000100001010010000101"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.PersistenceTests.OptimisticOfflineLockRejectsStaleWriter",
+    "id": "InstantPayments.Lessons.Core.Tests.PersistenceTests.OptimisticOfflineLockRejectsStaleWriter",
     "slug": "optimistic-offline-lock",
     "name": "Optimistic Offline Lock",
     "module": 4,
@@ -806,7 +806,7 @@
     "icon": "0011110011011011001101110"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.PersistenceTests.RepositoryEnforcesPositiveReservation",
+    "id": "InstantPayments.Lessons.Core.Tests.PersistenceTests.RepositoryEnforcesPositiveReservation",
     "slug": "repository",
     "name": "Repository",
     "module": 4,
@@ -819,7 +819,7 @@
     "icon": "1001100010101100001010111"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.PersistenceTests.SerializedEntityReadsPreviousSchemaAfterRename",
+    "id": "InstantPayments.Lessons.Core.Tests.PersistenceTests.SerializedEntityReadsPreviousSchemaAfterRename",
     "slug": "serialized-entity",
     "name": "Serialized Entity",
     "module": 4,
@@ -832,7 +832,7 @@
     "icon": "1111010001111101001000000"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.PersistenceTests.SerializedLobNeedsSeparateSearchableFields",
+    "id": "InstantPayments.Lessons.Core.Tests.PersistenceTests.SerializedLobNeedsSeparateSearchableFields",
     "slug": "serialized-lob",
     "name": "Serialized LOB",
     "module": 4,
@@ -845,7 +845,7 @@
     "icon": "0101000001001110000101001"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.PersistenceTests.SingleTableInheritanceRejectsHybridMovements",
+    "id": "InstantPayments.Lessons.Core.Tests.PersistenceTests.SingleTableInheritanceRejectsHybridMovements",
     "slug": "single-table-inheritance",
     "name": "Single Table Inheritance",
     "module": 4,
@@ -858,7 +858,7 @@
     "icon": "1010110000011111000010010"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.PersistenceTests.TableInheritanceRequiresTheBaseRecord",
+    "id": "InstantPayments.Lessons.Core.Tests.PersistenceTests.TableInheritanceRequiresTheBaseRecord",
     "slug": "table-inheritance",
     "name": "Table Inheritance",
     "module": 4,
@@ -871,7 +871,7 @@
     "icon": "0000011111101111111111011"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.PersistenceTests.TableModuleReconcilesOnlyTheSelectedParticipant",
+    "id": "InstantPayments.Lessons.Core.Tests.PersistenceTests.TableModuleReconcilesOnlyTheSelectedParticipant",
     "slug": "table-module",
     "name": "Table Module",
     "module": 4,
@@ -884,7 +884,7 @@
     "icon": "0110001111001000111100100"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.PersistenceTests.UnitOfWorkIncludesDurableOutbox",
+    "id": "InstantPayments.Lessons.Core.Tests.PersistenceTests.UnitOfWorkIncludesDurableOutbox",
     "slug": "unit-of-work",
     "name": "Unit of Work",
     "module": 4,
@@ -897,7 +897,7 @@
     "icon": "1011111110011001111001101"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.PersistenceTests.VersionNumberIgnoresOldProjectionUpdate",
+    "id": "InstantPayments.Lessons.Core.Tests.PersistenceTests.VersionNumberIgnoresOldProjectionUpdate",
     "slug": "version-number",
     "name": "Version Number",
     "module": 4,
@@ -910,7 +910,7 @@
     "icon": "0001101101101010110110110"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.PersistenceTests.WriteAheadLogRecoversAfterFlushBeforeProjection",
+    "id": "InstantPayments.Lessons.Core.Tests.PersistenceTests.WriteAheadLogRecoversAfterFlushBeforeProjection",
     "slug": "write-ahead-log",
     "name": "Write-Ahead Log",
     "module": 4,
@@ -923,7 +923,7 @@
     "icon": "0111011100111011110011111"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.SettlementTests.CommandKeepsIdentityAcrossRetry",
+    "id": "InstantPayments.Lessons.Core.Tests.SettlementTests.CommandKeepsIdentityAcrossRetry",
     "slug": "command",
     "name": "Command",
     "module": 5,
@@ -936,7 +936,7 @@
     "icon": "1101001100001100110001000"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.SettlementTests.CqrsDoesNotAuthorizeFromLaggingProjection",
+    "id": "InstantPayments.Lessons.Core.Tests.SettlementTests.CqrsDoesNotAuthorizeFromLaggingProjection",
     "slug": "command-query-responsibility-segregation",
     "name": "Command Query Responsibility Segregation (CQRS)",
     "module": 5,
@@ -949,7 +949,7 @@
     "icon": "0010111011011101101110001"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.SettlementTests.CommanderResumesFromRecordedStep",
+    "id": "InstantPayments.Lessons.Core.Tests.SettlementTests.CommanderResumesFromRecordedStep",
     "slug": "commander",
     "name": "Commander",
     "module": 5,
@@ -962,7 +962,7 @@
     "icon": "1000101010101110101011010"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.SettlementTests.DataBusDeliversImmutableNoticeAndIdentifiesReaders",
+    "id": "InstantPayments.Lessons.Core.Tests.SettlementTests.DataBusDeliversImmutableNoticeAndIdentifiesReaders",
     "slug": "data-bus",
     "name": "Data Bus",
     "module": 5,
@@ -975,7 +975,7 @@
     "icon": "1110011001111111101000011"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.SettlementTests.EventAggregatorUnsubscribesClosedPanel",
+    "id": "InstantPayments.Lessons.Core.Tests.SettlementTests.EventAggregatorUnsubscribesClosedPanel",
     "slug": "event-aggregator",
     "name": "Event Aggregator",
     "module": 5,
@@ -988,20 +988,20 @@
     "icon": "0100001001011000100101100"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.SettlementTests.EventBasedAsyncCancelsWaitWithoutCancellingPayment",
+    "id": "InstantPayments.Lessons.Core.Tests.SettlementTests.EventBasedAsyncCancelsWaitWithoutCancellingPayment",
     "slug": "event-based-asynchronous",
     "name": "Event-Based Asynchronous",
     "module": 5,
     "capability": "Settlement, events, and reconciliation",
     "family": null,
     "scenario": "Complete participant lookup by event and cancel when local interest expires.",
-    "counterexample": "Treat cancellation of the wait as cancellation of the Pix.",
+    "counterexample": "Treat cancellation of the wait as cancellation of the payment.",
     "limits": "The fixture controls event delivery and order.",
     "testFile": "patterns/079-event-based-asynchronous/SettlementTests.cs",
     "icon": "1001111000101001100010101"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.SettlementTests.EventDrivenPaymentSurvivesNoticeFailure",
+    "id": "InstantPayments.Lessons.Core.Tests.SettlementTests.EventDrivenPaymentSurvivesNoticeFailure",
     "slug": "event-driven-architecture",
     "name": "Event-Driven Architecture",
     "module": 5,
@@ -1014,7 +1014,7 @@
     "icon": "1111100111111010011111110"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.SettlementTests.EventQueueIsBoundedAndNeedsADurableSource",
+    "id": "InstantPayments.Lessons.Core.Tests.SettlementTests.EventQueueIsBoundedAndNeedsADurableSource",
     "slug": "event-queue",
     "name": "Event Queue",
     "module": 5,
@@ -1027,7 +1027,7 @@
     "icon": "0101010111001011011100111"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.SettlementTests.EventSourcingRebuildsStateWithoutNewTransfer",
+    "id": "InstantPayments.Lessons.Core.Tests.SettlementTests.EventSourcingRebuildsStateWithoutNewTransfer",
     "slug": "event-sourcing",
     "name": "Event Sourcing",
     "module": 5,
@@ -1040,7 +1040,7 @@
     "icon": "1011000110011100011010000"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.SettlementTests.MediatorRoutesMoneyRulesToWallet",
+    "id": "InstantPayments.Lessons.Core.Tests.SettlementTests.MediatorRoutesMoneyRulesToWallet",
     "slug": "mediator",
     "name": "Mediator",
     "module": 5,
@@ -1053,20 +1053,20 @@
     "icon": "0000110101101101010111001"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.SettlementTests.MementoRestoresOnlyTheUnsubmittedDraft",
+    "id": "InstantPayments.Lessons.Core.Tests.SettlementTests.MementoRestoresOnlyTheUnsubmittedDraft",
     "slug": "memento",
     "name": "Memento",
     "module": 5,
     "capability": "Settlement, events, and reconciliation",
     "family": "behavioral",
     "scenario": "Restore the initiation screen draft before submission.",
-    "counterexample": "Offer local undo for an already settled Pix.",
+    "counterexample": "Offer local undo for an already settled payment.",
     "limits": "The fixture controls event delivery and order.",
     "testFile": "patterns/084-memento/SettlementTests.cs",
     "icon": "0110100100111110010100010"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.SettlementTests.IdempotentConsumerRecordsEffectAndInboxTogether",
+    "id": "InstantPayments.Lessons.Core.Tests.SettlementTests.IdempotentConsumerRecordsEffectAndInboxTogether",
     "slug": "microservices-idempotent-consumer",
     "name": "Microservices Idempotent Consumer",
     "module": 5,
@@ -1079,7 +1079,7 @@
     "icon": "1100010100001111010001011"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.SettlementTests.MicroservicesMessagingPreservesIdentityAcrossVersions",
+    "id": "InstantPayments.Lessons.Core.Tests.SettlementTests.MicroservicesMessagingPreservesIdentityAcrossVersions",
     "slug": "microservices-messaging",
     "name": "Microservices Messaging",
     "module": 5,
@@ -1092,7 +1092,7 @@
     "icon": "0010000011101000001110100"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.SettlementTests.ObserverFailureCannotHideOtherObservers",
+    "id": "InstantPayments.Lessons.Core.Tests.SettlementTests.ObserverFailureCannotHideOtherObservers",
     "slug": "observer",
     "name": "Observer",
     "module": 5,
@@ -1105,7 +1105,7 @@
     "icon": "0111110010111001001011101"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.SettlementTests.PoisonPillDrainsAcceptedWorkBeforeStopping",
+    "id": "InstantPayments.Lessons.Core.Tests.SettlementTests.PoisonPillDrainsAcceptedWorkBeforeStopping",
     "slug": "poison-pill",
     "name": "Poison Pill",
     "module": 5,
@@ -1118,7 +1118,7 @@
     "icon": "1101100010001010001000110"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.SettlementTests.PollingPublisherAdvancesDurableCursorWithEffect",
+    "id": "InstantPayments.Lessons.Core.Tests.SettlementTests.PollingPublisherAdvancesDurableCursorWithEffect",
     "slug": "polling-publisher",
     "name": "Polling Pub/Sub",
     "module": 5,
@@ -1131,7 +1131,7 @@
     "icon": "0011010001011011000101111"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.SettlementTests.PublishSubscribeGivesEachConsumerItsOwnBacklog",
+    "id": "InstantPayments.Lessons.Core.Tests.SettlementTests.PublishSubscribeGivesEachConsumerItsOwnBacklog",
     "slug": "publish-subscribe",
     "name": "Publish-Subscribe",
     "module": 5,
@@ -1144,7 +1144,7 @@
     "icon": "1001000000101100000011000"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.SettlementTests.SagaDoesNotCompensateAnUnknownOutcome",
+    "id": "InstantPayments.Lessons.Core.Tests.SettlementTests.SagaDoesNotCompensateAnUnknownOutcome",
     "slug": "saga",
     "name": "Saga",
     "module": 5,
@@ -1157,20 +1157,20 @@
     "icon": "1110101111111101000000001"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.SettlementTests.StateRejectsLateTransitionFromTerminalOutcome",
+    "id": "InstantPayments.Lessons.Core.Tests.SettlementTests.StateRejectsLateTransitionFromTerminalOutcome",
     "slug": "state",
     "name": "State",
     "module": 5,
     "capability": "Settlement, events, and reconciliation",
     "family": "behavioral",
     "scenario": "Simulate late confirmation and out-of-order messages while preserving terminal states.",
-    "counterexample": "Downgrade a settled Pix to pending because of a late message.",
+    "counterexample": "Downgrade a settled payment to pending because of a late message.",
     "limits": "The fixture controls event delivery and order.",
     "testFile": "patterns/092-state/SettlementTests.cs",
     "icon": "0100011111001101111101010"
   },
   {
-    "id": "Pix.Lessons.Core.Tests.SettlementTests.TransactionalOutboxRetainsMessageAfterProducerRestart",
+    "id": "InstantPayments.Lessons.Core.Tests.SettlementTests.TransactionalOutboxRetainsMessageAfterProducerRestart",
     "slug": "transactional-outbox",
     "name": "Transactional Outbox",
     "module": 5,
@@ -1183,7 +1183,7 @@
     "icon": "1010001110011110111010011"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.ConcurrencyTests.Blocked_command_preserves_mailbox_order_while_bypass_reorders_effects",
+    "id": "InstantPayments.Lessons.Operations.Tests.ConcurrencyTests.Blocked_command_preserves_mailbox_order_while_bypass_reorders_effects",
     "slug": "active-object",
     "name": "Active Object",
     "module": 6,
@@ -1196,7 +1196,7 @@
     "icon": "1111111101101111110111100"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.ConcurrencyTests.Restart_rebuilds_account_from_committed_messages",
+    "id": "InstantPayments.Lessons.Operations.Tests.ConcurrencyTests.Restart_rebuilds_account_from_committed_messages",
     "slug": "actor-model",
     "name": "Actor Model",
     "module": 6,
@@ -1209,7 +1209,7 @@
     "icon": "0101101101001000110100101"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.ConcurrencyTests.Caller_observes_the_operation_that_fails_later",
+    "id": "InstantPayments.Lessons.Operations.Tests.ConcurrencyTests.Caller_observes_the_operation_that_fails_later",
     "slug": "async-method-invocation",
     "name": "Async Method Invocation",
     "module": 6,
@@ -1222,7 +1222,7 @@
     "icon": "1011011100011001110001110"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.ConcurrencyTests.Refusal_is_scoped_to_the_running_batch",
+    "id": "InstantPayments.Lessons.Operations.Tests.ConcurrencyTests.Refusal_is_scoped_to_the_running_batch",
     "slug": "balking",
     "name": "Balking",
     "module": 6,
@@ -1235,20 +1235,20 @@
     "icon": "0001001011101010101110111"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.ConcurrencyTests.Response_is_bound_to_the_original_payment_identity",
+    "id": "InstantPayments.Lessons.Operations.Tests.ConcurrencyTests.Response_is_bound_to_the_original_payment_identity",
     "slug": "callback",
     "name": "Callback",
     "module": 6,
     "capability": "Concurrency and statement processing",
     "family": null,
-    "scenario": "Receive a late lookup response and check the Pix identity and status.",
-    "counterexample": "Associate the callback with the last Pix started in the session.",
+    "scenario": "Receive a late lookup response and check the payment ID and status.",
+    "counterexample": "Associate the callback with the last payment started in the session.",
     "limits": "Isolated in-memory case study.",
     "testFile": "patterns/097-callback/ConcurrencyTests.cs",
     "icon": "0110111010111011101100000"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.ConcurrencyTests.Factory_is_called_once_and_readers_get_initialized_codes",
+    "id": "InstantPayments.Lessons.Operations.Tests.ConcurrencyTests.Factory_is_called_once_and_readers_get_initialized_codes",
     "slug": "double-checked-locking",
     "name": "Double-Checked Locking",
     "module": 6,
@@ -1261,7 +1261,7 @@
     "icon": "1100101010001100101001001"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.ConcurrencyTests.Joining_half_open_chunks_does_not_double_count_the_boundary",
+    "id": "InstantPayments.Lessons.Operations.Tests.ConcurrencyTests.Joining_half_open_chunks_does_not_double_count_the_boundary",
     "slug": "fork-join",
     "name": "Fork/Join",
     "module": 6,
@@ -1274,7 +1274,7 @@
     "icon": "0010011001011101100110010"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.ConcurrencyTests.Waiting_reader_does_not_hold_the_account_lock_and_can_cancel",
+    "id": "InstantPayments.Lessons.Operations.Tests.ConcurrencyTests.Waiting_reader_does_not_hold_the_account_lock_and_can_cancel",
     "slug": "guarded-suspension",
     "name": "Guarded Suspension",
     "module": 6,
@@ -1287,7 +1287,7 @@
     "icon": "1000001000101110100011011"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.ConcurrencyTests.Only_admitted_work_opens_a_transaction",
+    "id": "InstantPayments.Lessons.Operations.Tests.ConcurrencyTests.Only_admitted_work_opens_a_transaction",
     "slug": "half-sync-half-async",
     "name": "Half-Sync/Half-Async",
     "module": 6,
@@ -1300,7 +1300,7 @@
     "icon": "1101110111111111100000100"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.ConcurrencyTests.Next_follower_can_accept_while_previous_leader_processes",
+    "id": "InstantPayments.Lessons.Operations.Tests.ConcurrencyTests.Next_follower_can_accept_while_previous_leader_processes",
     "slug": "leader-followers",
     "name": "Leader-Followers",
     "module": 6,
@@ -1313,7 +1313,7 @@
     "icon": "0011100111011000011101101"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.ConcurrencyTests.Per_instance_lock_cannot_protect_two_independent_hosts",
+    "id": "InstantPayments.Lessons.Operations.Tests.ConcurrencyTests.Per_instance_lock_cannot_protect_two_independent_hosts",
     "slug": "lockable-object",
     "name": "Lockable Object",
     "module": 6,
@@ -1326,7 +1326,7 @@
     "icon": "1001010110101001011010110"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.ConcurrencyTests.Lost_assignment_is_returned_until_acknowledged",
+    "id": "InstantPayments.Lessons.Operations.Tests.ConcurrencyTests.Lost_assignment_is_returned_until_acknowledged",
     "slug": "master-worker",
     "name": "Master-Worker",
     "module": 6,
@@ -1339,7 +1339,7 @@
     "icon": "1111000101111010010111111"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.ConcurrencyTests.Two_waiters_cannot_consume_one_notification_twice",
+    "id": "InstantPayments.Lessons.Operations.Tests.ConcurrencyTests.Two_waiters_cannot_consume_one_notification_twice",
     "slug": "monitor",
     "name": "Monitor",
     "module": 6,
@@ -1352,7 +1352,7 @@
     "icon": "0100110101001011010101000"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.ConcurrencyTests.Next_export_cannot_read_previous_receipt_bytes",
+    "id": "InstantPayments.Lessons.Operations.Tests.ConcurrencyTests.Next_export_cannot_read_previous_receipt_bytes",
     "slug": "object-pool",
     "name": "Object Pool",
     "module": 6,
@@ -1365,7 +1365,7 @@
     "icon": "1010100100011100010010001"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.ConcurrencyTests.Producer_must_wait_for_consumer_capacity",
+    "id": "InstantPayments.Lessons.Operations.Tests.ConcurrencyTests.Producer_must_wait_for_consumer_capacity",
     "slug": "producer-consumer",
     "name": "Producer-Consumer",
     "module": 6,
@@ -1378,7 +1378,7 @@
     "icon": "0000010011101101001111010"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.ConcurrencyTests.Timeout_and_cancellation_are_not_payment_success",
+    "id": "InstantPayments.Lessons.Operations.Tests.ConcurrencyTests.Timeout_and_cancellation_are_not_payment_success",
     "slug": "promise",
     "name": "Promise",
     "module": 6,
@@ -1391,7 +1391,7 @@
     "icon": "0110000010111110001100011"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.ConcurrencyTests.Dispatching_a_slow_connection_does_not_hold_up_a_ready_connection",
+    "id": "InstantPayments.Lessons.Operations.Tests.ConcurrencyTests.Dispatching_a_slow_connection_does_not_hold_up_a_ready_connection",
     "slug": "reactor",
     "name": "Reactor",
     "module": 6,
@@ -1404,7 +1404,7 @@
     "icon": "1011110010001111001001100"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.ConcurrencyTests.Queued_exports_do_not_acquire_every_slot",
+    "id": "InstantPayments.Lessons.Operations.Tests.ConcurrencyTests.Queued_exports_do_not_acquire_every_slot",
     "slug": "thread-pool-executor",
     "name": "Thread-Pool Executor",
     "module": 6,
@@ -1417,7 +1417,7 @@
     "icon": "0001100001101000000110101"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.ConcurrencyTests.Logical_context_can_be_carried_to_another_thread",
+    "id": "InstantPayments.Lessons.Operations.Tests.ConcurrencyTests.Logical_context_can_be_carried_to_another_thread",
     "slug": "thread-specific-storage",
     "name": "Thread-Specific Storage",
     "module": 6,
@@ -1430,7 +1430,7 @@
     "icon": "0111010000111001000011110"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.CapacityTests.Blocked_writer_resumes_only_when_a_slot_opens",
+    "id": "InstantPayments.Lessons.Operations.Tests.CapacityTests.Blocked_writer_resumes_only_when_a_slot_opens",
     "slug": "backpressure",
     "name": "Backpressure",
     "module": 7,
@@ -1443,7 +1443,7 @@
     "icon": "1101000000001010000000111"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.CapacityTests.Open_circuit_suppresses_traffic_and_probes_after_cooldown",
+    "id": "InstantPayments.Lessons.Operations.Tests.CapacityTests.Open_circuit_suppresses_traffic_and_probes_after_cooldown",
     "slug": "circuit-breaker",
     "name": "Circuit Breaker",
     "module": 7,
@@ -1456,7 +1456,7 @@
     "icon": "0010101111011010111110000"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.CapacityTests.Fallback_exposes_age_and_source_instead_of_assuming_success",
+    "id": "InstantPayments.Lessons.Operations.Tests.CapacityTests.Fallback_exposes_age_and_source_instead_of_assuming_success",
     "slug": "fallback",
     "name": "Fallback",
     "module": 7,
@@ -1469,7 +1469,7 @@
     "icon": "1000011110101011111011001"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.CapacityTests.Partial_close_identifies_missing_source",
+    "id": "InstantPayments.Lessons.Operations.Tests.CapacityTests.Partial_close_identifies_missing_source",
     "slug": "fanout-fanin",
     "name": "Fan-Out/Fan-In",
     "module": 7,
@@ -1482,7 +1482,7 @@
     "icon": "1110001101111100111000010"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.CapacityTests.Exports_cannot_take_payment_capacity",
+    "id": "InstantPayments.Lessons.Operations.Tests.CapacityTests.Exports_cannot_take_payment_capacity",
     "slug": "microservices-bulkhead",
     "name": "Bulkhead",
     "module": 7,
@@ -1495,7 +1495,7 @@
     "icon": "0011111101001101110101011"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.CapacityTests.Shed_new_optional_work_before_acknowledging_it",
+    "id": "InstantPayments.Lessons.Operations.Tests.CapacityTests.Shed_new_optional_work_before_acknowledging_it",
     "slug": "microservices-load-shedding",
     "name": "Load Shedding",
     "module": 7,
@@ -1508,7 +1508,7 @@
     "icon": "1001101100011110110010100"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.CapacityTests.Restart_preserves_unacknowledged_receipt_jobs",
+    "id": "InstantPayments.Lessons.Operations.Tests.CapacityTests.Restart_preserves_unacknowledged_receipt_jobs",
     "slug": "queue-based-load-leveling",
     "name": "Queue-Based Load Leveling",
     "module": 7,
@@ -1521,7 +1521,7 @@
     "icon": "1111011011101111101111101"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.CapacityTests.Clients_have_independent_windows",
+    "id": "InstantPayments.Lessons.Operations.Tests.CapacityTests.Clients_have_independent_windows",
     "slug": "rate-limiting-pattern",
     "name": "Rate Limiting",
     "module": 7,
@@ -1534,7 +1534,7 @@
     "icon": "0101001011001000101100110"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.CapacityTests.Retry_keeps_identity_across_loss_after_commit",
+    "id": "InstantPayments.Lessons.Operations.Tests.CapacityTests.Retry_keeps_identity_across_loss_after_commit",
     "slug": "retry",
     "name": "Retry",
     "module": 7,
@@ -1547,20 +1547,20 @@
     "icon": "1010111010011001101001111"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.CapacityTests.Export_pacing_keeps_interactive_work_available_between_ticks",
+    "id": "InstantPayments.Lessons.Operations.Tests.CapacityTests.Export_pacing_keeps_interactive_work_available_between_ticks",
     "slug": "throttling",
     "name": "Throttling",
     "module": 7,
     "capability": "Capacity and slow dependencies",
     "family": null,
-    "scenario": "Pace exports to preserve Pix processing capacity and measure both flows.",
+    "scenario": "Pace exports to preserve capacity for payment queries and measure both flows.",
     "counterexample": "Delay the API thread with a blocking wait.",
     "limits": "Pacing uses deterministic ticks. This is not a CPU, thread, or latency benchmark.",
     "testFile": "patterns/121-throttling/CapacityTests.cs",
     "icon": "0000101001101010100111000"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.ClosingTests.Refund_audit_only_accepts_its_optional_movement_interface",
+    "id": "InstantPayments.Lessons.Operations.Tests.ClosingTests.Refund_audit_only_accepts_its_optional_movement_interface",
     "slug": "acyclic-visitor",
     "name": "Acyclic Visitor",
     "module": 8,
@@ -1573,7 +1573,7 @@
     "icon": "0110011000111011100100001"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.ClosingTests.Distinct_identity_preserves_independent_equal_amounts",
+    "id": "InstantPayments.Lessons.Operations.Tests.ClosingTests.Distinct_identity_preserves_independent_equal_amounts",
     "slug": "collection-pipeline",
     "name": "Collection Pipeline",
     "module": 8,
@@ -1586,7 +1586,7 @@
     "icon": "1100001000001100100001010"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.ClosingTests.Nested_batch_cannot_charge_same_payment_twice",
+    "id": "InstantPayments.Lessons.Operations.Tests.ClosingTests.Nested_batch_cannot_charge_same_payment_twice",
     "slug": "composite",
     "name": "Composite",
     "module": 8,
@@ -1599,7 +1599,7 @@
     "icon": "0001110111011101011110011"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.ClosingTests.Contiguous_and_linked_scans_must_consume_identical_inputs",
+    "id": "InstantPayments.Lessons.Operations.Tests.ClosingTests.Contiguous_and_linked_scans_must_consume_identical_inputs",
     "slug": "data-locality",
     "name": "Data Locality",
     "module": 8,
@@ -1612,7 +1612,7 @@
     "icon": "0111100110101110011011100"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.ClosingTests.Refund_invalidates_a_previously_materialized_total",
+    "id": "InstantPayments.Lessons.Operations.Tests.ClosingTests.Refund_invalidates_a_previously_materialized_total",
     "slug": "dirty-flag",
     "name": "Dirty Flag",
     "module": 8,
@@ -1625,7 +1625,7 @@
     "icon": "1101010101111111011000101"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.ClosingTests.Concurrent_reader_sees_previous_snapshot_while_next_is_built",
+    "id": "InstantPayments.Lessons.Operations.Tests.ClosingTests.Concurrent_reader_sees_previous_snapshot_while_next_is_built",
     "slug": "double-buffer",
     "name": "Double Buffer",
     "module": 8,
@@ -1638,7 +1638,7 @@
     "icon": "0011000101011000010101110"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.ClosingTests.Movement_and_analysis_types_change_the_computed_value",
+    "id": "InstantPayments.Lessons.Operations.Tests.ClosingTests.Movement_and_analysis_types_change_the_computed_value",
     "slug": "double-dispatch",
     "name": "Double Dispatch",
     "module": 8,
@@ -1651,20 +1651,20 @@
     "icon": "1000110100101001010010111"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.ClosingTests.Amount_is_extrinsic_while_immutable_institution_is_shared",
+    "id": "InstantPayments.Lessons.Operations.Tests.ClosingTests.Amount_is_extrinsic_while_immutable_institution_is_shared",
     "slug": "flyweight",
     "name": "Flyweight",
     "module": 8,
     "capability": "Closing and in-memory simulation",
     "family": "structural",
     "scenario": "Share immutable participant metadata among transactions and measure allocations.",
-    "counterexample": "Also share the individual Pix amount.",
+    "counterexample": "Also share the individual payment amount.",
     "limits": "Verifies shared metadata identity and value independence. This is not an allocation benchmark.",
     "testFile": "patterns/129-flyweight/ClosingTests.cs",
     "icon": "1110100011111010010000000"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.ClosingTests.Three_virtual_ticks_do_not_depend_on_wall_time",
+    "id": "InstantPayments.Lessons.Operations.Tests.ClosingTests.Three_virtual_ticks_do_not_depend_on_wall_time",
     "slug": "game-loop",
     "name": "Game Loop",
     "module": 8,
@@ -1677,7 +1677,7 @@
     "icon": "0100010011001011001101001"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.ClosingTests.Watermark_and_cursor_preserve_page_membership_after_insert",
+    "id": "InstantPayments.Lessons.Operations.Tests.ClosingTests.Watermark_and_cursor_preserve_page_membership_after_insert",
     "slug": "iterator",
     "name": "Iterator",
     "module": 8,
@@ -1690,7 +1690,7 @@
     "icon": "1010000010011100001010010"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.ClosingTests.Cross_partition_retries_count_as_one_payment",
+    "id": "InstantPayments.Lessons.Operations.Tests.ClosingTests.Cross_partition_retries_count_as_one_payment",
     "slug": "map-reduce",
     "name": "MapReduce",
     "module": 8,
@@ -1703,7 +1703,7 @@
     "icon": "1111110001101101000111011"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.ClosingTests.Malformed_last_row_cannot_publish_an_incomplete_close",
+    "id": "InstantPayments.Lessons.Operations.Tests.ClosingTests.Malformed_last_row_cannot_publish_an_incomplete_close",
     "slug": "pipeline",
     "name": "Pipeline",
     "module": 8,
@@ -1716,20 +1716,20 @@
     "icon": "0101100000111110000100100"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.ClosingTests.Near_point_in_adjacent_cell_is_included",
+    "id": "InstantPayments.Lessons.Operations.Tests.ClosingTests.Near_point_in_adjacent_cell_is_included",
     "slug": "spatial-partition",
     "name": "Spatial Partition",
     "module": 8,
     "capability": "Closing and in-memory simulation",
     "family": null,
-    "scenario": "Index fictional Pix service points on a support map and check neighbors at a cell boundary.",
+    "scenario": "Index fictional instant payment service points on a support map and check neighbors at a cell boundary.",
     "counterexample": "Search only the current cell and omit the nearest point.",
     "limits": "Fictional two-dimensional points and neighbors at a boundary.",
     "testFile": "patterns/134-spatial-partition/ClosingTests.cs",
     "icon": "1011010000001111000001101"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.ClosingTests.Reordering_entities_preserves_due_payments",
+    "id": "InstantPayments.Lessons.Operations.Tests.ClosingTests.Reordering_entities_preserves_due_payments",
     "slug": "update-method",
     "name": "Update Method",
     "module": 8,
@@ -1742,7 +1742,7 @@
     "icon": "0000111111011111111110110"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.ClosingTests.Financial_audit_accounts_for_every_movement_type",
+    "id": "InstantPayments.Lessons.Operations.Tests.ClosingTests.Financial_audit_accounts_for_every_movement_type",
     "slug": "visitor",
     "name": "Visitor",
     "module": 8,
@@ -1755,7 +1755,7 @@
     "icon": "0110101110111000111011111"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.TopologyTests.Client_and_egress_proxy_share_attempt_budget",
+    "id": "InstantPayments.Lessons.Operations.Tests.TopologyTests.Client_and_egress_proxy_share_attempt_budget",
     "slug": "ambassador",
     "name": "Ambassador",
     "module": 9,
@@ -1768,7 +1768,7 @@
     "icon": "1100011110001001111001000"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.TopologyTests.Cached_read_expires_and_cannot_authorize_a_second_payment",
+    "id": "InstantPayments.Lessons.Operations.Tests.TopologyTests.Cached_read_expires_and_cannot_authorize_a_second_payment",
     "slug": "caching",
     "name": "Caching",
     "module": 9,
@@ -1781,7 +1781,7 @@
     "icon": "0010001101011010110110001"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.TopologyTests.Pin_assignment_for_a_payment_across_percentage_changes",
+    "id": "InstantPayments.Lessons.Operations.Tests.TopologyTests.Pin_assignment_for_a_payment_across_percentage_changes",
     "slug": "feature-toggle",
     "name": "Feature Toggle",
     "module": 9,
@@ -1794,7 +1794,7 @@
     "icon": "0111111100101011110011010"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.TopologyTests.Outbox_can_accept_writes_during_an_isolated_broker_outage",
+    "id": "InstantPayments.Lessons.Operations.Tests.TopologyTests.Outbox_can_accept_writes_during_an_isolated_broker_outage",
     "slug": "health-check",
     "name": "Health Check",
     "module": 9,
@@ -1807,7 +1807,7 @@
     "icon": "1101101011111100110000011"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.TopologyTests.Former_leader_cannot_overwrite_the_new_cursor",
+    "id": "InstantPayments.Lessons.Operations.Tests.TopologyTests.Former_leader_cannot_overwrite_the_new_cursor",
     "slug": "leader-election",
     "name": "Leader Election",
     "module": 9,
@@ -1820,7 +1820,7 @@
     "icon": "0011011011001101101101100"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.TopologyTests.Gateway_preserves_identity_when_routing_an_initiation",
+    "id": "InstantPayments.Lessons.Operations.Tests.TopologyTests.Gateway_preserves_identity_when_routing_an_initiation",
     "slug": "microservices-api-gateway",
     "name": "Microservices API Gateway",
     "module": 9,
@@ -1833,7 +1833,7 @@
     "icon": "1001001010011110101010101"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.TopologyTests.Two_broker_deliveries_link_back_to_the_publication",
+    "id": "InstantPayments.Lessons.Operations.Tests.TopologyTests.Two_broker_deliveries_link_back_to_the_publication",
     "slug": "microservices-distributed-tracing",
     "name": "Microservices Distributed Tracing",
     "module": 9,
@@ -1846,7 +1846,7 @@
     "icon": "1110111001101111100111110"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.TopologyTests.Concurrent_payments_with_identical_times_have_separate_histories",
+    "id": "InstantPayments.Lessons.Operations.Tests.TopologyTests.Concurrent_payments_with_identical_times_have_separate_histories",
     "slug": "microservices-log-aggregation",
     "name": "Microservices Log Aggregation",
     "module": 9,
@@ -1859,7 +1859,7 @@
     "icon": "0100101001001000100100111"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.TopologyTests.Only_workers_that_renewed_their_lease_remain_discoverable",
+    "id": "InstantPayments.Lessons.Operations.Tests.TopologyTests.Only_workers_that_renewed_their_lease_remain_discoverable",
     "slug": "microservices-self-registration",
     "name": "Microservices Pattern - Self-Registration",
     "module": 9,
@@ -1872,7 +1872,7 @@
     "icon": "1010011000011001100010000"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.TopologyTests.Adapter_collision_and_missing_key_are_observable",
+    "id": "InstantPayments.Lessons.Operations.Tests.TopologyTests.Adapter_collision_and_missing_key_are_observable",
     "slug": "registry",
     "name": "Registry",
     "module": 9,
@@ -1885,7 +1885,7 @@
     "icon": "0000000111101010011111001"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.TopologyTests.Repeated_amounts_spread_across_account_partitions",
+    "id": "InstantPayments.Lessons.Operations.Tests.TopologyTests.Repeated_amounts_spread_across_account_partitions",
     "slug": "sharding",
     "name": "Sharding",
     "module": 9,
@@ -1898,7 +1898,7 @@
     "icon": "0101110110111011011100010"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.TopologyTests.Shadow_reads_detect_disagreement_without_replaying_money_movement",
+    "id": "InstantPayments.Lessons.Operations.Tests.TopologyTests.Shadow_reads_detect_disagreement_without_replaying_money_movement",
     "slug": "strangler",
     "name": "Strangler",
     "module": 9,
@@ -1911,20 +1911,20 @@
     "icon": "1011100110001100011001011"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.CompositionTests.Isolate_duplicate_input_from_an_unrelated_network_failure",
+    "id": "InstantPayments.Lessons.Operations.Tests.CompositionTests.Isolate_duplicate_input_from_an_unrelated_network_failure",
     "slug": "arrange-act-assert",
     "name": "Arrange/Act/Assert",
     "module": 10,
     "capability": "Principles and composition in C#",
     "family": null,
-    "scenario": "Name setup, injected failure, and assertion for a duplicate Pix in an xUnit fixture.",
+    "scenario": "Name setup, injected failure, and assertion for a duplicate payment in an xUnit fixture.",
     "counterexample": "Mix several transport failures and infer a single cause.",
     "limits": "Isolated in-memory case study.",
     "testFile": "patterns/149-arrange-act-assert/CompositionTests.cs",
     "icon": "0001010101011101010110100"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.CompositionTests.Monetary_rule_has_no_http_or_persistence_parameter",
+    "id": "InstantPayments.Lessons.Operations.Tests.CompositionTests.Monetary_rule_has_no_http_or_persistence_parameter",
     "slug": "clean-architecture",
     "name": "Clean Architecture",
     "module": 10,
@@ -1937,7 +1937,7 @@
     "icon": "0111000100101110010011101"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.CompositionTests.Channels_delegate_key_normalization_to_one_type",
+    "id": "InstantPayments.Lessons.Operations.Tests.CompositionTests.Channels_delegate_key_normalization_to_one_type",
     "slug": "delegation",
     "name": "Delegation",
     "module": 10,
@@ -1950,7 +1950,7 @@
     "icon": "1100110011111111010000110"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.CompositionTests.Clock_and_balance_source_are_configurable_for_replay",
+    "id": "InstantPayments.Lessons.Operations.Tests.CompositionTests.Clock_and_balance_source_are_configurable_for_replay",
     "slug": "dependency-injection",
     "name": "Dependency Injection",
     "module": 10,
@@ -1963,7 +1963,7 @@
     "icon": "0010100011011000001101111"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.CompositionTests.Scope_releases_reader_on_parse_error",
+    "id": "InstantPayments.Lessons.Operations.Tests.CompositionTests.Scope_releases_reader_on_parse_error",
     "slug": "execute-around",
     "name": "Execute Around",
     "module": 10,
@@ -1976,7 +1976,7 @@
     "icon": "1000010010101001001011000"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.CompositionTests.Both_lookup_adapters_pass_the_same_status_contract",
+    "id": "InstantPayments.Lessons.Operations.Tests.CompositionTests.Both_lookup_adapters_pass_the_same_status_contract",
     "slug": "hexagonal-architecture",
     "name": "Hexagonal Architecture",
     "module": 10,
@@ -1989,7 +1989,7 @@
     "icon": "1110000001111010001000001"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.CompositionTests.Presentation_obtains_available_balance_via_read_only_service",
+    "id": "InstantPayments.Lessons.Operations.Tests.CompositionTests.Presentation_obtains_available_balance_via_read_only_service",
     "slug": "layered-architecture",
     "name": "Layered Architecture",
     "module": 10,
@@ -2002,7 +2002,7 @@
     "icon": "0011110001001011000101010"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.CompositionTests.New_marked_message_still_requires_effect_deduplication",
+    "id": "InstantPayments.Lessons.Operations.Tests.CompositionTests.New_marked_message_still_requires_effect_deduplication",
     "slug": "marker-interface",
     "name": "Marker Interface",
     "module": 10,
@@ -2015,7 +2015,7 @@
     "icon": "1001100000011100000010011"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.CompositionTests.Modules_in_one_host_share_an_authoritative_balance_through_its_owner",
+    "id": "InstantPayments.Lessons.Operations.Tests.CompositionTests.Modules_in_one_host_share_an_authoritative_balance_through_its_owner",
     "slug": "monolithic-architecture",
     "name": "Monolithic Architecture",
     "module": 10,
@@ -2028,7 +2028,7 @@
     "icon": "1111001111101100111111100"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.CompositionTests.Two_objects_with_static_fields_leak_configuration",
+    "id": "InstantPayments.Lessons.Operations.Tests.CompositionTests.Two_objects_with_static_fields_leak_configuration",
     "slug": "monostate",
     "name": "Monostate",
     "module": 10,
@@ -2041,7 +2041,7 @@
     "icon": "0100111110111101111100101"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.CompositionTests.Clients_are_reused_per_participant_and_old_keys_evicted",
+    "id": "InstantPayments.Lessons.Operations.Tests.CompositionTests.Clients_are_reused_per_participant_and_old_keys_evicted",
     "slug": "multiton",
     "name": "Multiton",
     "module": 10,
@@ -2054,7 +2054,7 @@
     "icon": "1010101110001110111001110"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.CompositionTests.Optional_delivery_failure_is_observable_and_financial_failure_propagates",
+    "id": "InstantPayments.Lessons.Operations.Tests.CompositionTests.Optional_delivery_failure_is_observable_and_financial_failure_propagates",
     "slug": "mute-idiom",
     "name": "Mute Idiom",
     "module": 10,
@@ -2067,20 +2067,20 @@
     "icon": "0000011101011111110110111"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.CompositionTests.Two_pending_fixtures_have_independent_balances",
+    "id": "InstantPayments.Lessons.Operations.Tests.CompositionTests.Two_pending_fixtures_have_independent_balances",
     "slug": "object-mother",
     "name": "Object Mother",
     "module": 10,
     "capability": "Principles and composition in C#",
     "family": null,
-    "scenario": "Create readable fixtures for accepted, rejected, and reconciling Pix payments and verify independence.",
+    "scenario": "Create readable fixtures for accepted, rejected, and reconciling instant payments and verify independence.",
     "counterexample": "Reuse the same mutable account in parallel tests.",
     "limits": "Isolated in-memory case study.",
     "testFile": "patterns/161-object-mother/CompositionTests.cs",
     "icon": "0110001100111000110100000"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.CompositionTests.Reservation_runs_with_an_in_memory_adapter_and_domain_types",
+    "id": "InstantPayments.Lessons.Operations.Tests.CompositionTests.Reservation_runs_with_an_in_memory_adapter_and_domain_types",
     "slug": "onion-architecture",
     "name": "Onion Architecture",
     "module": 10,
@@ -2093,7 +2093,7 @@
     "icon": "1011111100001001110001001"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.CompositionTests.Cancellation_disposes_the_owned_stream",
+    "id": "InstantPayments.Lessons.Operations.Tests.CompositionTests.Cancellation_disposes_the_owned_stream",
     "slug": "resource-acquisition-is-initialization",
     "name": "Resource Acquisition Is Initialization (RAII)",
     "module": 10,
@@ -2106,7 +2106,7 @@
     "icon": "0001101011011010101110010"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.CompositionTests.One_masking_servant_formats_two_receipt_types_without_modifying_finances",
+    "id": "InstantPayments.Lessons.Operations.Tests.CompositionTests.One_masking_servant_formats_two_receipt_types_without_modifying_finances",
     "slug": "servant",
     "name": "Servant",
     "module": 10,
@@ -2119,7 +2119,7 @@
     "icon": "0111011010101011101011011"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.CompositionTests.Initiation_enforces_immutable_intent_and_lookup_has_no_money_effect",
+    "id": "InstantPayments.Lessons.Operations.Tests.CompositionTests.Initiation_enforces_immutable_intent_and_lookup_has_no_money_effect",
     "slug": "service-layer",
     "name": "Service Layer",
     "module": 10,
@@ -2132,7 +2132,7 @@
     "icon": "1101001001111100101000100"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.CompositionTests.Missing_runtime_registration_surfaces_during_resolution",
+    "id": "InstantPayments.Lessons.Operations.Tests.CompositionTests.Missing_runtime_registration_surfaces_during_resolution",
     "slug": "service-locator",
     "name": "Service Locator",
     "module": 10,
@@ -2145,7 +2145,7 @@
     "icon": "0010111001001101100101101"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.CompositionTests.Shared_codebook_is_immutable_but_process_dedup_disappears_on_restart",
+    "id": "InstantPayments.Lessons.Operations.Tests.CompositionTests.Shared_codebook_is_immutable_but_process_dedup_disappears_on_restart",
     "slug": "singleton",
     "name": "Singleton",
     "module": 10,
@@ -2158,7 +2158,7 @@
     "icon": "1000101000011110100010110"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.CompositionTests.Simulated_partner_can_emit_outcomes_without_access_to_psp_ledger",
+    "id": "InstantPayments.Lessons.Operations.Tests.CompositionTests.Simulated_partner_can_emit_outcomes_without_access_to_psp_ledger",
     "slug": "subclass-sandbox",
     "name": "Subclass Sandbox",
     "module": 10,
@@ -2171,7 +2171,7 @@
     "icon": "1110010111101111011111111"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.CompositionTests.Long_reference_chain_finishes_with_constant_call_stack_and_detects_cycle",
+    "id": "InstantPayments.Lessons.Operations.Tests.CompositionTests.Long_reference_chain_finishes_with_constant_call_stack_and_detects_cycle",
     "slug": "trampoline",
     "name": "Trampoline",
     "module": 10,
@@ -2184,7 +2184,7 @@
     "icon": "0100000111001000011101000"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.CompositionTests.Reader_and_exporter_share_one_source_of_receipt_status",
+    "id": "InstantPayments.Lessons.Operations.Tests.CompositionTests.Reader_and_exporter_share_one_source_of_receipt_status",
     "slug": "twin",
     "name": "Twin",
     "module": 10,
@@ -2197,7 +2197,7 @@
     "icon": "1001110110011001011010001"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.PortalTests.Payer_and_operator_share_the_same_authoritative_payment_status",
+    "id": "InstantPayments.Lessons.Operations.Tests.PortalTests.Payer_and_operator_share_the_same_authoritative_payment_status",
     "slug": "backends-for-frontends",
     "name": "Backends For Frontends",
     "module": 11,
@@ -2210,20 +2210,20 @@
     "icon": "1111100101101010010111010"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.PortalTests.Double_click_keeps_intent_until_confirmation",
+    "id": "InstantPayments.Lessons.Operations.Tests.PortalTests.Double_click_keeps_intent_until_confirmation",
     "slug": "bloc",
     "name": "Bloc",
     "module": 11,
     "capability": "Payer and reconciliation portal",
     "family": null,
-    "scenario": "Reduce Pix screen events to editing, submission, and tracking states with a reproducible sequence.",
+    "scenario": "Reduce payment screen events to editing, submission, and tracking states with a reproducible sequence.",
     "counterexample": "Let a repeated click regenerate the in-flight intent.",
     "limits": "In-memory presentation component. No browser E2E.",
     "testFile": "patterns/172-bloc/PortalTests.cs",
     "icon": "0101010100111011010100011"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.PortalTests.Browser_draft_must_be_revalidated_against_server_balance",
+    "id": "InstantPayments.Lessons.Operations.Tests.PortalTests.Browser_draft_must_be_revalidated_against_server_balance",
     "slug": "client-session",
     "name": "Client Session",
     "module": 11,
@@ -2236,7 +2236,7 @@
     "icon": "1011000100001100010001100"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.PortalTests.Receipt_survives_timeline_failure_as_a_distinct_section",
+    "id": "InstantPayments.Lessons.Operations.Tests.PortalTests.Receipt_survives_timeline_failure_as_a_distinct_section",
     "slug": "composite-view",
     "name": "Composite View",
     "module": 11,
@@ -2249,7 +2249,7 @@
     "icon": "0000110011011101001110101"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.PortalTests.Logged_actions_replay_the_same_state_after_late_arrival",
+    "id": "InstantPayments.Lessons.Operations.Tests.PortalTests.Logged_actions_replay_the_same_state_after_late_arrival",
     "slug": "flux",
     "name": "Flux",
     "module": 11,
@@ -2262,7 +2262,7 @@
     "icon": "0110100010101110001011110"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.PortalTests.Unmapped_routes_are_explicit_and_domain_rules_are_delegated",
+    "id": "InstantPayments.Lessons.Operations.Tests.PortalTests.Unmapped_routes_are_explicit_and_domain_rules_are_delegated",
     "slug": "front-controller",
     "name": "Front Controller",
     "module": 11,
@@ -2275,7 +2275,7 @@
     "icon": "1100010001111111001000111"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.PortalTests.Log_receives_redacted_data_even_when_handler_fails",
+    "id": "InstantPayments.Lessons.Operations.Tests.PortalTests.Log_receives_redacted_data_even_when_handler_fails",
     "slug": "intercepting-filter",
     "name": "Intercepting Filter",
     "module": 11,
@@ -2288,7 +2288,7 @@
     "icon": "0010000001011000000110000"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.PortalTests.Aggregating_a_failed_notice_does_not_reclassify_the_payment",
+    "id": "InstantPayments.Lessons.Operations.Tests.PortalTests.Aggregating_a_failed_notice_does_not_reclassify_the_payment",
     "slug": "microservices-aggregrator",
     "name": "Microservices Aggregator",
     "module": 11,
@@ -2301,7 +2301,7 @@
     "icon": "0111110000101001000011001"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.PortalTests.Independent_portal_modules_mount_when_neighbour_is_unavailable",
+    "id": "InstantPayments.Lessons.Operations.Tests.PortalTests.Independent_portal_modules_mount_when_neighbour_is_unavailable",
     "slug": "microservices-client-side-ui-composition",
     "name": "Microservices Client-Side UI Composition",
     "module": 11,
@@ -2314,7 +2314,7 @@
     "icon": "1101011111111010000000010"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.PortalTests.Both_receipt_formats_preserve_controller_model_status",
+    "id": "InstantPayments.Lessons.Operations.Tests.PortalTests.Both_receipt_formats_preserve_controller_model_status",
     "slug": "model-view-controller",
     "name": "Model-View-Controller (MVC)",
     "module": 11,
@@ -2327,7 +2327,7 @@
     "icon": "0011001111001010111101011"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.PortalTests.Older_reload_cannot_replace_newer_confirmation",
+    "id": "InstantPayments.Lessons.Operations.Tests.PortalTests.Older_reload_cannot_replace_newer_confirmation",
     "slug": "model-view-intent",
     "name": "Model-View-Intent (MVI)",
     "module": 11,
@@ -2340,7 +2340,7 @@
     "icon": "1000111110011011111010100"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.PortalTests.Presenter_handles_missing_data_without_a_browser",
+    "id": "InstantPayments.Lessons.Operations.Tests.PortalTests.Presenter_handles_missing_data_without_a_browser",
     "slug": "model-view-presenter",
     "name": "Model-View-Presenter (MVP)",
     "module": 11,
@@ -2353,20 +2353,20 @@
     "icon": "1110101101101100110111101"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.PortalTests.Binding_updates_disabled_state_while_server_revalidates_amount",
+    "id": "InstantPayments.Lessons.Operations.Tests.PortalTests.Binding_updates_disabled_state_while_server_revalidates_amount",
     "slug": "model-view-viewmodel",
     "name": "Model-View-ViewModel",
     "module": 11,
     "capability": "Payer and reconciliation portal",
     "family": null,
-    "scenario": "Test binding and action enablement for the draft and settled Pix.",
+    "scenario": "Test binding and action enablement for the draft and settled payment.",
     "counterexample": "Use only a button's state as the authorization rule.",
     "limits": "In-memory presentation component. No browser E2E.",
     "testFile": "patterns/183-model-view-viewmodel/PortalTests.cs",
     "icon": "0100011100111101110100110"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.PortalTests.Only_explicit_operator_actions_appear_on_administrative_screen",
+    "id": "InstantPayments.Lessons.Operations.Tests.PortalTests.Only_explicit_operator_actions_appear_on_administrative_screen",
     "slug": "naked-objects",
     "name": "Naked Objects",
     "module": 11,
@@ -2379,7 +2379,7 @@
     "icon": "1010001100001110110001111"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.PortalTests.Divergence_page_validates_identity_before_delegating",
+    "id": "InstantPayments.Lessons.Operations.Tests.PortalTests.Divergence_page_validates_identity_before_delegating",
     "slug": "page-controller",
     "name": "Page Controller",
     "module": 11,
@@ -2392,20 +2392,20 @@
     "icon": "1111111011011111101111000"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.PortalTests.Semantic_submit_and_read_work_after_selector_rename",
+    "id": "InstantPayments.Lessons.Operations.Tests.PortalTests.Semantic_submit_and_read_work_after_selector_rename",
     "slug": "page-object",
     "name": "Page Object",
     "module": 11,
     "capability": "Payer and reconciliation portal",
     "family": null,
-    "scenario": "Model Pix initiation and receipt lookup actions in a Page Object and change internal selectors.",
+    "scenario": "Model payment initiation and receipt lookup actions in a Page Object and change internal selectors.",
     "counterexample": "Put financial assertions in a helper that always passes.",
     "limits": "Controlled in-memory driver proves the selector abstraction.",
     "testFile": "patterns/186-page-object/PortalTests.cs",
     "icon": "0101101010111000101100001"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.PortalTests.Unrequested_document_is_never_loaded_and_identity_is_mandatory",
+    "id": "InstantPayments.Lessons.Operations.Tests.PortalTests.Unrequested_document_is_never_loaded_and_identity_is_mandatory",
     "slug": "partial-response",
     "name": "Partial Response",
     "module": 11,
@@ -2418,7 +2418,7 @@
     "icon": "1011011010001001101001010"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.PortalTests.Local_acceptance_and_confirmation_have_different_customer_text",
+    "id": "InstantPayments.Lessons.Operations.Tests.PortalTests.Local_acceptance_and_confirmation_have_different_customer_text",
     "slug": "presentation-model",
     "name": "Presentation Model",
     "module": 11,
@@ -2431,20 +2431,20 @@
     "icon": "0001001001011010100110011"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.PortalTests.Resuming_same_intent_on_two_devices_preserves_single_submission",
+    "id": "InstantPayments.Lessons.Operations.Tests.PortalTests.Resuming_same_intent_on_two_devices_preserves_single_submission",
     "slug": "server-session",
     "name": "Server Session",
     "module": 11,
     "capability": "Payer and reconciliation portal",
     "family": null,
-    "scenario": "Recover the draft by session and initiate the same Pix on two devices with the same logical key.",
+    "scenario": "Recover the draft by session and initiate the same payment on two devices with the same logical key.",
     "counterexample": "Use the session ID as the payment identity.",
     "limits": "In-memory presentation component. No browser E2E.",
     "testFile": "patterns/189-server-session/PortalTests.cs",
     "icon": "0110111000101011100011100"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.PortalTests.Rendering_again_cannot_reissue_payment",
+    "id": "InstantPayments.Lessons.Operations.Tests.PortalTests.Rendering_again_cannot_reissue_payment",
     "slug": "service-to-worker",
     "name": "Service to Worker",
     "module": 11,
@@ -2457,7 +2457,7 @@
     "icon": "1100100111111100100000101"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.PortalTests.Support_read_returns_a_detached_bundle_to_the_operator",
+    "id": "InstantPayments.Lessons.Operations.Tests.PortalTests.Support_read_returns_a_detached_bundle_to_the_operator",
     "slug": "session-facade",
     "name": "Session Facade",
     "module": 11,
@@ -2470,7 +2470,7 @@
     "icon": "0010010111001101011101110"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.PortalTests.Receipt_template_handles_brazilian_cents_without_reading_rendered_money",
+    "id": "InstantPayments.Lessons.Operations.Tests.PortalTests.Receipt_template_handles_brazilian_cents_without_reading_rendered_money",
     "slug": "templateview",
     "name": "Template View",
     "module": 11,
@@ -2483,7 +2483,7 @@
     "icon": "1000000110011110011010111"
   },
   {
-    "id": "Pix.Lessons.Operations.Tests.PortalTests.Formatting_changes_neither_instant_nor_financial_state",
+    "id": "InstantPayments.Lessons.Operations.Tests.PortalTests.Formatting_changes_neither_instant_nor_financial_state",
     "slug": "view-helper",
     "name": "View Helper",
     "module": 11,

@@ -1,7 +1,7 @@
-namespace Pix.Lessons.Operations.Composition;
+namespace InstantPayments.Lessons.Operations.Composition;
 
-public readonly record struct PixKey
+public readonly record struct InstantPaymentKey
 {
     public string Value { get; }
-    public PixKey(string text) => Value = text.Trim().ToLowerInvariant();
+    public InstantPaymentKey(string text) => Value = text.Trim().ToLowerInvariant();
 }

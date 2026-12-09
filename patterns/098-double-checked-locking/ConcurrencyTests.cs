@@ -1,6 +1,6 @@
-using Pix.Lessons.Operations.Concurrency;
+using InstantPayments.Lessons.Operations.Concurrency;
 
-namespace Pix.Lessons.Operations.Tests;
+namespace InstantPayments.Lessons.Operations.Tests;
 
 public class ConcurrencyTests
 {

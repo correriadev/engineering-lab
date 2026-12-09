@@ -7,7 +7,7 @@ export const questions = [
   {
     id: 'transactional-outbox',
     title: 'Recover an instruction after a crash',
-    problem: 'The PSP must never publish an instruction for a payment whose database transaction rolls back. After a Pix payment commits, the process can exit before publishing its settlement instruction. After restart, a worker must find the instruction for every committed payment.',
+    problem: 'A payment service provider must never publish an instruction for a payment whose database transaction rolls back. After an instant payment commits, the process can exit before publishing its settlement instruction. After restart, a worker must find the instruction for every committed payment.',
     pattern: 'Transactional Outbox',
     slug: 'transactional-outbox',
     bestChoiceId: 'commit-payment-and-pending-message',

@@ -1,8 +1,8 @@
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
-using Pix.Lessons.Core.Initiation;
+using InstantPayments.Lessons.Core.Initiation;
 
-namespace Pix.Lessons.Core.Tests;
+namespace InstantPayments.Lessons.Core.Tests;
 
 // Compile a miniature external consumer so the exercise verifies the public API as seen by C#.
 internal static class ConsumerCompiler
@@ -20,7 +20,7 @@ internal static class ConsumerCompiler
     public static IReadOnlyList<string> Errors(string expression)
     {
         var source = $$"""
-            using Pix.Lessons.Core.Initiation;
+            using InstantPayments.Lessons.Core.Initiation;
             public static class Consumer
             {
                 public static object Exercise() => {{expression}};

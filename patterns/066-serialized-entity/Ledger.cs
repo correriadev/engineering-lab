@@ -1,7 +1,7 @@
 using System.Text.Json;
 using Microsoft.Data.Sqlite;
 
-namespace Pix.Lessons.Core.Persistence;
+namespace InstantPayments.Lessons.Core.Persistence;
 
 public sealed class LedgerConnection : IDisposable
 {

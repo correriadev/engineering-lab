@@ -1,4 +1,4 @@
-namespace Pix.Lessons.Operations.Closing;
+namespace InstantPayments.Lessons.Operations.Closing;
 
 public sealed record SimPayment(int Id, int Due, bool Settled)
 {

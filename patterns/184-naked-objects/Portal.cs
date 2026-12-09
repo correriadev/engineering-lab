@@ -1,6 +1,6 @@
 using System.Reflection;
 
-namespace Pix.Lessons.Operations.Portal;
+namespace InstantPayments.Lessons.Operations.Portal;
 
 [AttributeUsage(AttributeTargets.Method)] public sealed class OperatorActionAttribute : Attribute { }
 public static class OperatorActions

@@ -1,4 +1,4 @@
-namespace Pix.Lessons.Operations.Concurrency;
+namespace InstantPayments.Lessons.Operations.Concurrency;
 public sealed class Partitions(IEnumerable<int> ids)
 {
     private readonly Queue<int> pending = new(ids);

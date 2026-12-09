@@ -1,14 +1,14 @@
 using Microsoft.Data.Sqlite;
-using Pix.Lessons.Core.Persistence;
+using InstantPayments.Lessons.Core.Persistence;
 
-namespace Pix.Lessons.Core.Tests;
+namespace InstantPayments.Lessons.Core.Tests;
 
 public sealed class PersistenceTests : IDisposable
 {
-    private readonly string directory = Directory.CreateTempSubdirectory("pix-ledger-").FullName;
+    private readonly string directory = Directory.CreateTempSubdirectory("instant-payment-ledger-").FullName;
     private readonly DaoFactory factory;
     private readonly LedgerConnection db;
-    private readonly Entry pix = new("P1", "B", 8099, 1);
+    private readonly Entry samplePayment = new("P1", "B", 8099, 1);
     public PersistenceTests()
     {
         factory = new(Path.Combine(directory, "ledger.db"));
@@ -21,9 +21,9 @@ public sealed class PersistenceTests : IDisposable
     {
         var separate = new DaoFactory(Path.Combine(directory, "unrelated.db"));
         using var other = separate.Open();
-        factory.For(db).SaveHold(pix);
+        factory.For(db).SaveHold(samplePayment);
         Assert.Equal(1, db.Scalar("SELECT count(*) FROM outbox"));
-        new PaymentDao(other).Add(pix with { Id = "P2" });
+        new PaymentDao(other).Add(samplePayment with { Id = "P2" });
         Assert.Throws<SqliteException>(() => db.Execute("INSERT INTO holds VALUES('P2',8099)"));
         Assert.Equal(1, other.Scalar("SELECT count(*) FROM payments"));
     }

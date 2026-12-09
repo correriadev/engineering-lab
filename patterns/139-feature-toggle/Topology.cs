@@ -1,7 +1,7 @@
 using System.Security.Cryptography;
 using System.Text;
 
-namespace Pix.Lessons.Operations.Topology;
+namespace InstantPayments.Lessons.Operations.Topology;
 public static class Rollout
 {
     public static bool ForPayment(string id, int percent) =>

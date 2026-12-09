@@ -1,6 +1,6 @@
-using Policy = Pix.Lessons.Core.Policies.Policies;
+using Policy = InstantPayments.Lessons.Core.Policies.Policies;
 
-namespace Pix.Lessons.Core.Tests;
+namespace InstantPayments.Lessons.Core.Tests;
 
 public class PolicyTests
 {

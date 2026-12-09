@@ -28,7 +28,7 @@ flowchart LR
 
 ## In this project
 
-The dispatcher returns a 404 for an unknown path and sends the registered Pix route to its handler exactly once.
+The dispatcher returns a 404 for an unknown path and sends requests for `/instant-payments` to its handler exactly once.
 
 **Counterexample.** A catch-all route returning success hides an unsupported path from callers.
 

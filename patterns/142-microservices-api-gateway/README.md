@@ -6,7 +6,7 @@ An API gateway gives clients one boundary for calls to downstream services. It o
 
 ## Use case
 
-Use it to map a public Pix initiation route onto the payment handler without changing the body or idempotency key.
+Use it to route payment initiation requests from `/instant-payments` to `/payments` with their original body and idempotency key.
 
 ## How it works
 

@@ -1,4 +1,4 @@
-namespace Pix.Lessons.Operations.Capacity;
+namespace InstantPayments.Lessons.Operations.Capacity;
 
 public sealed class PerClientWindow(int limit, long width)
 {

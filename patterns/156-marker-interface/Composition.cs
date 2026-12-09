@@ -1,4 +1,4 @@
-namespace Pix.Lessons.Operations.Composition;
+namespace InstantPayments.Lessons.Operations.Composition;
 
 public interface IRedrivable { Guid EventId { get; } }
 public sealed record Confirm(Guid EventId) : IRedrivable;

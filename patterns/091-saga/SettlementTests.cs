@@ -1,6 +1,6 @@
-using Pix.Lessons.Core.Policies;
+using InstantPayments.Lessons.Core.Policies;
 
-namespace Pix.Lessons.Core.Tests;
+namespace InstantPayments.Lessons.Core.Tests;
 
 public sealed class SettlementTests
 {

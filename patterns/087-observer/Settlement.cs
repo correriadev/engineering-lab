@@ -1,4 +1,4 @@
-namespace Pix.Lessons.Core.Settlement;
+namespace InstantPayments.Lessons.Core.Settlement;
 
 public enum Phase { Accepted, Pending, Settled, Rejected }
 public sealed record Change(string EventId, string PaymentId, Phase Phase, long Cents);

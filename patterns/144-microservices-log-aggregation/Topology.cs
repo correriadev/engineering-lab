@@ -1,4 +1,4 @@
-namespace Pix.Lessons.Operations.Topology;
+namespace InstantPayments.Lessons.Operations.Topology;
 public sealed record ServiceLog(string Payment, int Step, string Service, long Tick);
 public static class TraceLogs
 {

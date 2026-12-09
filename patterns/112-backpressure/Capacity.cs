@@ -1,6 +1,6 @@
 using System.Threading.Channels;
 
-namespace Pix.Lessons.Operations.Capacity;
+namespace InstantPayments.Lessons.Operations.Capacity;
 
 public sealed class ReceiptBacklog(int capacity)
 {

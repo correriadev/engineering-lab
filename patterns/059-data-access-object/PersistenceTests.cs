@@ -1,13 +1,13 @@
-using Pix.Lessons.Core.Persistence;
+using InstantPayments.Lessons.Core.Persistence;
 
-namespace Pix.Lessons.Core.Tests;
+namespace InstantPayments.Lessons.Core.Tests;
 
 public sealed class PersistenceTests : IDisposable
 {
-    private readonly string directory = Directory.CreateTempSubdirectory("pix-ledger-").FullName;
+    private readonly string directory = Directory.CreateTempSubdirectory("instant-payment-ledger-").FullName;
     private readonly DaoFactory factory;
     private readonly LedgerConnection db;
-    private readonly Entry pix = new("P1", "B", 8099, 1);
+    private readonly Entry samplePayment = new("P1", "B", 8099, 1);
     public PersistenceTests()
     {
         factory = new(Path.Combine(directory, "ledger.db"));
@@ -19,9 +19,9 @@ public sealed class PersistenceTests : IDisposable
     public void DaoLimitsReadScopeWithoutAuthorizingMoney()
     {
         var dao = new PaymentDao(db);
-        dao.Add(pix);
-        dao.Add(pix with { Id = "P2", Party = "C" });
-        Assert.Equal(pix, Assert.Single(dao.ByParty("B", 1)));
+        dao.Add(samplePayment);
+        dao.Add(samplePayment with { Id = "P2", Party = "C" });
+        Assert.Equal(samplePayment, Assert.Single(dao.ByParty("B", 1)));
         Assert.Throws<ArgumentOutOfRangeException>(() => dao.ByParty("B", -1));
         // A DAO deciding business based on record existence misclassifies an unconfirmed payment.
         Assert.True(dao.ByParty("B", 10).Any());

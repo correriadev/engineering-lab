@@ -128,15 +128,15 @@ export const lessons = {
     experiments: [tracedExperiment({
       id: "business-delegate",
       title: "Business delegate",
-      action: "Update one Pix destination from B to C and resolve it in the app and portal.",
+      action: "Update the destination for a payment key from B to C and resolve it in the app and portal.",
       initial: {
         state: {
           type: "DestinationDirectory",
-          key: "pix@lab",
+          key: "payee@lab",
           destination: "B",
           channels: ["app", "portal"]
         },
-        result: "Both channels are ready to resolve pix@lab."
+        result: "Both channels are ready to resolve payee@lab."
       },
       branches: {
         counterexample: {
@@ -145,7 +145,7 @@ export const lessons = {
               moves: [
                 ["Directory B", "Copy once", "Portal cache"]
               ],
-              result: "The app and portal begin from pix@lab mapped to B; the portal has a copied directory."
+              result: "The app and portal begin from payee@lab mapped to B; the portal has a copied directory."
             },
             {
               moves: [
@@ -157,7 +157,7 @@ export const lessons = {
           ],
           state: {
             type: "ChannelDestinations",
-            key: "pix@lab",
+            key: "payee@lab",
             app: "C",
             portal: "B"
           }
@@ -181,7 +181,7 @@ export const lessons = {
           ],
           state: {
             type: "ChannelDestinations",
-            key: "pix@lab",
+            key: "payee@lab",
             app: "C",
             portal: "C"
           }

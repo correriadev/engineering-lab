@@ -1,4 +1,4 @@
-namespace Pix.Lessons.Operations.Concurrency;
+namespace InstantPayments.Lessons.Operations.Concurrency;
 public static class ParallelClose
 {
     public static async Task<long> Total(string[] lines, int chunkSize) =>

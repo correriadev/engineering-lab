@@ -236,8 +236,8 @@ const entries = [
     title: 'Dispatch known and unknown portal routes explicitly',
     action: 'Request the known payment route and an unknown route.',
     initial: {
-      state: {type: 'PortalRoutes', registered: ['/pix'], knownPaymentId: 'p', queryCount: 0},
-      result: 'Synthetic fixture: /pix is registered for payment p and /other is not mapped.'
+      state: {type: 'PortalRoutes', registered: ['/instant-payments'], knownPaymentId: 'p', queryCount: 0},
+      result: 'Synthetic fixture: /instant-payments is registered for payment p and /other is not mapped.'
     },
     branches: {
       counterexample: {
@@ -246,7 +246,7 @@ const entries = [
             moves: [
               ["Known path", "Route to payment", "Catch-all controller"]
             ],
-            result: 'The known /pix request reaches payment p.'
+            result: 'The known /instant-payments request reaches payment p.'
           },
           {
             moves: [
@@ -264,7 +264,7 @@ const entries = [
               ["Known path", "Dispatch registered route once", "Front controller"],
               ["Front controller", "Call payment handler", "Payment query"]
             ],
-            result: 'The registered /pix route queries payment p once and returns 200.'
+            result: 'The registered /instant-payments route queries payment p once and returns 200.'
           },
           {
             moves: [

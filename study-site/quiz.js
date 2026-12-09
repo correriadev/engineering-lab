@@ -1,6 +1,6 @@
-import {lessonHref} from './catalogue.js';
+import {lessonHref} from './catalogue.js?v=2';
 import {advanceRound, checkAnswer, choiceMarkers, createRound, getRoundResults} from './quiz-round.js';
-import {loadRound, saveRound} from './quiz-session.js';
+import {loadRound, saveRound} from './quiz-session.js?v=7';
 
 const round = document.querySelector('#quiz-round');
 const unavailable = document.querySelector('#quiz-unavailable');
@@ -159,7 +159,7 @@ restart.addEventListener('click', () => {
 
 async function startQuiz() {
   try {
-    const bank = await import('./quiz-questions.js');
+    const bank = await import('./quiz-questions.js?v=7');
     if (!bank.isValidQuestionBank(bank)) throw new Error('Question bank is invalid');
     questions = bank.questions;
     roundSize = bank.roundSize;

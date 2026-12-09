@@ -88,14 +88,14 @@ function savedEnvelope(bank, round, overrides = {}) {
 
 test('session restores committed choices in answering, feedback, and completed rounds', async () => {
   const {session, round, bank} = await loadQuizModules();
-  const portalIntentBytes = ' { "signature" : "pix-payment", "key" : "pending-key" } ';
+  const portalIntentBytes = ' { "signature" : "payment-request", "key" : "pending-key" } ';
   const cases = [
     ['answering', stateAfterAnswers(round, bank, 2)],
     ['feedback', stateAfterAnswers(round, bank, 3, {holdLast: true})],
     ['summary', stateAfterAnswers(round, bank, 5)]
   ];
 
-  assert.equal(session.quizSessionKey, 'pix-pattern-quiz:v1');
+  assert.equal(session.quizSessionKey, 'instant-payment-pattern-quiz:v1');
   for (const [phase, state] of cases) {
     assert.equal(state.phase, phase, `test data must be a real ${phase} round`);
     assertDrawIsValid(state, bank);
@@ -112,6 +112,21 @@ test('session restores committed choices in answering, feedback, and completed r
     assert.deepEqual(storage.accessedKeys, [session.quizSessionKey, session.quizSessionKey]);
     assert.equal(storage.values.get('pix-open-intent'), portalIntentBytes, 'quiz persistence must preserve the portal intent bytes');
   }
+});
+
+test('an in-progress round from the previous release is restored and saved under the instant payment key', async () => {
+  const {session, round, bank} = await loadQuizModules();
+  const previousKey = 'pix-pattern-quiz:v1';
+  const answering = stateAfterAnswers(round, bank, 2);
+  const feedback = stateAfterAnswers(round, bank, 3, {holdLast: true});
+  const previousEnvelope = savedEnvelope(bank, answering);
+  const storage = memoryStorage({[previousKey]: previousEnvelope});
+
+  assert.deepEqual(session.loadRound(bank, storage.getStorage), answering);
+  assert.equal(session.saveRound(feedback, bank.bankRevision, storage.getStorage), true);
+  assert.equal(storage.values.get(session.quizSessionKey), savedEnvelope(bank, feedback));
+  assert.equal(storage.values.get(previousKey), previousEnvelope);
+  assert.deepEqual(session.loadRound(bank, storage.getStorage), feedback);
 });
 
 test('missing or invalid saved data returns null and starts a clean round', async () => {
@@ -177,7 +192,7 @@ test('saving a fresh round replaces the completed round for restart', async () =
   const {session, round, bank} = await loadQuizModules();
   const completed = stateAfterAnswers(round, bank, 5, {random: () => 0});
   const restarted = round.createRound(bank.questions, bank.roundSize, () => 0.999);
-  const portalIntentBytes = '{"signature":"legacy-pix-intent","key":"keep-me"}';
+  const portalIntentBytes = '{"signature":"pending-payment","key":"keep-me"}';
   const storage = memoryStorage({'pix-open-intent': portalIntentBytes});
 
   assert.equal(completed.phase, 'summary');

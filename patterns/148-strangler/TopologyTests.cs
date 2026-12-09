@@ -1,6 +1,6 @@
-using Pix.Lessons.Operations.Topology;
+using InstantPayments.Lessons.Operations.Topology;
 
-namespace Pix.Lessons.Operations.Tests;
+namespace InstantPayments.Lessons.Operations.Tests;
 
 public class TopologyTests
 {

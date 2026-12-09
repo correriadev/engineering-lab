@@ -52,17 +52,17 @@ export const lessons = {
     experiments: [tracedExperiment({
       id: 'abstract-factory',
       title: 'Abstract factory',
-      action: 'Submit the same Pix key with matching and mismatched validator and initiator families.',
+      action: 'Submit the same instant payment key with matching and mismatched validator and initiator families.',
       initial: {
-        state: {type: 'PixKey', value: 'a@lab'},
-        result: 'The same Pix key is ready for both route families.'
+        state: {type: 'InstantPaymentKey', value: 'a@lab'},
+        result: 'The same instant payment key is ready for both route families.'
       },
       branches: {
         counterexample: {
           steps: [
             {
               moves: [
-                ["Pix key", "Accept a@lab", "Key validator"]
+                ["Payment key", "Accept a@lab", "Key validator"]
               ],
               result: 'The key family accepts a@lab.'
             },

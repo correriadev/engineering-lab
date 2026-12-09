@@ -1,4 +1,4 @@
-namespace Pix.Lessons.Operations.Closing;
+namespace InstantPayments.Lessons.Operations.Closing;
 
 public sealed record Point(string Name, int X, int Y);
 public sealed class SupportMap(IEnumerable<Point> points, int cellSize)

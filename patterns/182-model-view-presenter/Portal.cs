@@ -1,4 +1,4 @@
-namespace Pix.Lessons.Operations.Portal;
+namespace InstantPayments.Lessons.Operations.Portal;
 
 public sealed record PaymentView(string Id, string Status, long Cents, int Version);
 public interface IReconciliationView { void Show(string text); }
