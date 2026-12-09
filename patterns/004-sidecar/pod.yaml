@@ -1,0 +1,33 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: sidecar-example
+spec:
+  initContainers:
+    - name: collector
+      image: python:3.12-alpine
+      restartPolicy: Always
+      command: ["python", "/example/collector.py", "/shared"]
+      volumeMounts:
+        - name: data
+          mountPath: /shared
+          readOnly: true
+        - name: scripts
+          mountPath: /example
+          readOnly: true
+  containers:
+    - name: workload
+      image: python:3.12-alpine
+      command: ["python", "/example/workload.py", "/shared"]
+      volumeMounts:
+        - name: data
+          mountPath: /shared
+        - name: scripts
+          mountPath: /example
+          readOnly: true
+  volumes:
+    - name: data
+      emptyDir: {}
+    - name: scripts
+      configMap:
+        name: sidecar-scripts

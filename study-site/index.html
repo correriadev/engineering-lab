@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Pattern field guide · Engineering Lab</title>
+  <link rel="stylesheet" href="./patterns.css?v=5">
+  <script type="module" src="./catalogue-page.js?v=3"></script>
+</head>
+<body class="catalogue-page">
+  <header class="site-header">
+    <a class="wordmark" href="./index.html?v=4" aria-label="Engineering Lab pattern field guide home">
+      <span class="wordmark-mark" aria-hidden="true">⌘</span>
+      <span>Engineering Lab · Pattern guide</span>
+    </a>
+    <nav class="site-links" aria-label="Guide">
+      <a class="header-link" href="./pattern.html?lesson=observer&amp;v=3">Observer demo</a>
+      <a class="header-link" href="./sidecar.html">Sidecar lab</a>
+      <a class="header-link" href="./quiz.html?v=6">Quiz</a>
+    </nav>
+  </header>
+  <main class="page-shell">
+    <section class="catalogue-intro" aria-labelledby="page-title">
+      <p class="eyebrow">Pix lab</p>
+      <h1 id="page-title">Payment system patterns</h1>
+      <p class="lede">Run the same Pix scenario through two designs and compare their outcomes.</p>
+    </section>
+    <section class="catalogue-tools" aria-label="Find a pattern">
+      <label class="search-field" for="pattern-search">
+        <span>Search pattern names</span>
+        <input id="pattern-search" type="search" autocomplete="off" placeholder="Try “Observer” or “Factory”">
+      </label>
+      <label class="select-field" for="module-filter">
+        <span>Capability</span>
+        <select id="module-filter">
+          <option value="">All 11 capabilities</option>
+        </select>
+      </label>
+      <label class="select-field" for="family-filter">
+        <span>Pattern family</span>
+        <select id="family-filter">
+          <option value="">All families</option>
+          <option value="creational">Creational</option>
+          <option value="structural">Structural</option>
+          <option value="behavioral">Behavioral</option>
+        </select>
+      </label>
+      <button id="clear-filters" class="secondary-button clear-filters" type="button">Clear filters</button>
+      <p class="catalogue-count" id="result-count" role="status" aria-live="polite">Loading catalogue…</p>
+    </section>
+    <div id="catalogue-content" class="capability-list" aria-busy="true">
+      <p class="loading-note">Loading the pattern catalogue…</p>
+    </div>
+    <noscript><p class="notice notice-error">This field guide needs JavaScript to load and filter its catalogue.</p></noscript>
+  </main>
+  <footer class="site-footer page-shell">
+    <span>Engineering Lab · Synthetic examples for study</span>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,81 @@
+name: Engineering Lab
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  patterns:
+    name: Standalone patterns
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '10.0.x'
+      - name: Run examples outside the checkout
+        shell: bash
+        run: |
+          for project in patterns/[0-9][0-9][0-9]-*/; do
+            (
+              scratch=$(mktemp -d)
+              trap 'rm -rf -- "$scratch"' EXIT
+              cp -R "${project%/}" "$scratch/project"
+              cd "$scratch/project"
+              echo "Checking $project"
+              if [[ -f Pattern.csproj ]]; then
+                dotnet test --nologo
+              else
+                python3 -m unittest -v
+              fi
+            )
+          done
+
+  study-site:
+    name: Study site
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+      - name: Check published lessons and quiz
+        working-directory: study-site
+        run: node --test tests/test_pattern_*.mjs
+      - name: Prepare Pages files
+        if: github.ref == 'refs/heads/main'
+        run: |
+          site="$RUNNER_TEMP/study-site"
+          mkdir -p "$site/data"
+          cp study-site/*.html study-site/*.css study-site/*.js "$site/"
+          cp study-site/data/catalogue.json "$site/data/"
+          cp -R study-site/lessons "$site/"
+      - name: Upload Pages artifact
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: ${{ runner.temp }}/study-site
+
+  deploy-pages:
+    name: Deploy study site to GitHub Pages
+    if: github.ref == 'refs/heads/main'
+    needs: [patterns, study-site]
+    runs-on: ubuntu-24.04
+    concurrency: github-pages
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy Pages artifact
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

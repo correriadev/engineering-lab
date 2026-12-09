@@ -1,5 +1,5 @@
 {
-  "name": "Pix · trunk integration",
+  "name": "Engineering Lab",
   "target": "branch",
   "enforcement": "active",
   "conditions": {
@@ -26,10 +26,10 @@
       "parameters": {
         "required_status_checks": [
           {
-            "context": "Pix · build, tests and contracts"
+            "context": "Standalone patterns"
           },
           {
-            "context": "Pix · release contract"
+            "context": "Study site"
           }
         ],
         "strict_required_status_checks_policy": true
