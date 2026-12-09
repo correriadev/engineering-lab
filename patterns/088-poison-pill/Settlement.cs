@@ -1,4 +1,4 @@
-namespace Pix.Lessons.Core.Settlement;
+namespace InstantPayments.Lessons.Core.Settlement;
 
 public abstract record ExportItem
 {

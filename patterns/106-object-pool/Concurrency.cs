@@ -1,6 +1,6 @@
 using System.Collections.Concurrent;
 
-namespace Pix.Lessons.Operations.Concurrency;
+namespace InstantPayments.Lessons.Operations.Concurrency;
 public sealed class ExportBuffers
 {
     private readonly ConcurrentBag<byte[]> pool = new();

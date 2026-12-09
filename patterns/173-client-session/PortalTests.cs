@@ -1,7 +1,7 @@
 using System.Text.Json;
-using Pix.Lessons.Operations.Portal;
+using InstantPayments.Lessons.Operations.Portal;
 
-namespace Pix.Lessons.Operations.Tests;
+namespace InstantPayments.Lessons.Operations.Tests;
 
 public class PortalTests
 {

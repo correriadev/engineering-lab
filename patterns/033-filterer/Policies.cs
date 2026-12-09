@@ -1,4 +1,4 @@
-namespace Pix.Lessons.Core.Policies;
+namespace InstantPayments.Lessons.Core.Policies;
 public sealed record Divergence(string Participant, DateOnly Date, string Id);
 
 public sealed record Divergences(IReadOnlyList<Divergence> Rows)

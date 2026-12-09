@@ -6,7 +6,7 @@ A business delegate gives a client a local interface for a business service. It 
 
 ## Use case
 
-Use it when a payer app and a reconciliation portal both look up the latest destination for a Pix key.
+Use it when a payer app and a reconciliation portal both look up the latest destination for an instant payment key.
 
 ## How it works
 

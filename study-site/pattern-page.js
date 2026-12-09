@@ -1,4 +1,4 @@
-import {readCatalogue, resolveLesson} from './catalogue.js';
+import {readCatalogue, resolveLesson} from './catalogue.js?v=2';
 import {createComparison} from './simulation.js?v=9';
 import {makeScene} from './scene-view.js?v=9';
 
@@ -236,7 +236,7 @@ async function openLesson() {
   const moduleId = String(entry.module).padStart(2, '0');
   let lesson;
   try {
-    const moduleAsset = await import(`./lessons/module-${moduleId}.js?v=9`);
+    const moduleAsset = await import(`./lessons/module-${moduleId}.js?v=10`);
     lesson = moduleAsset.lessons?.[entry.slug];
   } catch (error) {
     showRecovery('This lesson module is unavailable.', 'Its lesson or animation could not be loaded. Return to the catalogue to choose another pattern.');

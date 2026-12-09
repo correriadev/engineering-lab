@@ -1,4 +1,4 @@
-namespace Pix.Lessons.Operations.Portal;
+namespace InstantPayments.Lessons.Operations.Portal;
 public sealed record Draft(string PaymentId, long Amount);
 public sealed class DraftSessions
 {

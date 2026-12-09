@@ -1,4 +1,4 @@
-namespace Pix.Lessons.Operations.Closing;
+namespace InstantPayments.Lessons.Operations.Closing;
 
 public sealed record Institution(string Code);
 public sealed record Entry(Institution Institution, long Cents);

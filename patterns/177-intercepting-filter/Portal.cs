@@ -1,4 +1,4 @@
-namespace Pix.Lessons.Operations.Portal;
+namespace InstantPayments.Lessons.Operations.Portal;
 public sealed record Request(string Correlation, string Recipient);
 public static class PortalFilters
 {

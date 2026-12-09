@@ -1,4 +1,4 @@
-namespace Pix.Lessons.Operations.Topology;
+namespace InstantPayments.Lessons.Operations.Topology;
 public sealed class Adapters<T>
 {
     private readonly Dictionary<string, T> registered = new();

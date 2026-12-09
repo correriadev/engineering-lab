@@ -1,4 +1,4 @@
-namespace Pix.Lessons.Operations.Composition;
+namespace InstantPayments.Lessons.Operations.Composition;
 public sealed class PartnerClients(long lifetime)
 {
     public sealed record Client(string Partner);

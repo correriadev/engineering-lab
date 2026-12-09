@@ -21,7 +21,7 @@ const cases = [
   },
   {
     "slug": "delegation",
-    "action": "Normalize equivalent Pix keys from two entry points.",
+    "action": "Normalize equivalent instant payment keys from two entry points.",
     "counterexample": "Copied adapters normalize the keys differently.",
     "reference": "Both entry points produce the same normalized key value."
   },

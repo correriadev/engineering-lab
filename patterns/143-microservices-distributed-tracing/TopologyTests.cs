@@ -1,7 +1,7 @@
 using System.Diagnostics;
-using Pix.Lessons.Operations.Topology;
+using InstantPayments.Lessons.Operations.Topology;
 
-namespace Pix.Lessons.Operations.Tests;
+namespace InstantPayments.Lessons.Operations.Tests;
 
 public class TopologyTests
 {
@@ -11,8 +11,8 @@ public class TopologyTests
     {
         string parent;
         using (var activity = new Activity("publish").SetIdFormat(ActivityIdFormat.W3C).Start()) parent = activity.Id!;
-        using (var first = PixTrace.Consume(parent))
-        using (var retry = PixTrace.Consume(parent))
+        using (var first = InstantPaymentTrace.Consume(parent))
+        using (var retry = InstantPaymentTrace.Consume(parent))
         {
             Assert.Equal(first.TraceId, retry.TraceId); Assert.Equal(first.ParentSpanId, retry.ParentSpanId);
             Assert.NotEqual(first.SpanId, retry.SpanId);

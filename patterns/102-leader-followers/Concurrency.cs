@@ -1,6 +1,6 @@
 using System.Collections.Concurrent;
 
-namespace Pix.Lessons.Operations.Concurrency;
+namespace InstantPayments.Lessons.Operations.Concurrency;
 
 // The dispatch lock protects acceptance of the work, not the work itself.
 public sealed class LeaderFollowers

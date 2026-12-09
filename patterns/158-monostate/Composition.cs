@@ -1,4 +1,4 @@
-namespace Pix.Lessons.Operations.Composition;
+namespace InstantPayments.Lessons.Operations.Composition;
 
 public sealed class ParticipantOptions { public string Address { get; set; } = ""; }
 public sealed class SharedOptions

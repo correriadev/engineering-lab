@@ -1,4 +1,4 @@
-namespace Pix.Lessons.Core.Initiation;
+namespace InstantPayments.Lessons.Core.Initiation;
 
 public sealed record Draft(string Destination, List<string> Notes)
 {

@@ -1,6 +1,6 @@
 using System.Collections.ObjectModel;
 
-namespace Pix.Lessons.Core.Initiation;
+namespace InstantPayments.Lessons.Core.Initiation;
 
 public readonly record struct Money(long Cents)
 {

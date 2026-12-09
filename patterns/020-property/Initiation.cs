@@ -1,4 +1,4 @@
-namespace Pix.Lessons.Core.Initiation;
+namespace InstantPayments.Lessons.Core.Initiation;
 
 public sealed record PropertyKey<T>(string Name);
 public sealed class ReceiptProperties

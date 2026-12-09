@@ -12,7 +12,7 @@ node_modules/
 playwright-report/
 erl_crash.dump
 participant.db*
-pix.local.runsettings
+*.local.runsettings
 
 # Local benchmark outputs and raw build logs
 /benchmarks/dotnet-vs-zero/pod-start/out/

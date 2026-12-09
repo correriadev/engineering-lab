@@ -1,4 +1,4 @@
-namespace Pix.Lessons.Operations.Portal;
+namespace InstantPayments.Lessons.Operations.Portal;
 public sealed record Section(string Name, string? Value);
 public static class Sections
 {

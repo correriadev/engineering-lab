@@ -1,6 +1,6 @@
-using Pix.Lessons.Operations.Closing;
+using InstantPayments.Lessons.Operations.Closing;
 
-namespace Pix.Lessons.Operations.Tests;
+namespace InstantPayments.Lessons.Operations.Tests;
 
 public class ClosingTests
 {

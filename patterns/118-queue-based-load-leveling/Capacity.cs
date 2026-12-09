@@ -1,4 +1,4 @@
-namespace Pix.Lessons.Operations.Capacity;
+namespace InstantPayments.Lessons.Operations.Capacity;
 
 // A single-writer teaching spool. One pending file per accepted receipt, retained across restarts.
 public sealed class ReceiptSpool

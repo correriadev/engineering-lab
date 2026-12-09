@@ -441,11 +441,11 @@ const entries = [
   },
   {
     id: 'throttling',
-    title: "Pace exports around a Pix lookup",
-    action: 'Queue two exports and perform a Pix query between processing ticks.',
+    title: "Pace exports around a payment lookup",
+    action: 'Queue two exports and perform a payment query between processing ticks.',
     initial: {
-      state: {type: 'ExportQueue', jobs: ['e1', 'e2'], pixQuery: 'waiting', tick: 0},
-      result: 'Exports e1 and e2 are queued and a Pix query is ready.'
+      state: {type: 'ExportQueue', jobs: ['e1', 'e2'], paymentQuery: 'waiting', tick: 0},
+      result: 'Exports e1 and e2 are queued and a payment query is ready.'
     },
     branches: {
       counterexample: {
@@ -458,12 +458,12 @@ const entries = [
           },
           {
             moves: [
-              ["Worker", "Pix query waits until both complete", "Interactive result"]
+              ["Worker", "Payment query waits until both complete", "Interactive result"]
             ],
-            result: 'Running exports without pacing delays the Pix query until both finish.'
+            result: 'Running exports without pacing delays the payment query until both finish.'
           }
         ],
-        state: {type: 'ThrottleResult', order: ['e1', 'e2', 'pix'], pixPosition: 2, pacing: 'none'}
+        state: {type: 'ThrottleResult', order: ['e1', 'e2', 'payment-query'], paymentQueryPosition: 2, pacing: 'none'}
       },
       reference: {
         steps: [
@@ -476,13 +476,13 @@ const entries = [
           },
           {
             moves: [
-              ["Payment input", "Serve Pix between ticks", "Interactive result"],
+              ["Payment input", "Run the payment query between ticks", "Interactive result"],
               ["Tick 2", "Release only e2", "Export pacer"]
             ],
-            result: 'One export runs before the Pix query and one runs afterward.'
+            result: 'One export runs before the payment query and one runs afterward.'
           }
         ],
-        state: {type: 'ThrottleResult', order: ['e1', 'pix', 'e2'], pixPosition: 1, pacing: 'one export per tick'}
+        state: {type: 'ThrottleResult', order: ['e1', 'payment-query', 'e2'], paymentQueryPosition: 1, pacing: 'one export per tick'}
       }
     }
   }

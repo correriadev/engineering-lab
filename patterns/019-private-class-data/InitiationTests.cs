@@ -1,6 +1,6 @@
-using Pix.Lessons.Core.Initiation;
+using InstantPayments.Lessons.Core.Initiation;
 
-namespace Pix.Lessons.Core.Tests;
+namespace InstantPayments.Lessons.Core.Tests;
 
 public class InitiationTests
 {

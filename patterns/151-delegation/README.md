@@ -6,7 +6,7 @@ Delegation forwards a responsibility from one object to another through an expli
 
 ## Use case
 
-Use it when HTTP and worker channels receive Pix keys that must normalize to the same identity.
+Use it when HTTP and worker channels receive instant payment keys that must normalize to the same identity.
 
 ## How it works
 
@@ -14,7 +14,7 @@ Use it when HTTP and worker channels receive Pix keys that must normalize to the
 flowchart LR
     accTitle: Delegation example
     N1["HTTP channel"]
-    N2["PixKey normalization"]
+    N2["InstantPaymentKey normalization"]
     N3["Canonical key"]
     N4["Worker channel"]
     N1 --> N2
@@ -24,7 +24,7 @@ flowchart LR
 
 ## In this project
 
-Different spellings passed through PixKey produce a single distinct value.
+Different spellings passed through `InstantPaymentKey` produce a single distinct value.
 
 **Counterexample.** Separate normalization functions in different adapters return different identifiers for the same input.
 

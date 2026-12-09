@@ -1,4 +1,4 @@
-namespace Pix.Lessons.Operations.Capacity;
+namespace InstantPayments.Lessons.Operations.Capacity;
 
 public sealed record Observation(string Status, long Tick, string Source);
 public static class PartnerQueries

@@ -16,7 +16,7 @@ const cases = [
   ["queue-based-load-leveling", "Queue two receipts, process one and restart the consumer.", "The volatile queue loses the waiting receipt.", "Reopening the spool preserves the second receipt."],
   ["rate-limiting-pattern", "Call clients A and B inside the same window and advance to its boundary.", "A is able to consume the window shared with B.", "Client B has its own budget and client A becomes eligible again at tick 10."],
   ["retry", "Retry a lookup after commit and inject cancellation into a later in-flight attempt.", "A new identity on every attempt creates two logical effects.", "Two attempts retain one identity, and a cancellation prevents another attempt."],
-  ["throttling", "Queue two exports and perform a Pix query between processing ticks.", "Running exports without pacing delays the Pix query until both finish.", "One export runs before the Pix query and one runs afterward."]
+  ["throttling", "Queue two exports and perform a payment query between processing ticks.", "Running exports without pacing delays the payment query until both finish.", "One export runs before the payment query and one runs afterward."]
 ];
 
 async function load(path) {

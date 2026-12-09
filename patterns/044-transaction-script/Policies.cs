@@ -1,4 +1,4 @@
-namespace Pix.Lessons.Core.Policies;
+namespace InstantPayments.Lessons.Core.Policies;
 
 public sealed class ReserveScript
 {

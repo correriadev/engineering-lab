@@ -1,4 +1,4 @@
-namespace Pix.Lessons.Core.Contracts;
+namespace InstantPayments.Lessons.Core.Contracts;
 
 public enum Outcome { Unknown, Rejected, Settled }
 public sealed record ExternalResult(string Id, long Cents, Outcome Outcome);

@@ -1,10 +1,10 @@
-namespace Pix.Lessons.Operations.Topology;
-public static class PixGateway
+namespace InstantPayments.Lessons.Operations.Topology;
+public static class InstantPaymentGateway
 {
     public static async Task<HttpRequestMessage> ForwardAsync(HttpRequestMessage incoming, Uri upstream, CancellationToken token = default)
     {
         var route = incoming.RequestUri!.AbsolutePath switch {
-            "/pix" => "/payments", "/receipt" => "/receipts",
+            "/instant-payments" => "/payments", "/receipt" => "/receipts",
             _ => throw new KeyNotFoundException()
         };
         var target = new Uri(upstream, route + incoming.RequestUri.Query);

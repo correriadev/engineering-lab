@@ -1,13 +1,13 @@
-using Pix.Lessons.Core.Persistence;
+using InstantPayments.Lessons.Core.Persistence;
 
-namespace Pix.Lessons.Core.Tests;
+namespace InstantPayments.Lessons.Core.Tests;
 
 public sealed class SettlementTests
 {
 
     private static void Persistent(Action<DaoFactory> test)
     {
-        var dir = Directory.CreateTempSubdirectory("pix-events-");
+        var dir = Directory.CreateTempSubdirectory("instant-payment-events-");
         try { test(new DaoFactory(Path.Combine(dir.FullName, "events.db"))); }
         finally { dir.Delete(true); }
     }

@@ -1,4 +1,4 @@
-namespace Pix.Lessons.Operations.Portal;
+namespace InstantPayments.Lessons.Operations.Portal;
 
 public sealed class DivergencePage(Func<string, string> resolve)
 {

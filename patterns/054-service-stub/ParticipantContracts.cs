@@ -1,7 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace Pix.Lessons.Core.Contracts;
+namespace InstantPayments.Lessons.Core.Contracts;
 
 public enum Outcome { Unknown, Rejected, Settled }
 public sealed record ExternalResult(string Id, long Cents, Outcome Outcome);

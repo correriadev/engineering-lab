@@ -1,7 +1,7 @@
-using Pix.Lessons.Operations.Capacity;
+using InstantPayments.Lessons.Operations.Capacity;
 using Xunit.Abstractions;
 
-namespace Pix.Lessons.Operations.Tests;
+namespace InstantPayments.Lessons.Operations.Tests;
 
 public class CapacityTests(ITestOutputHelper output)
 {
@@ -11,11 +11,11 @@ public class CapacityTests(ITestOutputHelper output)
     {
         var sequence = new List<string>(); var pacer = new ExportPacer(1);
         foreach (var e in new[] { "e1", "e2" }) pacer.Submit(() => sequence.Add(e));
-        pacer.Tick(); sequence.Add("pix"); pacer.Tick();
-        Assert.Equal(new[] { "e1", "pix", "e2" }, sequence);
+        pacer.Tick(); sequence.Add("payment-query"); pacer.Tick();
+        Assert.Equal(new[] { "e1", "payment-query", "e2" }, sequence);
         sequence.Clear();
         foreach (var e in new[] { "e1", "e2" }) sequence.Add(e);
-        sequence.Add("pix");
-        Assert.Equal(2, sequence.IndexOf("pix"));
+        sequence.Add("payment-query");
+        Assert.Equal(2, sequence.IndexOf("payment-query"));
     }
 }

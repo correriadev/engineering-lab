@@ -1,11 +1,11 @@
 using System.Text.Json;
-using Pix.Lessons.Core.Persistence;
+using InstantPayments.Lessons.Core.Persistence;
 
-namespace Pix.Lessons.Core.Tests;
+namespace InstantPayments.Lessons.Core.Tests;
 
 public sealed class PersistenceTests : IDisposable
 {
-    private readonly string directory = Directory.CreateTempSubdirectory("pix-ledger-").FullName;
+    private readonly string directory = Directory.CreateTempSubdirectory("instant-payment-ledger-").FullName;
     private readonly DaoFactory factory;
     private readonly LedgerConnection db;
     public PersistenceTests()

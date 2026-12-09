@@ -19,7 +19,7 @@ flowchart LR
     N2["Pending jobs"]
     N3["Release one per tick"]
     N4["Export 1"]
-    N5["Interactive Pix"]
+    N5["Interactive payment query"]
     N6["Export 2"]
     N1 --> N2
     N2 --> N3
@@ -30,7 +30,7 @@ flowchart LR
 
 ## In this project
 
-The pacer releases one export per tick. The recorded sequence is export 1, Pix, export 2.
+The pacer releases one export per tick. The recorded sequence is export 1, the payment query, then export 2.
 
 **Counterexample.** Releasing the full batch immediately puts both export operations ahead of the interactive work.
 

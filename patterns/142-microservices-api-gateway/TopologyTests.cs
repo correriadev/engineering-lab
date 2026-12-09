@@ -1,6 +1,6 @@
-using Pix.Lessons.Operations.Topology;
+using InstantPayments.Lessons.Operations.Topology;
 
-namespace Pix.Lessons.Operations.Tests;
+namespace InstantPayments.Lessons.Operations.Tests;
 
 public class TopologyTests
 {
@@ -9,13 +9,13 @@ public class TopologyTests
     public async Task Gateway_preserves_identity_when_routing_an_initiation()
     {
         const string body = """{"payer":"A","receiver":"B","amountCents":8000}""";
-        using var request = new HttpRequestMessage(HttpMethod.Post, "https://local.test/pix?lang=en")
+        using var request = new HttpRequestMessage(HttpMethod.Post, "https://local.test/instant-payments?lang=en")
         {
             Content = new StringContent(body,System.Text.Encoding.UTF8,"application/json")
         };
         request.Headers.Add("X-Client-Id", "payer");
         request.Headers.Add("Idempotency-Key", "p1"); request.Headers.Add("X-Correlation-Id", "c1");
-        using var forwarded = await PixGateway.ForwardAsync(request, new("https://upstream.test"));
+        using var forwarded = await InstantPaymentGateway.ForwardAsync(request, new("https://upstream.test"));
         Assert.Equal(body,await forwarded.Content!.ReadAsStringAsync());
         Assert.Equal("application/json",forwarded.Content.Headers.ContentType!.MediaType);
         Assert.Equal("payer",forwarded.Headers.GetValues("X-Client-Id").Single());

@@ -1,4 +1,4 @@
-namespace Pix.Lessons.Operations.Topology;
+namespace InstantPayments.Lessons.Operations.Topology;
 public sealed class PartitionedStatements(int partitions)
 {
     private readonly Dictionary<int, List<(int Account, long Amount)>> shards = [];

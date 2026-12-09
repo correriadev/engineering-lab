@@ -96,11 +96,11 @@ const entries = [
   },
   {
     id: 'delegation',
-    title: 'Delegate Pix-key normalization to one type',
-    action: 'Normalize equivalent Pix keys from two entry points.',
+    title: 'Delegate payment key normalization to one type',
+    action: 'Normalize equivalent instant payment keys from two entry points.',
     initial: {
-      state: {type: 'PixKeyFixture', inputs: [' PAY@EXAMPLE ', 'Pay@Example'], entryPoints: ['HTTP', 'worker']},
-      result: 'Two equivalent Pix-key inputs enter the HTTP and worker paths.'
+      state: {type: 'InstantPaymentKeyFixture', inputs: [' PAY@EXAMPLE ', 'Pay@Example'], entryPoints: ['HTTP', 'worker']},
+      result: 'Two equivalent payment keys enter the HTTP and worker paths.'
     },
     branches: {
       counterexample: {
@@ -125,14 +125,14 @@ const entries = [
         steps: [
           {
             moves: [
-              ["HTTP key", "Delegate normalization", "PixKey"],
-              ["Worker key", "Delegate normalization", "PixKey"]
+              ["HTTP key", "Delegate normalization", "InstantPaymentKey"],
+              ["Worker key", "Delegate normalization", "InstantPaymentKey"]
             ],
-            result: 'Both entry points delegate their input to the PixKey type.'
+            result: 'Both entry points delegate their input to the InstantPaymentKey type.'
           },
           {
             moves: [
-              ["PixKey", "Return one canonical identity", "Both callers"]
+              ["InstantPaymentKey", "Return one canonical identity", "Both callers"]
             ],
             result: 'Both entry points produce the same normalized key value.'
           }

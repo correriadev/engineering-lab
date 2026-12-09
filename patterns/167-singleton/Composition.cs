@@ -1,4 +1,4 @@
-namespace Pix.Lessons.Operations.Composition;
+namespace InstantPayments.Lessons.Operations.Composition;
 public sealed class StatusCatalog
 {
     public static StatusCatalog Instance { get; } = new();

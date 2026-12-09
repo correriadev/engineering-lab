@@ -1,6 +1,6 @@
 # Study site
 
-The study site is a static catalogue of the Engineering Lab patterns. Filter the list, open an interactive comparison, or take the quiz. Each catalogue lesson points to the numbered project that contains its runnable C# example. Sidecar has its own guide. [Engineering Lab](../README.md) · [Pattern projects](../patterns/)
+The study site is a static catalogue of the Engineering Lab patterns, with examples drawn from instant payments. Filter the list, open an interactive comparison, or take the quiz. Each catalogue lesson points to the numbered project that contains its runnable C# example. Sidecar has its own guide. [Engineering Lab](../README.md) · [Pattern projects](../patterns/)
 
 ## Run locally
 
@@ -26,6 +26,8 @@ flowchart TD
     questions["Question bank"] --> quiz["Quiz"]
     quiz --> browse
 ```
+
+The quiz reads `pix-pattern-quiz:v1` to resume rounds stored by the previous release. New progress uses `instant-payment-pattern-quiz:v1`. Session tests cover coexistence with `pix-open-intent`, the retired portal's pending submission key.
 
 ## Check changes
 

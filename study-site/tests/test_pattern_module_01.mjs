@@ -8,7 +8,7 @@ const lessonPath = 'lessons/module-01.js';
 const simulationPath = 'simulation.js';
 const cases = [
   ['abstract-document', 'Read the original receipt and an extended receipt with a channel.', 'Reading the required amount from an untyped property raises a cast error.', 'The original receipt has no channel and the extended receipt returns app. The amount stays 8,000 cents.'],
-  ['abstract-factory', 'Submit the same Pix key with matching and mismatched validator and initiator families.', 'A mismatched validator accepts the key and the initiator encodes it as an account.', 'The matching family encodes the key. The account family rejects the input.'],
+  ['abstract-factory', 'Submit the same instant payment key with matching and mismatched validator and initiator families.', 'A mismatched validator accepts the key and the initiator encodes it as an account.', 'The matching family encodes the key. The account family rejects the input.'],
   ['bridge', 'Deliver the audit format through the app and email.', 'The coupled combinations cannot deliver audit through email.', 'Both channels deliver the same audit payload through the new format.'],
   ['builder', 'Reuse one builder and add a note to the second payment.', 'The first payment gains a second note through a shared list.', 'The first payment keeps its single original note.'],
   ['component', 'Advance the simulator clock and then send one payment.', 'The coupled clock sends an additional transfer.', 'Advancing time sends nothing. The transfer records the new clock value.'],

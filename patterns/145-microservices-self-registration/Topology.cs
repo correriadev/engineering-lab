@@ -1,4 +1,4 @@
-namespace Pix.Lessons.Operations.Topology;
+namespace InstantPayments.Lessons.Operations.Topology;
 public sealed class WorkerDirectory
 {
     private readonly Dictionary<string, long> entries = [];
