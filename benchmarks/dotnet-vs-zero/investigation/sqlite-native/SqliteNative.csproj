@@ -1,9 +1,0 @@
-<Project Sdk="ZeroCSharp.Sdk/0.18.0">
-  <PropertyGroup>
-    <OutputType>Exe</OutputType>
-    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-  </PropertyGroup>
-  <ItemGroup>
-    <ZeroLinkLibrary Include="$(SqliteStub)" DllImport="sqlite3" />
-  </ItemGroup>
-</Project>

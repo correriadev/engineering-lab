@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Pix pattern quiz · Engineering Lab</title>
+  <link rel="stylesheet" href="./patterns.css?v=5">
+  <script type="module" src="./quiz.js?v=6"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="./index.html?v=5" aria-label="Engineering Lab pattern field guide">
+      <span class="wordmark-mark" aria-hidden="true">⌘</span>
+      <span>Engineering Lab · Pattern guide</span>
+    </a>
+    <a class="header-link" href="./index.html?v=5"><span aria-hidden="true">←</span> All patterns</a>
+  </header>
+
+  <main class="page-shell quiz-shell">
+    <section class="catalogue-intro quiz-intro" aria-labelledby="quiz-title">
+      <p class="eyebrow">Quiz</p>
+      <h1 id="quiz-title">Choose the solution</h1>
+      <p class="lede">Pick the design that meets the constraints of each Pix problem.</p>
+    </section>
+
+    <section id="quiz-unavailable" class="notice notice-error" role="alert" hidden>
+      <h2>The quiz is unavailable</h2>
+      <p>Return to the <a href="./index.html">pattern guide</a> and try again later.</p>
+    </section>
+
+    <div id="quiz-round" hidden>
+      <div class="quiz-position">
+        <p class="eyebrow" id="quiz-progress"></p>
+        <progress id="quiz-progress-bar" aria-labelledby="quiz-progress"></progress>
+      </div>
+      <div class="quiz-layout">
+        <section class="branch-panel branch-reference quiz-problem" aria-labelledby="problem-title">
+          <h2 id="problem-title" tabindex="-1"></h2>
+          <p id="problem-text"></p>
+        </section>
+
+        <form id="quiz-form" class="quiz-answer-panel">
+          <fieldset id="quiz-options" class="quiz-options">
+            <legend>Which approach would you choose?</legend>
+            <div id="quiz-choices" class="quiz-choices"></div>
+          </fieldset>
+
+          <section id="quiz-feedback" class="quiz-feedback" aria-labelledby="feedback-title" hidden>
+            <p id="answer-status" class="eyebrow"></p>
+            <h3 id="feedback-title" tabindex="-1"></h3>
+            <p id="answer-explanation"></p>
+            <p id="choice-explanation" hidden></p>
+            <a id="quiz-lesson" class="quiz-review-link" href="./index.html">Open the lesson</a>
+          </section>
+
+          <div class="quiz-actions">
+            <button id="check-answer" class="primary-button" type="submit">Check answer</button>
+            <button id="next-question" class="primary-button" type="button" hidden>Next problem</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <section id="quiz-summary" class="branch-panel branch-reference quiz-summary" aria-labelledby="summary-title" hidden>
+      <p class="result-label">Round complete</p>
+      <h2 id="summary-title" tabindex="-1"></h2>
+      <p id="summary-message"></p>
+      <div id="quiz-review" hidden>
+        <h3>Lessons to review</h3>
+        <ul id="review-links"></ul>
+      </div>
+      <button id="restart-quiz" class="primary-button" type="button">Try again</button>
+    </section>
+
+    <noscript><p class="notice notice-error">Enable JavaScript to play the quiz.</p></noscript>
+  </main>
+
+  <footer class="site-footer page-shell">
+    <span>Engineering Lab · Synthetic examples for study</span>
+  </footer>
+</body>
+</html>

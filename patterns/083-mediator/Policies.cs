@@ -1,0 +1,21 @@
+namespace Pix.Lessons.Core.Policies;
+
+public sealed class Wallet(long initial)
+{
+    public long Available { get; private set; } = initial;
+    public long Held { get; private set; }
+    public long Debited { get; private set; }
+    public void Reserve(long cents)
+    {
+        if (cents <= 0 || cents > Available) throw new InvalidOperationException("Insufficient funds");
+        Available -= cents;
+        Held += cents;
+    }
+    public void Confirm(long cents) { ConsumeHold(cents); Debited += cents; }
+    public void Release(long cents) { ConsumeHold(cents); Available += cents; }
+    private void ConsumeHold(long cents)
+    {
+        if (cents <= 0 || cents > Held) throw new InvalidOperationException("Insufficient hold");
+        Held -= cents;
+    }
+}
